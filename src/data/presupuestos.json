@@ -4,351 +4,69 @@
       "id": "1748856453157",
       "numero": "20250635",
       "version": 1,
-      "fecha": "2025-01-15T10:30:00.000Z",
-      "clienteId": "2",
-      "cliente": "María",
+      "fecha": "2025-01-23T09:30:00.000Z",
+      "clienteId": "1",
+      "cliente": "Juan García López",
       "datosCliente": {
-        "id": "2",
-        "nombre": "María",
-        "apellidos": "Martínez Sánchez",
-        "nif": "87654321B",
-        "direccion": "Avenida Constitución 45, 08002 Barcelona",
-        "telefono": "677234567",
-        "email": "maria.martinez@email.com",
+        "id": "1",
+        "nombre": "Juan",
+        "apellidos": "García López",
+        "nif": "12345678A",
+        "direccion": "Calle Mayor 123, 28001 Madrid",
+        "telefono": "666123456",
+        "email": "juan.garcia@email.com",
         "tipoCliente": "particular"
       },
       "lineas": [
         {
-          "id": "1748856453158",
+          "id": "linea-1",
           "tipo": "existente",
           "producto": {
-            "id": "ventana",
-            "nombre": "Ventana",
-            "imagen": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop&crop=center"
+            "id": "cocina-moderna",
+            "nombre": "Cocina Moderna Premium",
+            "descripcion": "Cocina completa con muebles de alta calidad y electrodomésticos integrados"
           },
-          "referencia": "V-001",
           "caracteristicasPermanentes": {
-            "marca": {
-              "valor": "Cortizo",
-              "activada": true
+            "estilo": {
+              "valor": "Moderno"
             },
-            "serie": {
-              "valor": "Serie 60",
-              "activada": true
-            },
-            "ancho": {
-              "valor": 500,
-              "activada": true
-            },
-            "alto": {
-              "valor": 500,
-              "activada": true
-            }
-          },
-          "caracteristicasSeleccionables": {
-            "persiana": {
-              "valor": "Sin persiana",
-              "activada": true,
-              "precio": 0
-            },
-            "apertura": {
-              "valor": "Abatible",
-              "activada": true,
-              "precio": 0
-            },
-            "cristal": {
-              "valor": "Simple 4mm",
-              "activada": true,
-              "precio": 0
-            }
-          },
-          "cantidad": 2,
-          "precio": 300
-        }
-      ],
-      "total": 1119,
-      "estado": "enviado",
-      "versiones": [],
-      "opcionesGlobales": [
-        {
-          "id": "1748948418895",
-          "nombre": "tratamiento solar",
-          "descripcion": "tratmiento soloar",
-          "precio": 399,
-          "activada": false
-        },
-        {
-          "id": "1750264286345",
-          "nombre": "color rojo",
-          "descripcion": "color rojo",
-          "precio": 120,
-          "activada": false
-        }
-      ],
-      "descripcionOpcionesGlobales": "descripcion opciones globales"
-    },
-    {
-      "id": "1748856453159",
-      "numero": "20250636",
-      "version": 1,
-      "fecha": "2025-01-16T14:20:00.000Z",
-      "clienteId": "3",
-      "cliente": "Construcciones ABC S.L.",
-      "datosCliente": {
-        "id": "3",
-        "nombre": "Construcciones ABC S.L.",
-        "apellidos": "",
-        "nif": "B12345678",
-        "direccion": "Polígono Industrial Norte, Nave 12, 46001 Valencia",
-        "telefono": "961234567",
-        "email": "info@construccionesabc.com",
-        "tipoCliente": "empresa"
-      },
-      "lineas": [
-        {
-          "id": "1748856453160",
-          "tipo": "existente",
-          "producto": {
-            "id": "mampara",
-            "nombre": "Mampara de Baño",
-            "imagen": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=300&fit=crop&crop=center"
-          },
-          "referencia": "MP-HOTEL-01",
-          "caracteristicasPermanentes": {
-            "tipo": {
-              "valor": "Angular",
-              "activada": true
-            },
-            "ancho": {
-              "valor": 900,
-              "activada": true
-            },
-            "alto": {
-              "valor": 1950,
-              "activada": true
-            }
-          },
-          "caracteristicasSeleccionables": {
-            "cristal": {
-              "valor": "Serigrafía",
-              "precio": 85,
-              "activada": true
-            },
-            "apertura": {
-              "valor": "Abatible",
-              "precio": 80,
-              "activada": true
-            }
-          },
-          "cantidad": 10,
-          "precio": 535
-        },
-        {
-          "id": "1748856453161",
-          "tipo": "existente",
-          "producto": {
-            "id": "puerta",
-            "nombre": "Puerta",
-            "imagen": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&crop=center"
-          },
-          "referencia": "P-HOTEL-01",
-          "caracteristicasPermanentes": {
             "material": {
-              "valor": "MDF lacado",
-              "activada": true
-            },
-            "ancho": {
-              "valor": 825,
-              "activada": true
-            },
-            "alto": {
-              "valor": 2100,
-              "activada": true
+              "valor": "Laminado"
             }
           },
           "caracteristicasSeleccionables": {
-            "manilla": {
-              "valor": "Manilla roseta",
-              "precio": 45,
+            "encimera": {
+              "valor": "Granito",
+              "precio": 800,
               "activada": true
             },
-            "cerradura": {
-              "valor": "Estándar",
-              "precio": 0,
+            "electrodomesticos": {
+              "valor": "Gama Alta",
+              "precio": 1200,
+              "activada": true
+            },
+            "iluminacion": {
+              "valor": "LED Premium",
+              "precio": 300,
               "activada": false
-            }
-          },
-          "cantidad": 15,
-          "precio": 495
-        }
-      ],
-      "total": 12775,
-      "estado": "aceptado",
-      "versiones": []
-    },
-    {
-      "id": "1748856453162",
-      "numero": "20250637",
-      "version": 2,
-      "fecha": "2025-01-18T09:45:00.000Z",
-      "clienteId": "8",
-      "cliente": "Inmobiliaria Costa Dorada S.A.",
-      "datosCliente": {
-        "id": "8",
-        "nombre": "Inmobiliaria Costa Dorada S.A.",
-        "apellidos": "",
-        "nif": "A11223344",
-        "direccion": "Paseo Marítimo 100, 43001 Tarragona",
-        "telefono": "977123456",
-        "email": "info@costadorada.com",
-        "tipoCliente": "empresa"
-      },
-      "lineas": [
-        {
-          "id": "1748856453163",
-          "tipo": "existente",
-          "producto": {
-            "id": "toldo",
-            "nombre": "Toldo",
-            "imagen": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=300&fit=crop&crop=center"
-          },
-          "referencia": "TLD-TERRAZA-01",
-          "caracteristicasPermanentes": {
-            "modelo": {
-              "valor": "Cofre",
-              "activada": true
-            },
-            "ancho": {
-              "valor": 4500,
-              "activada": true
-            },
-            "salida": {
-              "valor": 3000,
-              "activada": true
-            }
-          },
-          "caracteristicasSeleccionables": {
-            "motor": {
-              "valor": "Motor con mando",
-              "precio": 320,
-              "activada": true
-            },
-            "sensor": {
-              "valor": "Sensor viento + sol",
-              "precio": 220,
-              "activada": true
-            }
-          },
-          "cantidad": 3,
-          "precio": 740
-        }
-      ],
-      "total": 2220,
-      "estado": "borrador",
-      "versiones": [
-        {
-          "id": "1748856453162",
-          "numero": "20250637",
-          "version": 1,
-          "fecha": "2025-01-17T16:30:00.000Z",
-          "clienteId": "8",
-          "lineas": [
-            {
-              "id": "1748856453163",
-              "tipo": "existente",
-              "producto": {
-                "id": "toldo",
-                "nombre": "Toldo"
-              },
-              "cantidad": 3,
-              "precio": 520
-            }
-          ],
-          "total": 1560,
-          "estado": "rechazado"
-        }
-      ]
-    },
-    {
-      "id": "1748856453164",
-      "numero": "20250638",
-      "version": 1,
-      "fecha": "2025-01-20T11:15:00.000Z",
-      "clienteId": "2",
-      "cliente": "María Martínez Sánchez",
-      "datosCliente": {
-        "id": "2",
-        "nombre": "María",
-        "apellidos": "Martínez Sánchez",
-        "nif": "87654321B",
-        "direccion": "Avenida Constitución 45, 08002 Barcelona",
-        "telefono": "677234567",
-        "email": "maria.martinez@email.com",
-        "tipoCliente": "particular"
-      },
-      "lineas": [
-        {
-          "id": "1748856453165",
-          "tipo": "personalizado",
-          "producto": {
-            "id": "personalizado",
-            "nombre": "Mosquitera enrollable"
-          },
-          "referencia": "MOSQ-001",
-          "caracteristicasPermanentes": {},
-          "caracteristicasSeleccionables": {},
-          "cantidad": 4,
-          "precio": 125
-        },
-        {
-          "id": "1748856453166",
-          "tipo": "existente",
-          "producto": {
-            "id": "ventana",
-            "nombre": "Ventana"
-          },
-          "referencia": "V-COCINA",
-          "caracteristicasPermanentes": {
-            "marca": {
-              "valor": "Technal",
-              "activada": true
-            },
-            "serie": {
-              "valor": "Serie 60",
-              "activada": true
-            },
-            "ancho": {
-              "valor": 800,
-              "activada": true
-            },
-            "alto": {
-              "valor": 600,
-              "activada": true
-            }
-          },
-          "caracteristicasSeleccionables": {
-            "persiana": {
-              "valor": "Sin persiana",
-              "precio": 0,
-              "activada": false
-            },
-            "apertura": {
-              "valor": "Corredera",
-              "precio": 80,
-              "activada": true
-            },
-            "cristal": {
-              "valor": "Doble 4/16/4",
-              "precio": 85,
-              "activada": true
             }
           },
           "cantidad": 1,
-          "precio": 465
+          "precio": 8500
         }
       ],
-      "total": 965,
-      "estado": "borrador",
+      "opcionesGlobales": [
+        {
+          "id": "transporte",
+          "nombre": "Transporte e Instalación",
+          "descripcion": "Servicio completo de transporte y montaje profesional",
+          "precio": 500,
+          "activada": true
+        }
+      ],
+      "descripcionOpcionesGlobales": "Servicios adicionales que mejoran tu experiencia",
+      "total": 9800,
+      "estado": "enviado",
       "versiones": []
     }
   ]

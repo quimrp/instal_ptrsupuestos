@@ -95,8 +95,8 @@ export default function ProductosPage() {
         <Link href="/dashboard/productos/nuevo">
           <Button>
             <PlusIcon className="w-4 h-4 mr-2" />
-            Nuevo Producto
-          </Button>
+          Nuevo Producto
+        </Button>
         </Link>
       </div>
 
@@ -141,8 +141,8 @@ export default function ProductosPage() {
                     <div className="font-medium">
                       {producto.precioBase ? `€${producto.precioBase.toFixed(2)}` : 'No definido'}
                     </div>
-                  </TableCell>
-                  <TableCell>
+                </TableCell>
+                <TableCell>
                     <div className="flex flex-wrap gap-1">
                       <Badge color="blue">
                         {contarCaracteristicas(producto)} características
@@ -150,7 +150,7 @@ export default function ProductosPage() {
                       {Object.keys(producto.caracteristicasSeleccionables || {}).length > 0 && (
                         <Badge color="green">
                           {Object.keys(producto.caracteristicasSeleccionables).length} opcionales
-                        </Badge>
+                  </Badge>
                       )}
                     </div>
                   </TableCell>
@@ -167,23 +167,23 @@ export default function ProductosPage() {
                     ) : (
                       <span className="text-sm text-gray-400">No</span>
                     )}
-                  </TableCell>
-                  <TableCell>
+                </TableCell>
+                <TableCell>
                     <div className="flex space-x-2">
                       <Link href={`/dashboard/productos/${producto.id}/editar`}>
                         <Button color="zinc">
                           <PencilIcon className="w-4 h-4" />
-                        </Button>
+                    </Button>
                       </Link>
-                      <Button 
+                    <Button
                         color="red"
                         onClick={() => setProductoAEliminar(producto)}
                       >
                         <TrashIcon className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
-                </TableRow>
+                    </Button>
+                  </div>
+                </TableCell>
+              </TableRow>
               ))
             )}
           </TableBody>
@@ -191,7 +191,7 @@ export default function ProductosPage() {
       </div>
 
       {/* Dialog de confirmación para eliminar */}
-      <Dialog 
+      <Dialog
         open={!!productoAEliminar} 
         onClose={() => setProductoAEliminar(null)}
       >
@@ -207,14 +207,14 @@ export default function ProductosPage() {
           </p>
         </DialogBody>
         <DialogActions>
-          <Button 
+          <Button
             plain 
             onClick={() => setProductoAEliminar(null)}
             disabled={eliminando}
           >
             Cancelar
           </Button>
-          <Button 
+          <Button
             color="red" 
             onClick={handleEliminarProducto}
             disabled={eliminando}

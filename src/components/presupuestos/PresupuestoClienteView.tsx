@@ -1,12 +1,14 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
+import { useSession } from 'next-auth/react'
 import { Button } from '@/components/catalyst/button'
 import { Switch } from '@/components/catalyst/switch'
 import { Alert, AlertTitle, AlertDescription, AlertBody, AlertActions } from '@/components/catalyst/alert'
 import { dataService } from '@/services/dataService'
 import { PersonalizacionModal } from './PersonalizacionModal'
 import { OpcionesGlobalesModal } from './OpcionesGlobalesModal'
+import { ComentariosWordPress } from '@/components/comunicacion/ComentariosWordPress'
 import type { Presupuesto, LineaPresupuesto, CaracteristicaValor } from '@/services/dataService'
 
 type PresupuestoClienteViewProps = {
@@ -205,15 +207,15 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
     <div className="max-w-5xl mx-auto p-6 space-y-6">
       {/* Header con navegación */}
       <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-sm border border-zinc-200 dark:border-zinc-700">
-        <div className="flex justify-between items-start">
-          <div>
+      <div className="flex justify-between items-start">
+        <div>
             <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
               Personalizar Presupuesto #{presupuesto.numero}
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 mt-1">
-              Seleccione las características adicionales que desea incluir
-            </p>
-          </div>
+            Seleccione las características adicionales que desea incluir
+          </p>
+        </div>
           <div className="flex gap-3">
             <a 
               href={`/p/${presupuesto.id}`}
@@ -221,16 +223,16 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
             >
               👁️ Ver Presupuesto Final
             </a>
-            {modificado && (
-              <Button onClick={handleGuardar} className="bg-green-600 hover:bg-green-700">
+        {modificado && (
+          <Button onClick={handleGuardar} className="bg-green-600 hover:bg-green-700">
                 💾 Guardar Cambios
-              </Button>
-            )}
+          </Button>
+        )}
           </div>
         </div>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-6">
         {lineas.map((linea) => {
           const producto = dataService.getProductoCaracteristicas(linea.producto.id)
           
@@ -239,228 +241,243 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
             .filter(caracteristica => caracteristica.activada).length
           
           return (
-            <div key={linea.id} className="bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700 hover:shadow-md transition-shadow">
-              <div className="flex gap-4 items-center">
+            <div key={linea.id} className="bg-white dark:bg-zinc-800 rounded-xl p-4 sm:p-6 border border-zinc-200 dark:border-zinc-700 shadow-sm hover:shadow-md transition-all">
+              {/* Layout móvil mejorado */}
+              <div className="flex flex-col sm:flex-row gap-4">
                 {/* Imagen del producto */}
-                <div className="flex-shrink-0">
+                <div className="flex-shrink-0 mx-auto sm:mx-0">
                   {linea.producto.imagen || producto?.imagen ? (
                     <img 
                       src={linea.producto.imagen || producto?.imagen} 
                       alt={linea.producto.nombre}
-                      className="w-16 h-16 object-cover rounded-lg shadow border"
+                      className="w-20 h-20 sm:w-16 sm:h-16 object-cover rounded-xl shadow border"
                     />
                   ) : (
-                    <div className="w-16 h-16 bg-zinc-100 dark:bg-zinc-700 rounded-lg shadow border flex items-center justify-center text-zinc-400">
-                      <span className="text-xs text-center">Sin<br />imagen</span>
+                    <div className="w-20 h-20 sm:w-16 sm:h-16 bg-zinc-100 dark:bg-zinc-700 rounded-xl shadow border flex items-center justify-center text-zinc-400">
+                      <span className="text-xs text-center leading-tight">Sin<br />imagen</span>
                     </div>
                   )}
                 </div>
                 
-                {/* Información del producto */}
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                {/* Información del producto - Layout mejorado para móvil */}
+                <div className="flex-1 text-center sm:text-left">
+                  <h3 className="text-xl sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-2">
                     {linea.producto.nombre}
                   </h3>
                   {(linea.producto.descripcion || producto?.descripcion) && (
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2 line-clamp-2">
                       {linea.producto.descripcion || producto?.descripcion}
                     </p>
                   )}
                   {linea.referencia && (
-                    <p className="text-xs text-zinc-500 dark:text-zinc-500 mt-1">
-                      Ref: {linea.referencia}
+                    <p className="text-xs text-zinc-500 dark:text-zinc-500 mb-3">
+                      Referencia: {linea.referencia}
                     </p>
                   )}
-                  <div className="flex items-center gap-4 mt-2">
-                    <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                      {linea.cantidad} unidad{linea.cantidad !== 1 ? 'es' : ''}
+                  
+                  {/* Info compacta para móvil */}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-4">
+                    <span className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-700 px-3 py-1 rounded-full">
+                      📦 {linea.cantidad} unidad{linea.cantidad !== 1 ? 'es' : ''}
                     </span>
                     {opcionesActivas > 0 ? (
-                      <span className="inline-flex items-center gap-1 text-sm text-green-600 dark:text-green-400">
-                        <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                        {opcionesActivas} opción{opcionesActivas !== 1 ? 'es' : ''} activa{opcionesActivas !== 1 ? 's' : ''}
+                      <span className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-800 px-3 py-1 rounded-full">
+                        ✅ {opcionesActivas} opción{opcionesActivas !== 1 ? 'es' : ''} activa{opcionesActivas !== 1 ? 's' : ''}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-sm text-zinc-400">
-                        <span className="w-2 h-2 bg-zinc-300 rounded-full"></span>
-                        Sin opciones activas
+                      <span className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm text-zinc-500 bg-zinc-50 dark:bg-zinc-700 px-3 py-1 rounded-full">
+                        ⚪ Sin opciones activas
                       </span>
                     )}
                   </div>
-                </div>
-
-                {/* Precio y botón */}
-                <div className="text-right">
-                  <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-                    {linea.precio.toFixed(2)}€
+                  
+                  {/* Precio y botón - Rediseñado para móvil */}
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div className="text-center sm:text-left">
+                      <div className="text-3xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">
+                        {linea.precio.toFixed(2)}€
+                      </div>
+                      {producto?.precioBase && linea.precio !== producto.precioBase && (
+                        <p className="text-sm text-zinc-500">
+                          Precio base: {producto.precioBase}€
+                        </p>
+                      )}
+                    </div>
+                    
+                    <Button
+                      onClick={() => abrirModalPersonalizacion(linea)}
+                      className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors"
+                    >
+                      ⚙️ Personalizar Producto
+                    </Button>
                   </div>
-                  {producto?.precioBase && linea.precio !== producto.precioBase && (
-                    <p className="text-sm text-zinc-500">
-                      Base: {producto.precioBase}€
-                    </p>
-                  )}
-                  <Button
-                    onClick={() => abrirModalPersonalizacion(linea)}
-                    className="mt-2 bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-2"
-                  >
-                    ⚙️ Personalizar
-                  </Button>
                 </div>
               </div>
             </div>
           )
         })}
 
-        {/* Opciones Globales Activas - Como líneas del presupuesto */}
+        {/* Opciones Globales Activas - Rediseñadas para móvil */}
         {presupuesto.opcionesGlobales && presupuesto.opcionesGlobales.filter(opcion => opcionesGlobales[opcion.id]).map((opcion) => (
-          <div key={opcion.id} className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-700">
-            <div className="flex gap-4 items-center">
-              {/* Icono de opción global */}
-              <div className="flex-shrink-0">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg shadow border flex items-center justify-center">
-                  <span className="text-2xl text-white">🌐</span>
+          <div key={opcion.id} className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-xl p-4 sm:p-6 border border-green-200 dark:border-green-700">
+            <div className="flex flex-col sm:flex-row gap-4">
+              {/* Icono mejorado */}
+              <div className="flex-shrink-0 mx-auto sm:mx-0">
+                <div className="w-20 h-20 sm:w-16 sm:h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl shadow-lg flex items-center justify-center">
+                  <span className="text-2xl text-white">🌟</span>
                 </div>
               </div>
               
-              {/* Información de la opción */}
-              <div className="flex-1">
-                <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                  {opcion.nombre}
-                  <span className="inline-flex items-center gap-1 text-sm text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-800 px-2 py-1 rounded-full">
-                    <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                    INCLUIDO
+              {/* Información mejorada */}
+              <div className="flex-1 text-center sm:text-left">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+                  <h3 className="text-xl sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                    {opcion.nombre}
+                  </h3>
+                  <span className="inline-flex items-center justify-center gap-2 text-sm font-medium text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-800 px-4 py-2 rounded-full">
+                    ✅ INCLUIDO
                   </span>
-                </h3>
+                </div>
+                
                 {opcion.descripcion && (
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
                     {opcion.descripcion}
                   </p>
                 )}
-                <p className="text-xs text-green-600 dark:text-green-400 mt-1">
-                  Opción global - Se aplica a todo el presupuesto
-                </p>
+                
+                {/* Precio y botón para opciones globales */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="text-center sm:text-left">
+                    <div className="text-2xl font-bold text-green-600 dark:text-green-400">
+                      +{opcion.precio.toFixed(2)}€
+                    </div>
+                    <p className="text-sm text-green-600 dark:text-green-400">
+                      Mejora incluida en el presupuesto
+                    </p>
+                  </div>
+                  
+                  <Button
+                    onClick={abrirModalOpcionesGlobales}
+                    className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors"
+                  >
+                    ⚙️ Gestionar Mejoras
+                  </Button>
+                </div>
               </div>
-
-                             {/* Precio y botón */}
-               <div className="text-right">
-                 <div className="text-2xl font-bold text-green-600 dark:text-green-400">
-                   +{opcion.precio.toFixed(2)}€
-                 </div>
-                 <p className="text-sm text-zinc-500">
-                   Opción global
-                 </p>
-                 <Button
-                   onClick={abrirModalOpcionesGlobales}
-                   className="mt-2 bg-green-600 hover:bg-green-700 text-white text-sm px-4 py-2"
-                 >
-                   ⚙️ Editar
-                 </Button>
-               </div>
             </div>
           </div>
         ))}
 
-        {/* Resumen del Presupuesto - Al final */}
-        <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-sm border border-zinc-200 dark:border-zinc-700">
-          <h2 className="text-lg font-semibold mb-4 text-zinc-900 dark:text-zinc-100">Resumen del Presupuesto</h2>
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm">
-              <span className="text-zinc-600 dark:text-zinc-400">Subtotal productos:</span>
-              <span className="font-medium">{lineas.reduce((sum, linea) => sum + (linea.cantidad * linea.precio), 0).toFixed(2)}€</span>
+        {/* Resumen del Presupuesto - Rediseñado para móvil */}
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl p-6 shadow-sm border border-blue-200 dark:border-blue-700">
+          <h2 className="text-xl font-bold mb-6 text-blue-900 dark:text-blue-100 text-center sm:text-left">
+            📋 Resumen del Presupuesto
+          </h2>
+          
+          <div className="space-y-4">
+            <div className="flex justify-between items-center py-2">
+              <span className="text-base text-zinc-700 dark:text-zinc-300">Subtotal productos:</span>
+              <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                {lineas.reduce((sum, linea) => sum + (linea.cantidad * linea.precio), 0).toFixed(2)}€
+              </span>
             </div>
+            
             {totalOpcionesGlobales > 0 && (
-              <div className="flex justify-between text-sm">
-                <span className="text-zinc-600 dark:text-zinc-400">Opciones adicionales:</span>
-                <span className="font-medium text-green-600 dark:text-green-400">+{totalOpcionesGlobales.toFixed(2)}€</span>
+              <div className="flex justify-between items-center py-2">
+                <span className="text-base text-zinc-700 dark:text-zinc-300">Mejoras incluidas:</span>
+                <span className="text-lg font-semibold text-green-600 dark:text-green-400">
+                  +{totalOpcionesGlobales.toFixed(2)}€
+                </span>
               </div>
             )}
-            <div className="border-t border-zinc-200 dark:border-zinc-700 pt-2 mt-2">
-              <div className="flex justify-between">
-                <span className="text-xl font-bold text-zinc-900 dark:text-zinc-100">TOTAL:</span>
-                <span className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{totalPresupuesto.toFixed(2)}€</span>
+            
+            <div className="border-t border-blue-200 dark:border-blue-700 pt-4">
+              <div className="flex justify-between items-center">
+                <span className="text-2xl font-bold text-blue-900 dark:text-blue-100">TOTAL:</span>
+                <span className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                  {totalPresupuesto.toFixed(2)}€
+                </span>
               </div>
             </div>
           </div>
+          
           {modificado && (
-            <div className="flex flex-col sm:flex-row justify-end items-center gap-3 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-700">
-              <span className="text-sm text-zinc-600 dark:text-zinc-400 mr-2">Pulsa para guardar tu configuración personalizada del presupuesto.</span>
+            <div className="mt-6 pt-6 border-t border-blue-200 dark:border-blue-700">
+              <div className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-4 border border-amber-200 dark:border-amber-700 mb-4">
+                <p className="text-sm text-amber-800 dark:text-amber-200 text-center">
+                  ⚠️ Tienes cambios sin guardar en tu configuración personalizada
+                </p>
+              </div>
               <Button
                 onClick={handleGuardar}
-                className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold"
+                className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-4 px-6 rounded-xl transition-all"
               >
-                💾 Guardar cambios
+                💾 Guardar Configuración Personalizada
               </Button>
             </div>
           )}
         </div>
 
-        {/* Sección de Mejoras Disponibles - Opciones no activadas */}
+        {/* Sección de Mejoras Disponibles - Rediseñada para móvil */}
         {presupuesto.opcionesGlobales && presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).length > 0 && (
-          <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/30 rounded-lg p-6 border border-amber-200 dark:border-amber-700">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg shadow flex items-center justify-center">
-                <span className="text-xl text-white">💡</span>
+          <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-xl p-6 border border-amber-200 dark:border-amber-700">
+            <div className="text-center sm:text-left mb-6">
+              <div className="flex items-center justify-center sm:justify-start gap-3 mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl shadow-lg flex items-center justify-center">
+                  <span className="text-2xl text-white">💡</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-amber-900 dark:text-amber-100">
+                    Mejoras Disponibles
+                  </h3>
+                  <p className="text-sm text-amber-700 dark:text-amber-300">
+                    Opciones adicionales que puedes añadir
+                  </p>
+                </div>
               </div>
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-amber-900 dark:text-amber-100">Mejoras Disponibles</h3>
-                <p className="text-sm text-amber-700 dark:text-amber-300">
-                  {presupuesto.descripcionOpcionesGlobales || 'Opciones adicionales que puedes añadir a tu presupuesto'}
-                </p>
-              </div>
+              
               <Button
                 onClick={abrirModalOpcionesGlobales}
-                className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white px-4 py-2 font-semibold"
+                className="w-full sm:w-auto bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold py-4 px-8 rounded-xl transition-all"
               >
-                ⚙️ Personalizar
+                ⚙️ Ver Todas las Mejoras Disponibles
               </Button>
             </div>
 
-            {/* Lista de opciones no activadas */}
-            <div className="grid gap-3">
-              {presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).map((opcion) => (
-                <div key={opcion.id} className="bg-white dark:bg-zinc-800 rounded-lg p-4 border-2 border-dashed border-amber-300 dark:border-amber-600 opacity-75 hover:opacity-100 transition-opacity">
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1">
-                      <h4 className="font-medium text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            {/* Lista compacta de opciones no activadas para móvil */}
+            <div className="space-y-3">
+              {presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).slice(0, 3).map((opcion) => (
+                <div key={opcion.id} className="bg-white dark:bg-zinc-800 rounded-xl p-4 border-2 border-dashed border-amber-300 dark:border-amber-600">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-center sm:text-left">
+                      <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 mb-1">
                         {opcion.nombre}
-                        <span className="inline-flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-800 px-2 py-1 rounded-full">
-                          <span className="w-2 h-2 bg-amber-500 rounded-full"></span>
-                          DISPONIBLE
-                        </span>
                       </h4>
                       {opcion.descripcion && (
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                        <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
                           {opcion.descripcion}
                         </p>
                       )}
-                      <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
-                        Mejora opcional - Se aplicaría a todo el presupuesto
-                      </p>
                     </div>
-                                         <div className="text-right">
-                       <div className="text-lg font-bold text-amber-600 dark:text-amber-400">
-                         +{opcion.precio.toFixed(2)}€
-                       </div>
-                       <p className="text-xs text-zinc-500">
-                         No incluido
-                       </p>
-                       <Button
-                         onClick={abrirModalOpcionesGlobales}
-                         className="mt-2 bg-amber-600 hover:bg-amber-700 text-white text-xs px-3 py-1"
-                       >
-                         ➕ Añadir
-                       </Button>
-                     </div>
+                    <div className="text-center sm:text-right">
+                      <div className="text-xl font-bold text-amber-600 dark:text-amber-400">
+                        +{opcion.precio.toFixed(2)}€
+                      </div>
+                      <span className="text-xs text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-800 px-2 py-1 rounded-full">
+                        DISPONIBLE
+                      </span>
+                    </div>
                   </div>
                 </div>
               ))}
-            </div>
-
-            {/* Mensaje motivacional */}
-            <div className="mt-4 p-3 bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-900/50 dark:to-orange-900/50 rounded-lg">
-              <p className="text-sm text-amber-800 dark:text-amber-200 text-center">
-                💫 <strong>¡Mejora tu presupuesto!</strong> Estas opciones pueden añadirse fácilmente para obtener aún más valor.
-              </p>
+              
+              {presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).length > 3 && (
+                <div className="text-center mt-4">
+                  <p className="text-sm text-amber-700 dark:text-amber-300">
+                    Y {presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).length - 3} mejoras más disponibles
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         )}

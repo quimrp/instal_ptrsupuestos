@@ -259,18 +259,18 @@ export function ClienteForm({ clienteInicial }: ClienteFormProps) {
         
         <Fieldset>
           <Legend>Dirección</Legend>
-          <Field>
+            <Field>
             <Label>Dirección completa *</Label>
-            <Input
-              type="text"
+              <Input
+                type="text"
               value={formData.direccion}
               onChange={(e) => setFormData({...formData, direccion: e.target.value})}
               placeholder="Ej: Calle Mayor 123, 28001 Madrid, Madrid"
             />
             {errors.direccion && (
               <ErrorMessage>{errors.direccion}</ErrorMessage>
-            )}
-          </Field>
+              )}
+            </Field>
         </Fieldset>
         
         {/* Botones */}

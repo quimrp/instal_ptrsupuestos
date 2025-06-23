@@ -1,0 +1,86 @@
+[
+  {
+    "id": "comentario_1748856453157_001",
+    "presupuestoId": "1748856453157",
+    "autor": {
+      "id": "1",
+      "nombre": "Juan García López",
+      "tipo": "cliente",
+      "email": "juan.garcia@email.com"
+    },
+    "contenido": "Hola, he visto el presupuesto de la cocina y me gusta mucho. Me pregunto si sería posible cambiar el color de los muebles por algo más claro, ya que mi cocina está orientada al norte y creo que le daría más luminosidad.",
+    "fechaCreacion": "2025-01-23T10:30:00.000Z",
+    "respondidoA": null
+  },
+  {
+    "id": "comentario_1748856453157_002",
+    "presupuestoId": "1748856453157",
+    "autor": {
+      "id": "admin",
+      "nombre": "Equipo Presupuestos",
+      "tipo": "admin"
+    },
+    "contenido": "¡Hola Juan! Por supuesto que podemos cambiar el color de los muebles. Es una excelente idea para dar más luminosidad a la cocina. Te envío un catálogo con todas las opciones disponibles en tonos claros.",
+    "archivos": [
+      {
+        "id": "archivo_001",
+        "nombre": "catalogo-colores-claros.pdf",
+        "tipo": "pdf",
+        "url": "/uploads/catalogo-colores-claros.pdf",
+        "tamaño": 2048000,
+        "fechaSubida": "2025-01-23T10:45:00.000Z"
+      }
+    ],
+    "fechaCreacion": "2025-01-23T10:45:00.000Z",
+    "respondidoA": "comentario_1748856453157_001"
+  },
+  {
+    "id": "comentario_1748856453157_871952",
+    "presupuestoId": "1748856453157",
+    "autor": {
+      "id": "1",
+      "nombre": "Juan García López",
+      "tipo": "cliente",
+      "email": "juan.garcia@email.com"
+    },
+    "contenido": "ggggggggggg",
+    "fechaCreacion": "2025-06-23T11:07:51.953Z"
+  },
+  {
+    "id": "comentario_1748856453157_666885",
+    "presupuestoId": "1748856453157",
+    "autor": {
+      "id": "admin",
+      "nombre": "Administrador",
+      "tipo": "admin",
+      "email": "admin@presupuestos.com"
+    },
+    "contenido": "hhhh",
+    "fechaCreacion": "2025-06-23T12:44:26.885Z"
+  },
+  {
+    "id": "comentario_1748856453157_990587",
+    "presupuestoId": "1748856453157",
+    "autor": {
+      "id": "admin",
+      "nombre": "Administrador",
+      "tipo": "admin",
+      "email": "admin@presupuestos.com"
+    },
+    "contenido": "hjhjhjhj",
+    "fechaCreacion": "2025-06-23T12:49:50.587Z"
+  },
+  {
+    "id": "comentario_1748856453157_765516",
+    "presupuestoId": "1748856453157",
+    "autor": {
+      "id": "admin",
+      "nombre": "Administrador",
+      "tipo": "admin",
+      "email": "admin@presupuestos.com"
+    },
+    "contenido": "55555555",
+    "fechaCreacion": "2025-06-23T13:19:25.517Z",
+    "respondidoA": "comentario_1748856453157_871952"
+  }
+]

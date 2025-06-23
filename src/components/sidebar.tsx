@@ -44,7 +44,8 @@ import {
   Square2StackIcon,
   TicketIcon,
   UsersIcon,
-  CubeIcon
+  CubeIcon,
+  ChatBubbleLeftRightIcon
 } from '@heroicons/react/20/solid'
 import { usePathname } from 'next/navigation'
 import { Fragment, useState } from 'react'
@@ -216,6 +217,11 @@ export function Example({ children }: { children?: React.ReactNode }) {
                             )}
                           </Disclosure>
                           
+                          <SidebarItem href="/comentarios" current={pathname === '/comentarios'}>
+                            <ChatBubbleLeftRightIcon className="h-5 w-5 mr-2" />
+                            <SidebarLabel>Comentarios</SidebarLabel>
+                          </SidebarItem>
+                          
                           <SidebarItem href="/events" current={pathname === '/events'}>
                             <SidebarLabel>Eventos</SidebarLabel>
                           </SidebarItem>
@@ -367,6 +373,11 @@ export function Example({ children }: { children?: React.ReactNode }) {
                       </>
                     )}
                   </Disclosure>
+                  
+                  <SidebarItem href="/comentarios" current={pathname === '/comentarios'}>
+                    <ChatBubbleLeftRightIcon className="h-5 w-5 mr-2" />
+                    <SidebarLabel>Comentarios</SidebarLabel>
+                  </SidebarItem>
                   
                   <SidebarItem href="/events" current={pathname === '/events'}>
                     <SidebarLabel>Eventos</SidebarLabel>

@@ -25,6 +25,7 @@ import { Text } from '@/components/catalyst/text'
 import { Badge } from '@/components/catalyst/badge'
 import { Table, TableHead, TableBody, TableRow, TableHeader, TableCell } from '@/components/catalyst/table'
 import { DescriptionList, DescriptionTerm, DescriptionDetails } from '@/components/catalyst/description-list'
+import { ComentariosWordPress } from '@/components/comunicacion/ComentariosWordPress'
 
 export default function DetallePresupuestoPage() {
   const [presupuesto, setPresupuesto] = useState<Presupuesto | null>(null)
@@ -424,6 +425,20 @@ export default function DetallePresupuestoPage() {
         <Text className="text-sm text-zinc-500 dark:text-zinc-400">
           IVA no incluido en los precios mostrados.
         </Text>
+      </div>
+
+      {/* Separador para comentarios */}
+      <div className="max-w-4xl mx-auto px-4 my-12">
+        <div className="border-t border-zinc-200 dark:border-zinc-700"></div>
+      </div>
+      
+      {/* Sección de Comentarios - Solo visible para admin */}
+      <div className="max-w-4xl mx-auto px-4">
+        <ComentariosWordPress 
+          presupuestoId={presupuesto.id}
+          clienteId={presupuesto.clienteId || presupuesto.datosCliente?.id || ''}
+          esAdmin={true}
+        />
       </div>
     </div>
   )

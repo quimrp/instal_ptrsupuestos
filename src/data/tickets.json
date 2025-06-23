@@ -1,0 +1,63 @@
+[
+  {
+    "id": "ticket_1748856453157_001",
+    "presupuestoId": "1748856453157",
+    "clienteId": "1",
+    "titulo": "Consulta sobre color de muebles",
+    "descripcion": "Me gustaría saber si puedo cambiar el color de los muebles de cocina por algo más claro",
+    "estado": "abierto",
+    "prioridad": "media",
+    "fechaCreacion": "2025-01-23T10:30:00.000Z",
+    "fechaUltimaActividad": "2025-01-23T11:15:00.000Z",
+    "comentarios": [
+      {
+        "id": "comentario_1748856453157_001",
+        "ticketId": "ticket_1748856453157_001",
+        "autor": {
+          "id": "1",
+          "nombre": "Juan García López",
+          "tipo": "cliente",
+          "email": "juan.garcia@email.com"
+        },
+        "contenido": "Hola, he visto el presupuesto de la cocina y me gusta mucho, pero me pregunto si sería posible cambiar el color de los muebles. Tengo la cocina orientada al norte y creo que un color más claro le daría más luminosidad.",
+        "fechaCreacion": "2025-01-23T10:30:00.000Z"
+      },
+      {
+        "id": "comentario_1748856453157_002",
+        "ticketId": "ticket_1748856453157_001",
+        "autor": {
+          "id": "admin",
+          "nombre": "Equipo Presupuestos",
+          "tipo": "admin"
+        },
+        "contenido": "¡Hola Juan! Por supuesto que podemos cambiar el color de los muebles. Es una excelente idea para dar más luminosidad a la cocina. Te voy a enviar un catálogo con todas las opciones disponibles en tonos claros.",
+        "archivos": [
+          {
+            "id": "archivo_001",
+            "nombre": "catalogo-colores-claros.pdf",
+            "tipo": "pdf",
+            "url": "/uploads/catalogo-colores-claros.pdf",
+            "tamaño": 2048000,
+            "fechaSubida": "2025-01-23T10:45:00.000Z"
+          }
+        ],
+        "fechaCreacion": "2025-01-23T10:45:00.000Z"
+      },
+      {
+        "id": "comentario_1748856453157_003",
+        "ticketId": "ticket_1748856453157_001",
+        "autor": {
+          "id": "1",
+          "nombre": "Juan García López",
+          "tipo": "cliente",
+          "email": "juan.garcia@email.com"
+        },
+        "contenido": "¡Perfecto! He visto el catálogo y me encanta el roble claro nórdico. ¿Esto afectaría al precio final?",
+        "fechaCreacion": "2025-01-23T11:15:00.000Z",
+        "respondidoA": "comentario_1748856453157_002"
+      }
+    ],
+    "etiquetas": ["color", "muebles", "cocina"],
+    "creadoPorNotificacion": false
+  }
+] 
