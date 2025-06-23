@@ -4,12 +4,12 @@ import { useState, useEffect } from 'react'
 import { useParams } from 'next/navigation'
 import { dataService } from '@/services/dataService'
 import { PresupuestoClienteView } from '@/components/presupuestos/PresupuestoClienteView'
+import type { Presupuesto } from '@/services/dataService'
 
 export default function PresupuestoPublicoPage() {
-  const [presupuesto, setPresupuesto] = useState(null)
+  const [presupuesto, setPresupuesto] = useState<Presupuesto | null>(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [guardadoExitoso, setGuardadoExitoso] = useState(false)
   const params = useParams()
 
   useEffect(() => {
@@ -34,17 +34,11 @@ export default function PresupuestoPublicoPage() {
     cargarPresupuesto()
   }, [params.id])
 
-  const handleGuardar = async (presupuestoActualizado) => {
+  const handleGuardar = async (presupuestoActualizado: Presupuesto) => {
     try {
-      setGuardadoExitoso(false)
+      if (!presupuesto) return
       await dataService.actualizarPresupuesto(presupuesto.id, presupuestoActualizado)
       setPresupuesto(presupuestoActualizado)
-      setGuardadoExitoso(true)
-      
-      // Ocultar el mensaje de éxito después de 3 segundos
-      setTimeout(() => {
-        setGuardadoExitoso(false)
-      }, 3000)
     } catch (error) {
       console.error('Error al guardar el presupuesto:', error)
       setError('Error al guardar los cambios')
@@ -53,10 +47,10 @@ export default function PresupuestoPublicoPage() {
 
   if (cargando) {
     return (
-      <div className="max-w-5xl mx-auto p-6">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-zinc-600 dark:text-zinc-400">Cargando presupuesto...</p>
+          <p className="mt-4 text-gray-600">Cargando presupuesto...</p>
         </div>
       </div>
     )
@@ -64,8 +58,8 @@ export default function PresupuestoPublicoPage() {
 
   if (error) {
     return (
-      <div className="max-w-5xl mx-auto p-6">
-        <div className="bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 p-6 rounded-lg text-center">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="bg-red-50 text-red-600 p-6 rounded-lg text-center max-w-md">
           <h2 className="text-lg font-semibold mb-2">Error</h2>
           <p>{error}</p>
         </div>
@@ -75,8 +69,8 @@ export default function PresupuestoPublicoPage() {
 
   if (!presupuesto) {
     return (
-      <div className="max-w-5xl mx-auto p-6">
-        <div className="bg-yellow-50 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 p-6 rounded-lg text-center">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="bg-yellow-50 text-yellow-600 p-6 rounded-lg text-center max-w-md">
           <h2 className="text-lg font-semibold mb-2">Presupuesto no encontrado</h2>
           <p>El presupuesto que estás buscando no existe o ha sido eliminado.</p>
         </div>
@@ -85,16 +79,8 @@ export default function PresupuestoPublicoPage() {
   }
 
   return (
-    <>
-      {guardadoExitoso && (
-        <div className="fixed top-4 right-4 bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-6 py-3 rounded-lg shadow-lg">
-          ✓ Cambios guardados correctamente
-        </div>
-      )}
-      <PresupuestoClienteView 
-        presupuesto={presupuesto} 
-        onGuardar={handleGuardar} 
-      />
-    </>
+    <div className="min-h-screen bg-gray-50 py-8">
+      <PresupuestoClienteView presupuesto={presupuesto} onGuardar={handleGuardar} />
+    </div>
   )
 } 

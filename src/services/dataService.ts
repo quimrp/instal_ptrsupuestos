@@ -29,9 +29,11 @@ export type CaracteristicaSeleccionable = CaracteristicaBase & {
 
 export type ProductoCaracteristicas = {
   nombre: string
+  descripcion?: string // Descripción del producto
   caracteristicasPermanentes: Record<string, CaracteristicaPermanente>
   caracteristicasSeleccionables: Record<string, CaracteristicaSeleccionable>
   precioBase?: number
+  imagen?: string // URL o base64 de la imagen
 }
 
 export type CaracteristicaValor = {
@@ -46,6 +48,8 @@ export type LineaPresupuesto = {
   producto: {
     id: string
     nombre: string
+    descripcion?: string // Descripción del producto
+    imagen?: string // URL o base64 de la imagen
   }
   referencia?: string
   caracteristicasPermanentes: Record<string, CaracteristicaValor>
@@ -78,6 +82,7 @@ export type Presupuesto = {
   estado: 'borrador' | 'enviado' | 'aceptado' | 'rechazado'
   versiones?: Presupuesto[] // Histórico de versiones anteriores
   opcionesGlobales?: OpcionGlobalPresupuesto[]
+  descripcionOpcionesGlobales?: string // Descripción personalizable de las opciones globales
 }
 
 class DataService {
@@ -116,9 +121,11 @@ class DataService {
   async crearProducto(
     nombre: string, 
     datos: {
+      descripcion?: string
       caracteristicasPermanentes: Record<string, CaracteristicaPermanente>
       caracteristicasSeleccionables: Record<string, CaracteristicaSeleccionable>
       precioBase?: number
+      imagen?: string
     }
   ) {
     try {
@@ -127,9 +134,11 @@ class DataService {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
           nombre, 
+          descripcion: datos.descripcion,
           caracteristicasPermanentes: datos.caracteristicasPermanentes,
           caracteristicasSeleccionables: datos.caracteristicasSeleccionables,
-          precioBase: datos.precioBase
+          precioBase: datos.precioBase,
+          imagen: datos.imagen
         })
       })
       
@@ -151,9 +160,11 @@ class DataService {
     id: string, 
     datos: { 
       nombre?: string
+      descripcion?: string
       caracteristicasPermanentes?: Record<string, CaracteristicaPermanente>
       caracteristicasSeleccionables?: Record<string, CaracteristicaSeleccionable>
       precioBase?: number
+      imagen?: string
     }
   ) {
     try {

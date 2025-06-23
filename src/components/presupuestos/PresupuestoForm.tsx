@@ -74,6 +74,9 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
   })
   const [mostrarModalNuevaCaracteristica, setMostrarModalNuevaCaracteristica] = useState(false)
   const [opcionesGlobales, setOpcionesGlobales] = useState<OpcionGlobalPresupuesto[]>(presupuestoInicial?.opcionesGlobales || [])
+  const [descripcionOpcionesGlobales, setDescripcionOpcionesGlobales] = useState<string>(
+    presupuestoInicial?.descripcionOpcionesGlobales || 'Opciones que afectan a todos los productos del presupuesto'
+  )
   const [mostrarModalOpcionGlobal, setMostrarModalOpcionGlobal] = useState(false)
   const [opcionGlobalEditando, setOpcionGlobalEditando] = useState<null | {
     id: string
@@ -352,12 +355,16 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
     console.log('Precio Final:', nuevaLinea.precio)
     console.log('Características:', caracteristicasProducto)
     
+    // Obtener las características del producto para incluir la imagen
+    const datosProducto = dataService.getProductoCaracteristicas(productoSeleccionado.id)
+    
     const nueva: LineaPresupuesto = {
       id: Date.now().toString(),
       tipo: 'existente',
       producto: {
         id: productoSeleccionado.id,
-        nombre: productoSeleccionado.nombre
+        nombre: productoSeleccionado.nombre,
+        imagen: datosProducto?.imagen // Incluir la imagen del producto
       },
       referencia: nuevaLinea.referencia || '',
       caracteristicasPermanentes: {},
@@ -585,7 +592,8 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
             tipo: 'existente' as const,
             producto: {
               id: productoSeleccionado.id,
-              nombre: productoSeleccionado.nombre
+              nombre: productoSeleccionado.nombre,
+              imagen: configuracionProducto?.imagen // Incluir la imagen del producto
             },
             referencia: nuevaLinea.referencia || '',
             caracteristicasPermanentes,
@@ -724,6 +732,7 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
         datosCliente: clienteSeleccionado,
         lineas,
         opcionesGlobales,
+        descripcionOpcionesGlobales,
         total,
         estado: estadoPresupuesto
       }
@@ -775,7 +784,24 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
       : null
 
     return (
-      <div key={linea.id} className="space-y-2">
+      <div key={linea.id} className="flex gap-3">
+        {/* Imagen del producto */}
+        <div className="flex-shrink-0">
+          {linea.producto.imagen || productoConfig?.imagen ? (
+            <img 
+              src={linea.producto.imagen || productoConfig?.imagen} 
+              alt={linea.producto.nombre}
+              className="w-12 h-12 object-cover rounded-lg shadow border"
+            />
+          ) : (
+            <div className="w-12 h-12 bg-zinc-100 dark:bg-zinc-700 rounded-lg shadow border flex items-center justify-center text-zinc-400">
+              <span className="text-xs text-center">Sin<br />img</span>
+            </div>
+          )}
+        </div>
+        
+        {/* Información del producto */}
+        <div className="flex-1 space-y-2">
           <div className="flex items-center gap-2">
             <span className="font-medium">{linea.producto.nombre}</span>
             {linea.referencia && (
@@ -787,7 +813,7 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
         
           {/* Mostrar características permanentes */}
           {linea.caracteristicasPermanentes && Object.entries(linea.caracteristicasPermanentes).length > 0 && (
-          <div className="ml-4 text-sm text-zinc-600 dark:text-zinc-400">
+          <div className="text-sm text-zinc-600 dark:text-zinc-400">
             {Object.entries(linea.caracteristicasPermanentes).map(([nombre, { valor }]) => {
               const label = productoConfig?.caracteristicasPermanentes?.[nombre]?.label || nombre
               return (
@@ -802,7 +828,7 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
         {/* Mostrar características seleccionables activas */}
         {linea.caracteristicasSeleccionables && 
          Object.entries(linea.caracteristicasSeleccionables).filter(([_, { activada }]) => activada).length > 0 && (
-          <div className="ml-4 text-sm">
+          <div className="text-sm">
             <span className="text-zinc-600 dark:text-zinc-400">Opciones incluidas:</span>
             {Object.entries(linea.caracteristicasSeleccionables)
               .filter(([_, { activada }]) => activada)
@@ -817,6 +843,7 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
               })}
             </div>
           )}
+        </div>
       </div>
     )
   }
@@ -1402,9 +1429,25 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
 
       {/* Tabla de opciones globales */}
       <div className="border border-zinc-200 dark:border-zinc-700 rounded-lg p-4 mt-6">
-        <div className="flex justify-between items-center mb-2">
+        <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-medium">Opciones globales del presupuesto</h3>
           <Button type="button" onClick={abrirModalNuevaOpcionGlobal}>Añadir opción</Button>
+        </div>
+        
+        {/* Campo para personalizar la descripción */}
+        <div className="mb-4">
+          <label className="block text-sm font-medium mb-2">
+            Descripción de la sección (aparecerá en la vista del cliente)
+          </label>
+          <Input
+            value={descripcionOpcionesGlobales}
+            onChange={(e) => setDescripcionOpcionesGlobales(e.target.value)}
+            placeholder="Opciones que afectan a todos los productos del presupuesto"
+            className="w-full"
+          />
+          <p className="text-xs text-zinc-500 mt-1">
+            Esta descripción aparecerá en la vista compacta cuando el cliente revise el presupuesto
+          </p>
         </div>
         <table className="w-full text-sm">
           <thead>

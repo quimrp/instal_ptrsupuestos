@@ -16,10 +16,10 @@ export default function EditarClientePage() {
     cargarCliente()
   }, [params.id])
   
-  const cargarCliente = () => {
+  const cargarCliente = async () => {
     try {
       if (params.id && typeof params.id === 'string') {
-        const data = dataService.getCliente(params.id)
+        const data = await dataService.getCliente(params.id)
         if (data) {
           setCliente(data)
         } else {

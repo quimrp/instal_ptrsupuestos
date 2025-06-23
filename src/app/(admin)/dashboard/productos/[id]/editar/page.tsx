@@ -5,24 +5,30 @@ import { useRouter, useParams } from 'next/navigation'
 import { Button } from '@/components/catalyst/button'
 import { Input } from '@/components/catalyst/input'
 import { Fieldset, Legend, Field, Label } from '@/components/catalyst/fieldset'
-import { type CaracteristicaProducto } from '@/services/dataService'
+import { type CaracteristicaPermanente, type CaracteristicaSeleccionable } from '@/services/dataService'
 import { dataService } from '@/services/dataService'
 import { CaracteristicasForm } from '@/components/productos/CaracteristicasForm'
 
 type Producto = {
   id: string
   nombre: string
-  caracteristicasPermanentes: Record<string, CaracteristicaProducto>
-  caracteristicasSeleccionables: Record<string, CaracteristicaProducto & { activadaPorDefecto: boolean }>
+  descripcion?: string
+  caracteristicasPermanentes: Record<string, CaracteristicaPermanente>
+  caracteristicasSeleccionables: Record<string, CaracteristicaSeleccionable>
   precioBase?: number
+  imagen?: string
 }
 
 export default function EditarProductoPage() {
   const [producto, setProducto] = useState<Producto | null>(null)
   const [nombre, setNombre] = useState('')
-  const [caracteristicasPermanentes, setCaracteristicasPermanentes] = useState<Record<string, CaracteristicaProducto>>({})
-  const [caracteristicasSeleccionables, setCaracteristicasSeleccionables] = useState<Record<string, CaracteristicaProducto & { activadaPorDefecto: boolean }>>({})
+  const [descripcion, setDescripcion] = useState('')
+  const [caracteristicasPermanentes, setCaracteristicasPermanentes] = useState<Record<string, CaracteristicaPermanente>>({})
+  const [caracteristicasSeleccionables, setCaracteristicasSeleccionables] = useState<Record<string, CaracteristicaSeleccionable>>({})
   const [precioBase, setPrecioBase] = useState<number | undefined>(undefined)
+  const [imagen, setImagen] = useState<File | null>(null)
+  const [imagenActual, setImagenActual] = useState<string | null>(null)
+  const [preview, setPreview] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [cargando, setCargando] = useState(true)
   const router = useRouter()
@@ -36,14 +42,18 @@ export default function EditarProductoPage() {
           setProducto({
             id: params.id as string,
             nombre: productoData.nombre,
+            descripcion: productoData.descripcion,
             caracteristicasPermanentes: productoData.caracteristicasPermanentes || {},
             caracteristicasSeleccionables: productoData.caracteristicasSeleccionables || {},
-            precioBase: productoData.precioBase
+            precioBase: productoData.precioBase,
+            imagen: productoData.imagen
           })
           setNombre(productoData.nombre)
+          setDescripcion(productoData.descripcion || '')
           setCaracteristicasPermanentes(productoData.caracteristicasPermanentes || {})
           setCaracteristicasSeleccionables(productoData.caracteristicasSeleccionables || {})
           setPrecioBase(productoData.precioBase)
+          setImagenActual(productoData.imagen || null)
         }
       } catch (error) {
         console.error('Error al cargar producto:', error)
@@ -58,6 +68,24 @@ export default function EditarProductoPage() {
     }
   }, [params.id])
 
+  const handleImagenChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] || null
+    setImagen(file)
+    if (file) {
+      const reader = new FileReader()
+      reader.onloadend = () => setPreview(reader.result as string)
+      reader.readAsDataURL(file)
+    } else {
+      setPreview(null)
+    }
+  }
+
+  const eliminarImagen = () => {
+    setImagen(null)
+    setPreview(null)
+    setImagenActual(null)
+  }
+
   const handleGuardar = async () => {
     try {
       setError(null)
@@ -67,11 +95,26 @@ export default function EditarProductoPage() {
         return
       }
 
+      // Convertir imagen a base64 si hay una nueva
+      let imagenBase64 = imagenActual
+      if (imagen) {
+        const reader = new FileReader()
+        imagenBase64 = await new Promise<string>((resolve) => {
+          reader.onloadend = () => resolve(reader.result as string)
+          reader.readAsDataURL(imagen)
+        })
+      } else if (imagenActual === null) {
+        // Si se eliminó la imagen
+        imagenBase64 = undefined
+      }
+
       await dataService.actualizarProducto(params.id as string, {
         nombre: nombre.trim(),
+        descripcion,
         caracteristicasPermanentes,
         caracteristicasSeleccionables,
-        precioBase
+        precioBase,
+        imagen: imagenBase64
       })
 
       router.push(`/dashboard/productos/${params.id}`)
@@ -82,8 +125,8 @@ export default function EditarProductoPage() {
   }
 
   const handleCaracteristicasChange = (
-    nuevasCaracteristicasPermanentes: Record<string, CaracteristicaProducto>,
-    nuevasCaracteristicasSeleccionables: Record<string, CaracteristicaProducto & { activadaPorDefecto: boolean }>,
+    nuevasCaracteristicasPermanentes: Record<string, CaracteristicaPermanente>,
+    nuevasCaracteristicasSeleccionables: Record<string, CaracteristicaSeleccionable>,
     nuevoPrecioBase?: number
   ) => {
     setCaracteristicasPermanentes(nuevasCaracteristicasPermanentes)
@@ -130,6 +173,57 @@ export default function EditarProductoPage() {
               placeholder="Ej: Ventana, Puerta, Mampara..."
             />
           </Field>
+
+          <Field className="space-y-2">
+            <Label>Descripción del Producto</Label>
+            <Input
+              type="text"
+              value={descripcion}
+              onChange={(e) => setDescripcion(e.target.value)}
+              placeholder="Ej: Producto de madera, vidrio, etc."
+            />
+          </Field>
+
+          <Field className="space-y-2">
+            <Label>Imagen del Producto</Label>
+            <div className="space-y-4">
+              {/* Mostrar imagen actual o preview */}
+              {(preview || imagenActual) && (
+                <div className="relative inline-block">
+                  <img 
+                    src={preview || imagenActual || ''} 
+                    alt="Imagen del producto" 
+                    className="max-h-40 rounded shadow border"
+                  />
+                  <Button
+                    type="button"
+                    onClick={eliminarImagen}
+                    className="absolute -top-2 -right-2 bg-red-500 hover:bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs"
+                  >
+                    ×
+                  </Button>
+                </div>
+              )}
+              
+              {/* Placeholder si no hay imagen */}
+              {!preview && !imagenActual && (
+                <div className="max-h-40 w-32 bg-zinc-100 dark:bg-zinc-700 rounded shadow border flex items-center justify-center text-zinc-400">
+                  <span className="text-sm">Sin imagen</span>
+                </div>
+              )}
+              
+              {/* Input para seleccionar imagen */}
+              <Input
+                type="file"
+                accept="image/*"
+                onChange={handleImagenChange}
+              />
+              
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                {imagenActual ? 'Selecciona una nueva imagen para reemplazar la actual' : 'Selecciona una imagen para el producto'}
+              </p>
+            </div>
+          </Field>
         </Fieldset>
 
         <Fieldset>
@@ -145,7 +239,7 @@ export default function EditarProductoPage() {
         <div className="flex justify-end gap-3">
           <Button
             onClick={() => router.push(`/dashboard/productos/${producto.id}`)}
-            variant="outline"
+            outline
           >
             Cancelar
           </Button>

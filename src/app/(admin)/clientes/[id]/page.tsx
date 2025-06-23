@@ -31,7 +31,7 @@ export default function DetalleClientePage() {
   const cargarDatos = async () => {
     try {
       if (params.id && typeof params.id === 'string') {
-        const clienteData = dataService.getCliente(params.id)
+        const clienteData = await dataService.getCliente(params.id)
         if (clienteData) {
           setCliente(clienteData)
           

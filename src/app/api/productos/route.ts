@@ -53,6 +53,7 @@ function validarProducto(producto: any): producto is ProductoCaracteristicas {
     typeof producto === 'object' &&
     typeof producto.nombre === 'string' &&
     (typeof producto.precioBase === 'undefined' || typeof producto.precioBase === 'number') &&
+    (typeof producto.imagen === 'undefined' || typeof producto.imagen === 'string') &&
     typeof producto.caracteristicasPermanentes === 'object' &&
     Object.values(producto.caracteristicasPermanentes).every(validarCaracteristicaPermanente) &&
     typeof producto.caracteristicasSeleccionables === 'object' &&
@@ -73,7 +74,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const { nombre, caracteristicasPermanentes, caracteristicasSeleccionables, precioBase } = await request.json()
+    const { nombre, caracteristicasPermanentes, caracteristicasSeleccionables, precioBase, imagen } = await request.json()
     
     // Validar datos
     if (!nombre || typeof nombre !== 'string') {
@@ -97,7 +98,8 @@ export async function POST(request: Request) {
       nombre,
       precioBase: precioBase || 0,
       caracteristicasPermanentes: caracteristicasPermanentes || {},
-      caracteristicasSeleccionables: caracteristicasSeleccionables || {}
+      caracteristicasSeleccionables: caracteristicasSeleccionables || {},
+      ...(imagen && { imagen }) // Incluir imagen si está presente
     }
 
     // Validar estructura del producto
@@ -120,7 +122,7 @@ export async function POST(request: Request) {
 
 export async function PUT(request: Request) {
   try {
-    const { id, nombre, caracteristicasPermanentes, caracteristicasSeleccionables, precioBase } = await request.json()
+    const { id, nombre, caracteristicasPermanentes, caracteristicasSeleccionables, precioBase, imagen } = await request.json()
     
     // Validar datos
     if (!id || typeof id !== 'string') {
@@ -141,7 +143,8 @@ export async function PUT(request: Request) {
       nombre: nombre || productos[id].nombre,
       precioBase: precioBase ?? productos[id].precioBase ?? 0,
       caracteristicasPermanentes: caracteristicasPermanentes || productos[id].caracteristicasPermanentes || {},
-      caracteristicasSeleccionables: caracteristicasSeleccionables || productos[id].caracteristicasSeleccionables || {}
+      caracteristicasSeleccionables: caracteristicasSeleccionables || productos[id].caracteristicasSeleccionables || {},
+      ...(imagen !== undefined && { imagen }) // Incluir imagen si está presente (permite null para eliminar)
     }
 
     // Validar estructura del producto

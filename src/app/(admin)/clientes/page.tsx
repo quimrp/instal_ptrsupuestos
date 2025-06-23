@@ -116,7 +116,7 @@ export default function ClientesPage() {
       ) : clientesFiltrados.length === 0 ? (
         <div className="text-center py-8 bg-zinc-50 dark:bg-zinc-800 rounded-lg">
           <Text className="text-zinc-500 dark:text-zinc-400">
-            No se encontraron clientes que coincidan con "{busqueda}"
+            No se encontraron clientes que coincidan con &quot;{busqueda}&quot;
           </Text>
         </div>
       ) : (

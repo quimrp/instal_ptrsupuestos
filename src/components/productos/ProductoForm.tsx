@@ -11,7 +11,7 @@ type ProductoFormProps = {
     id: string
     nombre: string
   }
-  onGuardar: (producto: { nombre: string }) => void
+  onGuardar: (producto: { nombre: string; imagen?: File | null }) => void
   onCancelar: () => void
 }
 

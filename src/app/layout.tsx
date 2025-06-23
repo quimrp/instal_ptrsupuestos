@@ -1,6 +1,5 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Example } from '@/components/sidebar'
 
 export const metadata: Metadata = {
   title: 'Presupuestos Next',
@@ -18,7 +17,7 @@ export default function RootLayout({
         className="antialiased"
         suppressHydrationWarning
       >
-        <Example>{children}</Example>
+        {children}
       </body>
     </html>
   )

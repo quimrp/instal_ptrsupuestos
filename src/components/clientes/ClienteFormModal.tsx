@@ -131,7 +131,7 @@ export function ClienteFormModal({ onClienteCreado, onCancelar }: ClienteFormMod
               type="text"
               value={formData.nombre}
               onChange={(e) => setFormData({...formData, nombre: e.target.value})}
-              invalid={!!errors.nombre}
+              data-invalid={!!errors.nombre}
             />
             {errors.nombre && (
               <ErrorMessage>{errors.nombre}</ErrorMessage>
@@ -141,12 +141,12 @@ export function ClienteFormModal({ onClienteCreado, onCancelar }: ClienteFormMod
           {formData.tipoCliente === 'particular' && (
             <Field>
               <Label>Apellidos *</Label>
-              <Input
-                type="text"
-                value={formData.apellidos}
-                onChange={(e) => setFormData({...formData, apellidos: e.target.value})}
-                invalid={!!errors.apellidos}
-              />
+                          <Input
+              type="text"
+              value={formData.apellidos}
+              onChange={(e) => setFormData({...formData, apellidos: e.target.value})}
+              data-invalid={!!errors.apellidos}
+            />
               {errors.apellidos && (
                 <ErrorMessage>{errors.apellidos}</ErrorMessage>
               )}
@@ -164,7 +164,7 @@ export function ClienteFormModal({ onClienteCreado, onCancelar }: ClienteFormMod
               type="text"
               value={formData.nif}
               onChange={(e) => setFormData({...formData, nif: e.target.value.toUpperCase()})}
-              invalid={!!errors.nif}
+              data-invalid={!!errors.nif}
               maxLength={9}
             />
             {errors.nif && (
@@ -178,7 +178,7 @@ export function ClienteFormModal({ onClienteCreado, onCancelar }: ClienteFormMod
               type="tel"
               value={formData.telefono}
               onChange={(e) => setFormData({...formData, telefono: e.target.value})}
-              invalid={!!errors.telefono}
+              data-invalid={!!errors.telefono}
               maxLength={9}
             />
             {errors.telefono && (
@@ -190,12 +190,12 @@ export function ClienteFormModal({ onClienteCreado, onCancelar }: ClienteFormMod
         {/* Email y Dirección */}
         <Field>
           <Label>Email *</Label>
-          <Input
-            type="email"
-            value={formData.email}
-            onChange={(e) => setFormData({...formData, email: e.target.value})}
-            invalid={!!errors.email}
-          />
+                      <Input
+              type="email"
+              value={formData.email}
+              onChange={(e) => setFormData({...formData, email: e.target.value})}
+              data-invalid={!!errors.email}
+            />
           {errors.email && (
             <ErrorMessage>{errors.email}</ErrorMessage>
           )}

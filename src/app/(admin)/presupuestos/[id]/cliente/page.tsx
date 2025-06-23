@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { dataService } from '@/services/dataService'
+import { dataService, type Presupuesto } from '@/services/dataService'
 import { PresupuestoClienteView } from '@/components/presupuestos/PresupuestoClienteView'
 
 export default function PresupuestoClientePage() {
-  const [presupuesto, setPresupuesto] = useState(null)
+  const [presupuesto, setPresupuesto] = useState<Presupuesto | null>(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const params = useParams()
@@ -34,7 +34,9 @@ export default function PresupuestoClientePage() {
     cargarPresupuesto()
   }, [params.id])
 
-  const handleGuardar = async (presupuestoActualizado) => {
+  const handleGuardar = async (presupuestoActualizado: Presupuesto) => {
+    if (!presupuesto) return
+    
     try {
       await dataService.actualizarPresupuesto(presupuesto.id, presupuestoActualizado)
       router.push(`/presupuestos/${presupuesto.id}`)

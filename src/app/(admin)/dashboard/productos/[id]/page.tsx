@@ -4,15 +4,16 @@ import { useState, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { Button } from '@/components/catalyst/button'
 import { PencilIcon } from '@heroicons/react/20/solid'
-import { type CaracteristicaProducto } from '@/services/dataService'
+import { type CaracteristicaPermanente, type CaracteristicaSeleccionable } from '@/services/dataService'
 import { dataService } from '@/services/dataService'
 
 type Producto = {
   id: string
   nombre: string
-  caracteristicasPermanentes: Record<string, CaracteristicaProducto>
-  caracteristicasSeleccionables: Record<string, CaracteristicaProducto>
+  caracteristicasPermanentes: Record<string, CaracteristicaPermanente>
+  caracteristicasSeleccionables: Record<string, CaracteristicaSeleccionable>
   precioBase?: number
+  imagen?: string
 }
 
 export default function DetalleProductoPage() {
@@ -35,7 +36,8 @@ export default function DetalleProductoPage() {
         nombre: productoData.nombre,
         caracteristicasPermanentes: productoData.caracteristicasPermanentes || {},
         caracteristicasSeleccionables: productoData.caracteristicasSeleccionables || {},
-        precioBase: productoData.precioBase
+        precioBase: productoData.precioBase,
+        imagen: productoData.imagen
       })
     } else {
       router.push('/dashboard/productos')
@@ -58,14 +60,33 @@ export default function DetalleProductoPage() {
   return (
     <div className="max-w-5xl mx-auto p-6 space-y-6">
       <div className="flex justify-between items-start">
-        <div>
-          <h1 className="text-2xl font-bold">{producto.nombre}</h1>
-          {producto.precioBase !== undefined && (
-            <p className="text-lg text-zinc-600 dark:text-zinc-400 mt-1">
-              Precio Base: {producto.precioBase}€
-            </p>
-          )}
+        <div className="flex gap-6">
+          {/* Imagen del producto */}
+          <div className="flex-shrink-0">
+            {producto.imagen ? (
+              <img 
+                src={producto.imagen} 
+                alt={producto.nombre}
+                className="w-32 h-32 object-cover rounded-lg shadow border"
+              />
+            ) : (
+              <div className="w-32 h-32 bg-zinc-100 dark:bg-zinc-700 rounded-lg shadow border flex items-center justify-center text-zinc-400">
+                <span className="text-sm text-center">Sin<br />imagen</span>
+              </div>
+            )}
+          </div>
+          
+          {/* Información del producto */}
+          <div>
+            <h1 className="text-2xl font-bold">{producto.nombre}</h1>
+            {producto.precioBase !== undefined && (
+              <p className="text-lg text-zinc-600 dark:text-zinc-400 mt-1">
+                Precio Base: {producto.precioBase}€
+              </p>
+            )}
+          </div>
         </div>
+        
         <Button
           onClick={() => router.push(`/dashboard/productos/${producto.id}/editar`)}
           className="gap-2"
@@ -90,9 +111,6 @@ export default function DetalleProductoPage() {
                 )}
                 {caracteristica.tipo === 'text' && (
                   <>Tipo: Texto</>
-                )}
-                {caracteristica.precioBase !== undefined && (
-                  <><br />Precio Base: {caracteristica.precioBase}€</>
                 )}
               </p>
             </div>

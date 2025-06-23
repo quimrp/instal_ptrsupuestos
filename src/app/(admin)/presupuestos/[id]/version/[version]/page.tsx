@@ -217,20 +217,20 @@ export default function VersionPresupuestoPage() {
             <TableRow key={linea.id}>
               <TableCell>
                 <div className="flex items-center gap-2">
-                  {linea.tipo === 'nuevo' && (
+                  {linea.tipo === 'personalizado' && (
                     <SparklesIcon className="h-4 w-4 text-green-600" />
                   )}
                   <div>
                     <Text className="font-medium">
-                      {linea.tipo === 'existente' ? linea.producto?.nombre : linea.descripcion}
+                      {linea.tipo === 'existente' ? linea.producto?.nombre : linea.producto?.nombre}
                     </Text>
-                    {linea.caracteristicas && (
+                    {(linea.caracteristicasPermanentes || linea.caracteristicasSeleccionables) && (
                       <Text className="text-sm text-zinc-500 mt-1">
-                        {Object.entries(linea.caracteristicas)
-                          .filter(([_, value]) => value)
-                          .map(([key, value]) => (
+                        {Object.entries({...linea.caracteristicasPermanentes, ...linea.caracteristicasSeleccionables})
+                          .filter(([_, caracteristica]) => caracteristica.valor)
+                          .map(([key, caracteristica]) => (
                             <span key={key} className="inline-block mr-3">
-                              <span className="font-medium">{key}:</span> {value}
+                              <span className="font-medium">{key}:</span> {caracteristica.valor}
                             </span>
                           ))}
                       </Text>

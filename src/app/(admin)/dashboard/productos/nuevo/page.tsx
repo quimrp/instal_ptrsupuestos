@@ -11,6 +11,7 @@ import { CaracteristicasForm } from '@/components/productos/CaracteristicasForm'
 
 export default function NuevoProductoPage() {
   const [nombre, setNombre] = useState('')
+  const [descripcion, setDescripcion] = useState('')
   const [caracteristicasPermanentes, setCaracteristicasPermanentes] = useState<Record<string, CaracteristicaPermanente>>({})
   const [caracteristicasSeleccionables, setCaracteristicasSeleccionables] = useState<Record<string, CaracteristicaSeleccionable>>({})
   const [precioBase, setPrecioBase] = useState<number | undefined>(undefined)
@@ -28,11 +29,22 @@ export default function NuevoProductoPage() {
         return
       }
 
+      // Convertir imagen a base64 si existe
+      let imagenBase64: string | undefined = undefined
+      if (imagen) {
+        const reader = new FileReader()
+        imagenBase64 = await new Promise((resolve) => {
+          reader.onloadend = () => resolve(reader.result as string)
+          reader.readAsDataURL(imagen)
+        })
+      }
+
       await dataService.crearProducto(nombre.trim(), {
+        descripcion,
         caracteristicasPermanentes,
         caracteristicasSeleccionables,
         precioBase,
-        imagen
+        imagen: imagenBase64
       })
       router.push('/dashboard/productos')
     } catch (error) {
@@ -92,6 +104,16 @@ export default function NuevoProductoPage() {
           </Field>
 
           <Field className="space-y-2">
+            <Label>Descripción del Producto</Label>
+            <Input
+              type="text"
+              value={descripcion}
+              onChange={(e) => setDescripcion(e.target.value)}
+              placeholder="Descripción del producto..."
+            />
+          </Field>
+
+          <Field className="space-y-2">
             <Label>Imagen del Producto</Label>
             <Input
               type="file"
@@ -117,7 +139,7 @@ export default function NuevoProductoPage() {
         <div className="flex justify-end gap-3">
           <Button
             onClick={() => router.push('/dashboard/productos')}
-            variant="outline"
+            outline
           >
             Cancelar
           </Button>

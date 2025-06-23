@@ -3,6 +3,7 @@ import { type ProductoCaracteristicas } from '@/services/dataService'
 export const productosCaracteristicas: Record<string, ProductoCaracteristicas> = {
   "ventana": {
     "nombre": "Ventana",
+    "descripcion": "Ventana de aluminio de alta calidad con diferentes opciones de apertura y cristales",
     "precioBase": 300,
     "caracteristicasPermanentes": {
       "marca": {
@@ -71,6 +72,7 @@ export const productosCaracteristicas: Record<string, ProductoCaracteristicas> =
   },
   "puerta": {
     "nombre": "Puerta",
+    "descripcion": "Puerta de entrada con múltiples opciones de material y sistemas de seguridad",
     "precioBase": 450,
     "caracteristicasPermanentes": {
       "material": {
@@ -120,6 +122,7 @@ export const productosCaracteristicas: Record<string, ProductoCaracteristicas> =
   },
   "toldo": {
     "nombre": "Toldo",
+    "descripcion": "Toldo retráctil para terrazas y balcones con opciones de motorización",
     "precioBase": 200,
     "caracteristicasPermanentes": {
       "modelo": {
@@ -169,6 +172,7 @@ export const productosCaracteristicas: Record<string, ProductoCaracteristicas> =
   },
   "mampara": {
     "nombre": "Mampara",
+    "descripcion": "Mampara de ducha en cristal templado con perfiles de aluminio",
     "precioBase": 350,
     "caracteristicasPermanentes": {
       "tipo": {
