@@ -1,0 +1,16 @@
+# Cambios necesarios para PresupuestoForm.tsx
+
+## 1. Añadir estado fechaCaducidad
+Línea después de 68:
+const [fechaCaducidad, setFechaCaducidad] = useState<string>('')
+
+## 2. Inicializar fecha de caducidad en useEffect
+En el useEffect que carga presupuestoInicial, añadir:
+setFechaCaducidad(presupuestoInicial.fechaCaducidad || '')
+
+## 3. Añadir fechaCaducidad al objeto datosPresupuesto
+En la función guardarPresupuesto, añadir fechaCaducidad al objeto datosPresupuesto:
+fechaCaducidad: fechaCaducidad || undefined
+
+## 4. Añadir campo visual en el encabezado
+Crear un campo de fecha junto al selector de estado 

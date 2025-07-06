@@ -5,7 +5,6 @@ import { useParams, useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { dataService } from '@/services/dataService'
 import { PresupuestoClienteView } from '@/components/presupuestos/PresupuestoClienteView'
-import { ComentariosWordPress } from '@/components/comunicacion/ComentariosWordPress'
 import type { Presupuesto } from '@/services/dataService'
 
 export default function PresupuestoPublicoPage() {
@@ -106,18 +105,6 @@ export default function PresupuestoPublicoPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <PresupuestoClienteView presupuesto={presupuesto} onGuardar={handleGuardar} />
-      
-      <div className="max-w-4xl mx-auto px-4 my-12">
-        <div className="border-t border-zinc-200"></div>
-      </div>
-      
-      <div className="max-w-4xl mx-auto px-4">
-        <ComentariosWordPress 
-          presupuestoId={presupuesto.id}
-          clienteId={presupuesto.clienteId || presupuesto.datosCliente?.id || ''}
-          esAdmin={session?.user?.email === 'admin@presupuestos.com'}
-        />
-      </div>
     </div>
   )
 } 

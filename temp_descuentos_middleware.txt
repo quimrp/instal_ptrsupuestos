@@ -1,0 +1,15 @@
+import React, { useState } from 'react'
+import { useRouter } from 'next/router'
+
+const [descuentosAplicados, setDescuentosAplicados] = useState<DescuentoAplicadoFormulario[]>([])
+const router = useRouter()
+const esEdicion = !!presupuestoInicial
+
+// Funciones para manejar descuentos
+const handleDescuentoAplicado = (descuento: DescuentoAplicadoFormulario) => {
+  setDescuentosAplicados(prev => [...prev, descuento])
+}
+
+const handleDescuentoRemovido = (descuentoId: string) => {
+  setDescuentosAplicados(prev => prev.filter(d => d.id !== descuentoId))
+} 

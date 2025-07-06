@@ -26,6 +26,7 @@ import { CaracteristicasTable } from './CaracteristicasTable'
 import { NuevaCaracteristicaModal } from './NuevaCaracteristicaModal'
 import { CaracteristicasSeleccionables } from './CaracteristicasSeleccionables'
 import { Switch } from '@/components/catalyst/switch'
+// import DescuentosPresupuestoForm, { type DescuentoAplicadoFormulario } from '@/components/descuentos/DescuentosPresupuestoForm'
 import type { OpcionGlobalPresupuesto } from '@/types/presupuesto'
 
 type Producto = {
@@ -67,6 +68,7 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
   const [mostrarAlertaCliente, setMostrarAlertaCliente] = useState(false)
   const [mensajeAlerta, setMensajeAlerta] = useState('')
   const [estadoPresupuesto, setEstadoPresupuesto] = useState<EstadoPresupuesto>('borrador')
+  const [fechaCaducidad, setFechaCaducidad] = useState<string>('')
   const [nuevaLinea, setNuevaLinea] = useState<NuevaLinea>({
     cantidad: 1,
     precio: 0,
@@ -85,6 +87,8 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
     precio: number
     activada: boolean
   }>(null)
+  // Estado para descuentos
+  // const [descuentosAplicados, setDescuentosAplicados] = useState<DescuentoAplicadoFormulario[]>([])
   const router = useRouter()
   const esEdicion = !!presupuestoInicial
 
@@ -125,6 +129,7 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
     if (presupuestoInicial) {
       setLineas(presupuestoInicial.lineas)
       setEstadoPresupuesto(presupuestoInicial.estado || 'borrador')
+      setFechaCaducidad(presupuestoInicial.fechaCaducidad || '')
       
       // Cargar cliente si existe
       if (presupuestoInicial.clienteId) {
@@ -709,9 +714,6 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
     setOpcionesGlobales(prev => prev.map(o => o.id === id ? { ...o, activada: !o.activada } : o))
   }
 
-  const totalOpcionesGlobales = opcionesGlobales.reduce((sum, o) => o.activada ? sum + o.precio : sum, 0)
-  const totalPresupuesto = lineas.reduce((sum, linea) => sum + (linea.cantidad * linea.precio), 0) + totalOpcionesGlobales
-
   const guardarPresupuesto = async () => {
     if (!clienteSeleccionado) {
       setMensajeAlerta('Debes seleccionar un cliente')
@@ -734,7 +736,8 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
         opcionesGlobales,
         descripcionOpcionesGlobales,
         total,
-        estado: estadoPresupuesto
+        estado: estadoPresupuesto,
+        fechaCaducidad: fechaCaducidad || undefined
       }
       if (presupuestoInicial) {
         await dataService.actualizarPresupuesto(presupuestoInicial.id, datosPresupuesto)
@@ -747,6 +750,24 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
       setMensajeAlerta(error instanceof Error ? error.message : 'Error al guardar presupuesto')
     }
   }
+
+  // Calcular totales
+  const subtotalLineas = lineas.reduce((total, linea) => total + (linea.cantidad * linea.precio), 0)
+  const subtotalOpcionesGlobales = opcionesGlobales
+    .filter(opcion => opcion.activada)
+    .reduce((total, opcion) => total + opcion.precio, 0)
+  const subtotalSinDescuentos = subtotalLineas + subtotalOpcionesGlobales
+  
+  // Calcular el mejor descuento aplicado
+  // const mejorDescuentoAplicado = descuentosAplicados.length > 0 
+  //   ? descuentosAplicados.reduce((mejor, actual) => 
+  //       actual.ahorro_calculado > mejor.ahorro_calculado ? actual : mejor
+  //     )
+  //   : null
+  
+  // const totalDescuento = mejorDescuentoAplicado?.ahorro_calculado || 0
+  const totalDescuento = 0
+  const totalPresupuesto = Math.max(0, subtotalSinDescuentos - totalDescuento)
 
   const getNumeroCompleto = () => {
     if (!esEdicion && numeroPresupuesto) {
@@ -870,23 +891,39 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
         </div>
         
         {/* Selector de estado */}
-        <div>
-          <label className="block text-sm font-medium mb-1">Estado</label>
-          <Listbox 
-            value={estadoPresupuesto} 
-            onChange={setEstadoPresupuesto}
-            className="min-w-[150px]"
-          >
-            {estadosDisponibles.map((estado) => (
-              <ListboxOption key={estado.value} value={estado.value}>
-                <ListboxLabel className="flex items-center gap-2">
-                  <Badge color={getEstadoColor(estado.value) as any} className="text-xs">
-                    {estado.label}
-                  </Badge>
-                </ListboxLabel>
-              </ListboxOption>
-            ))}
-          </Listbox>
+        <div className="flex gap-4">
+          <div>
+            <label className="block text-sm font-medium mb-1">Estado</label>
+            <Listbox 
+              value={estadoPresupuesto} 
+              onChange={setEstadoPresupuesto}
+              className="min-w-[150px]"
+            >
+              {estadosDisponibles.map((estado) => (
+                <ListboxOption key={estado.value} value={estado.value}>
+                  <ListboxLabel className="flex items-center gap-2">
+                    <Badge color={getEstadoColor(estado.value) as any} className="text-xs">
+                      {estado.label}
+                    </Badge>
+                  </ListboxLabel>
+                </ListboxOption>
+              ))}
+            </Listbox>
+          </div>
+          
+          <div>
+            <label className="block text-sm font-medium mb-1">Fecha de Caducidad</label>
+            <Input
+              type="date"
+              value={fechaCaducidad}
+              onChange={(e) => setFechaCaducidad(e.target.value)}
+              className="min-w-[160px]"
+              placeholder="Opcional"
+            />
+            <p className="text-xs text-zinc-500 mt-1">
+              Si no se especifica, se calculará automáticamente (+10 días)
+            </p>
+          </div>
         </div>
       </div>
 
@@ -1410,20 +1447,32 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
       )}
 
       {/* Botón para guardar presupuesto */}
-      {lineas.length > 0 && (
-        <div className="flex justify-end gap-3">
-          <Button
-            onClick={() => router.push('/presupuestos/lista')}
-            className="bg-zinc-200 hover:bg-zinc-300 text-zinc-900"
-          >
-            Cancelar
-          </Button>
-          <Button 
-            onClick={guardarPresupuesto}
-            className="bg-green-600 hover:bg-green-700 text-white"
-          >
-            {presupuestoInicial ? 'Actualizar Presupuesto' : 'Crear Presupuesto'}
-          </Button>
+      <div className="flex justify-end gap-3 mt-6">
+        <Button
+          onClick={() => router.push('/presupuestos/lista')}
+          className="bg-zinc-200 hover:bg-zinc-300 text-zinc-900"
+        >
+          Cancelar
+        </Button>
+        <Button 
+          onClick={guardarPresupuesto}
+          className="bg-green-600 hover:bg-green-700 text-white"
+          disabled={!clienteSeleccionado}
+        >
+          {presupuestoInicial ? 'Actualizar Presupuesto' : 'Crear Presupuesto'}
+        </Button>
+      </div>
+      
+      {/* Mensaje de ayuda cuando no hay líneas */}
+      {lineas.length === 0 && !clienteSeleccionado && (
+        <div className="text-center py-4 text-zinc-500 text-sm">
+          Selecciona un cliente y agrega productos para poder guardar el presupuesto
+        </div>
+      )}
+      
+      {lineas.length === 0 && clienteSeleccionado && (
+        <div className="text-center py-4 text-zinc-500 text-sm">
+          Agrega al menos un producto para poder guardar el presupuesto
         </div>
       )}
 

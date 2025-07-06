@@ -6,9 +6,22 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/components/catalyst/button'
 import type { Presupuesto } from '@/services/dataService'
 
+// Tipo para los datos del cliente
+type Cliente = {
+  id: string
+  nombre: string
+  apellidos: string
+  nif: string
+  direccion: string
+  telefono: string
+  email: string
+  tipoCliente: 'particular' | 'empresa'
+}
+
 export default function ClienteDashboardPage() {
   const { data: session, status } = useSession()
   const [presupuestos, setPresupuestos] = useState<Presupuesto[]>([])
+  const [clienteData, setClienteData] = useState<Cliente | null>(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
@@ -27,8 +40,28 @@ export default function ClienteDashboardPage() {
       return
     }
 
+    cargarDatosCliente()
     cargarPresupuestos()
   }, [session, status, router])
+
+  const cargarDatosCliente = async () => {
+    try {
+      // Importar los datos directamente del archivo
+      const clientesModule = await import('@/data/clientes.json')
+      const clientes = clientesModule.default.clientes || []
+      
+      const cliente = clientes.find((c: Cliente) => c.email === session?.user?.email)
+      
+      if (cliente) {
+        setClienteData(cliente)
+        console.log('✅ Datos del cliente cargados:', cliente.nombre)
+      } else {
+        console.log('❌ Cliente no encontrado con email:', session?.user?.email)
+      }
+    } catch (error) {
+      console.error('❌ Error al cargar datos del cliente:', error)
+    }
+  }
 
   const cargarPresupuestos = async () => {
     try {
@@ -80,6 +113,16 @@ export default function ClienteDashboardPage() {
     return `${presupuesto.numero}/${presupuesto.version || 1}`
   }
 
+  const getNombreCompleto = () => {
+    if (!clienteData) return session?.user?.name || 'Usuario'
+    
+    if (clienteData.tipoCliente === 'empresa') {
+      return clienteData.nombre
+    }
+    
+    return `${clienteData.nombre} ${clienteData.apellidos}`.trim()
+  }
+
   if (status === 'loading' || cargando) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -112,31 +155,103 @@ export default function ClienteDashboardPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-zinc-900 dark:to-zinc-800">
       <div className="max-w-6xl mx-auto p-6">
-        {/* Header */}
-        <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-xl p-8 mb-6 border border-zinc-200 dark:border-zinc-700">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">
-                Mis Presupuestos
-              </h1>
-              <p className="text-zinc-600 dark:text-zinc-400 mt-2">
-                Bienvenido, {session?.user?.name}
-              </p>
+        
+        {/* NUEVO: Encabezado con datos del cliente */}
+        {clienteData && (
+          <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl shadow-2xl p-6 sm:p-8 mb-6 text-white">
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6">
+              {/* Avatar y datos principales */}
+              <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-white/20 rounded-full flex items-center justify-center mb-4 border-4 border-white/30">
+                  <span className="text-3xl sm:text-4xl">
+                    {clienteData.tipoCliente === 'empresa' ? '🏢' : '👤'}
+                  </span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-bold mb-2">
+                  {getNombreCompleto()}
+                </h1>
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">
+                    {clienteData.tipoCliente === 'empresa' ? '🏢 Empresa' : '👤 Particular'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Información de contacto */}
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-xl">📧</span>
+                    <span className="text-sm font-medium opacity-90">Email</span>
+                  </div>
+                  <p className="font-semibold break-all">{clienteData.email}</p>
+                </div>
+
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-xl">📱</span>
+                    <span className="text-sm font-medium opacity-90">Teléfono</span>
+                  </div>
+                  <p className="font-semibold">{clienteData.telefono}</p>
+                </div>
+
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-xl">🆔</span>
+                    <span className="text-sm font-medium opacity-90">NIF/CIF</span>
+                  </div>
+                  <p className="font-semibold">{clienteData.nif}</p>
+                </div>
+
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-xl">📍</span>
+                    <span className="text-sm font-medium opacity-90">Dirección</span>
+                  </div>
+                  <p className="font-semibold text-sm leading-relaxed">{clienteData.direccion}</p>
+                </div>
+              </div>
+
+              {/* Botón de cerrar sesión */}
+              <div className="flex flex-col gap-4">
+                <Button
+                  onClick={() => router.push('/api/auth/signout')}
+                  className="bg-white/20 hover:bg-white/30 text-white border-2 border-white/30 px-6 py-3 font-semibold transition-all"
+                >
+                  🚪 Cerrar Sesión
+                </Button>
+              </div>
             </div>
-            <Button
-              onClick={() => router.push('/api/auth/signout')}
-              className="bg-zinc-200 hover:bg-zinc-300 text-zinc-900 px-4 py-2"
-            >
-              Cerrar Sesión
-            </Button>
           </div>
-        </div>
+        )}
+
+        {/* Header simplificado (si no hay datos del cliente) */}
+        {!clienteData && (
+          <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-xl p-8 mb-6 border border-zinc-200 dark:border-zinc-700">
+            <div className="flex justify-between items-center">
+              <div>
+                <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">
+                  Mis Presupuestos
+                </h1>
+                <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+                  Bienvenido, {session?.user?.name}
+                </p>
+              </div>
+              <Button
+                onClick={() => router.push('/api/auth/signout')}
+                className="bg-zinc-200 hover:bg-zinc-300 text-zinc-900 px-4 py-2"
+              >
+                Cerrar Sesión
+              </Button>
+            </div>
+          </div>
+        )}
 
         {/* Lista de presupuestos */}
         <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-xl border border-zinc-200 dark:border-zinc-700">
           <div className="p-6 border-b border-zinc-200 dark:border-zinc-700">
             <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
-              Tus Presupuestos ({presupuestos.length})
+              📋 Tus Presupuestos ({presupuestos.length})
             </h2>
           </div>
 

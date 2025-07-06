@@ -5,7 +5,7 @@ export interface EmailNotificacion {
   to: string
   subject: string
   content: string
-  type: 'nuevo_comentario_admin' | 'nuevo_comentario_cliente' | 'respuesta_comentario'
+  type: 'nuevo_comentario_admin' | 'nuevo_comentario_cliente' | 'respuesta_comentario' | 'solicitud_actualizacion'
 }
 
 export interface DatosComentario {
@@ -19,8 +19,20 @@ export interface DatosComentario {
   enlacePresupuesto: string
 }
 
+export interface DatosSolicitudActualizacion {
+  presupuestoId: string
+  presupuestoNumero: string
+  clienteNombre: string
+  clienteEmail: string
+  fechaCaducidad: string
+  enlacePresupuestoAdmin: string
+}
+
 export class EmailService {
   
+  // Email del administrador configurado
+  private static readonly EMAIL_ADMIN = 'quimrp2008@yahoo.es'
+
   // Plantilla para notificar al admin de nuevo comentario de cliente
   static crearEmailNuevoComentarioAdmin(datos: DatosComentario): EmailNotificacion {
     const subject = `[Presupuestos] Nuevo comentario de ${datos.autorNombre}`
@@ -78,7 +90,7 @@ export class EmailService {
     `.trim()
 
     return {
-      to: 'admin@presupuestos.com', // Email del admin
+      to: this.EMAIL_ADMIN, // Email del admin configurado
       subject,
       content,
       type: 'nuevo_comentario_admin'
@@ -145,6 +157,63 @@ export class EmailService {
       content,
       type: 'respuesta_comentario'
     }
+  }
+
+  // Nueva función para notificar solicitud de actualización
+  static async notificarSolicitudActualizacion(datos: DatosSolicitudActualizacion): Promise<EmailNotificacion> {
+    const email: EmailNotificacion = {
+      to: this.EMAIL_ADMIN,
+      subject: `🔄 Solicitud de Actualización - Presupuesto #${datos.presupuestoNumero}`,
+      content: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <h2 style="color: #dc3545; margin: 0;">⚠️ Solicitud de Actualización de Presupuesto</h2>
+          </div>
+          
+          <div style="background-color: white; padding: 20px; border: 1px solid #dee2e6; border-radius: 8px;">
+            <h3 style="color: #495057;">Detalles del Presupuesto:</h3>
+            <ul style="color: #6c757d; line-height: 1.6;">
+              <li><strong>Número de Presupuesto:</strong> #${datos.presupuestoNumero}</li>
+              <li><strong>Cliente:</strong> ${datos.clienteNombre}</li>
+              <li><strong>Email del Cliente:</strong> ${datos.clienteEmail}</li>
+              <li><strong>Fecha de Caducidad:</strong> ${datos.fechaCaducidad}</li>
+              <li><strong>ID del Presupuesto:</strong> ${datos.presupuestoId}</li>
+            </ul>
+            
+            <div style="margin: 20px 0; padding: 15px; background-color: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
+              <p style="margin: 0; color: #856404;">
+                <strong>📋 Acción Requerida:</strong><br>
+                El cliente ha solicitado una actualización de este presupuesto caducado. 
+                Revisa y actualiza los precios si es necesario.
+              </p>
+            </div>
+            
+            <div style="text-align: center; margin: 25px 0;">
+              <a href="${datos.enlacePresupuestoAdmin}" 
+                 style="background-color: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block;">
+                🔗 Ver Presupuesto en el Panel de Administración
+              </a>
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #dee2e6; color: #6c757d; font-size: 14px;">
+              <p><strong>Fecha de Solicitud:</strong> ${new Date().toLocaleString('es-ES')}</p>
+              <p>Este email se envió automáticamente desde el sistema de presupuestos.</p>
+            </div>
+          </div>
+        </div>
+      `,
+      type: 'solicitud_actualizacion'
+    }
+
+    // Simular envío (aquí integrarías con tu servicio de email real)
+    console.log('📧 EMAIL DE SOLICITUD DE ACTUALIZACIÓN:', {
+      to: email.to,
+      subject: email.subject,
+      presupuesto: datos.presupuestoNumero,
+      cliente: datos.clienteNombre
+    })
+
+    return email
   }
 
   // Función principal para enviar email (simulada por ahora)

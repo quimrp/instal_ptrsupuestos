@@ -220,6 +220,10 @@ export function Example({ children }: { children?: React.ReactNode }) {
                           <SidebarItem href="/comentarios" current={pathname === '/comentarios'}>
                             <ChatBubbleLeftRightIcon className="h-5 w-5 mr-2" />
                             <SidebarLabel>Comentarios</SidebarLabel>
+          </SidebarItem>
+          <SidebarItem href="/descuentos" current={pathname === "/descuentos"}>
+            <TicketIcon className="h-4 w-4" />
+            <SidebarLabel>Descuentos</SidebarLabel>
                           </SidebarItem>
                           
                           <SidebarItem href="/events" current={pathname === '/events'}>
@@ -377,6 +381,10 @@ export function Example({ children }: { children?: React.ReactNode }) {
                   <SidebarItem href="/comentarios" current={pathname === '/comentarios'}>
                     <ChatBubbleLeftRightIcon className="h-5 w-5 mr-2" />
                     <SidebarLabel>Comentarios</SidebarLabel>
+          </SidebarItem>
+          <SidebarItem href="/descuentos" current={pathname === "/descuentos"}>
+            <TicketIcon className="h-4 w-4" />
+            <SidebarLabel>Descuentos</SidebarLabel>
                   </SidebarItem>
                   
                   <SidebarItem href="/events" current={pathname === '/events'}>

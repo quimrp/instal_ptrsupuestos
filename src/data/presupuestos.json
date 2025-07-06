@@ -5,8 +5,9 @@
       "numero": "20250635",
       "version": 1,
       "fecha": "2025-01-23T09:30:00.000Z",
+      "fechaCaducidad": "2025-07-19",
       "clienteId": "1",
-      "cliente": "Juan García López",
+      "cliente": "Juan",
       "datosCliente": {
         "id": "1",
         "nombre": "Juan",
@@ -61,12 +62,116 @@
           "nombre": "Transporte e Instalación",
           "descripcion": "Servicio completo de transporte y montaje profesional",
           "precio": 500,
-          "activada": true
+          "activada": false
         }
       ],
       "descripcionOpcionesGlobales": "Servicios adicionales que mejoran tu experiencia",
-      "total": 9800,
+      "total": 6800,
       "estado": "enviado",
+      "versiones": []
+    },
+    {
+      "id": "1748856453158",
+      "numero": "20250636",
+      "version": 1,
+      "fecha": "2025-01-23T10:00:00.000Z",
+      "clienteId": "1",
+      "cliente": "Juan García López",
+      "datosCliente": {
+        "id": "1",
+        "nombre": "Juan",
+        "apellidos": "García López",
+        "nif": "12345678A",
+        "direccion": "Calle Mayor 123, 28001 Madrid",
+        "telefono": "666123456",
+        "email": "juan.garcia@email.com",
+        "tipoCliente": "particular"
+      },
+      "lineas": [
+        {
+          "id": "linea-2",
+          "tipo": "existente",
+          "producto": {
+            "id": "cocina-moderna",
+            "nombre": "Cocina Básica",
+            "descripcion": "Cocina simple para pruebas"
+          },
+          "caracteristicasPermanentes": {
+            "estilo": {
+              "valor": "Clásico"
+            }
+          },
+          "caracteristicasSeleccionables": {},
+          "cantidad": 1,
+          "precio": 3000
+        }
+      ],
+      "opcionesGlobales": [],
+      "total": 3000,
+      "estado": "borrador",
+      "versiones": []
+    },
+    {
+      "numero": "20250637",
+      "clienteId": "1",
+      "cliente": "Juan",
+      "datosCliente": {
+        "id": "1",
+        "nombre": "Juan",
+        "apellidos": "García López",
+        "nif": "12345678A",
+        "direccion": "Calle Mayor 123, 28001 Madrid",
+        "telefono": "666123456",
+        "email": "juan.garcia@email.com",
+        "tipoCliente": "particular"
+      },
+      "lineas": [
+        {
+          "id": "1751210125706",
+          "tipo": "existente",
+          "producto": {
+            "id": "puerta",
+            "nombre": "Puerta"
+          },
+          "referencia": "",
+          "caracteristicasPermanentes": {
+            "material": {
+              "valor": "Madera maciza",
+              "activada": true
+            },
+            "ancho": {
+              "valor": 700,
+              "activada": true
+            },
+            "alto": {
+              "valor": 2000,
+              "activada": true
+            }
+          },
+          "caracteristicasSeleccionables": {
+            "manilla": {
+              "valor": "Manilla básica",
+              "precio": 25,
+              "activada": true
+            },
+            "cerradura": {
+              "valor": "Estándar",
+              "precio": 0,
+              "activada": true
+            }
+          },
+          "cantidad": 1,
+          "precio": 475
+        }
+      ],
+      "opcionesGlobales": [],
+      "descripcionOpcionesGlobales": "Opciones que afectan a todos los productos del presupuesto",
+      "total": 475,
+      "estado": "enviado",
+      "fechaCaducidad": "2025-07-26",
+      "id": "1751210131761",
+      "version": 1,
+      "fecha": "2025-06-29T15:15:31.761Z",
       "versiones": []
     }
   ]

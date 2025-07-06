@@ -4,11 +4,13 @@ import React, { useState, useEffect, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import { Button } from '@/components/catalyst/button'
 import { Switch } from '@/components/catalyst/switch'
-import { Alert, AlertTitle, AlertDescription, AlertBody, AlertActions } from '@/components/catalyst/alert'
 import { dataService } from '@/services/dataService'
 import { PersonalizacionModal } from './PersonalizacionModal'
 import { OpcionesGlobalesModal } from './OpcionesGlobalesModal'
 import { ComentariosWordPress } from '@/components/comunicacion/ComentariosWordPress'
+import { EmailService, type DatosSolicitudActualizacion } from '@/lib/emailService'
+import DescuentosPresupuesto from '@/components/descuentos/DescuentosPresupuesto'
+import { CountdownTimer } from '@/components/ui/CountdownTimer'
 import type { Presupuesto, LineaPresupuesto, CaracteristicaValor } from '@/services/dataService'
 
 type PresupuestoClienteViewProps = {
@@ -20,6 +22,7 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
   const [lineas, setLineas] = useState<LineaPresupuesto[]>(presupuesto.lineas || [])
   const [modificado, setModificado] = useState(false)
   const [guardando, setGuardando] = useState(false)
+  const [mostrarBannerCaducado, setMostrarBannerCaducado] = useState(false)
   const [opcionesGlobales, setOpcionesGlobales] = useState<Record<string, boolean>>(() => {
     if (presupuesto.opcionesGlobales && Array.isArray(presupuesto.opcionesGlobales)) {
       const inicial: Record<string, boolean> = {}
@@ -33,6 +36,12 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
   const [modalOpcionesGlobalesAbierto, setModalOpcionesGlobalesAbierto] = useState(false)
   const [mostrarAlertaSalir, setMostrarAlertaSalir] = useState(false)
   const [salidaPendiente, setSalidaPendiente] = useState<(() => void) | null>(null)
+  const [descuentosUrgentes, setDescuentosUrgentes] = useState<Array<{
+    id: string
+    nombre: string
+    fechaFin: Date
+    tipo: 'urgencia_temporal'
+  }>>([])
   const timerRef = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
@@ -102,6 +111,31 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
       if (timerRef.current) clearTimeout(timerRef.current)
     }
   }, [modificado, lineas, opcionesGlobales])
+
+  // Cargar descuentos urgentes
+  useEffect(() => {
+    const cargarDescuentosUrgentes = async () => {
+      try {
+        const response = await fetch(`/api/descuentos?presupuestoId=${presupuesto.id}&estado=validado`)
+        const descuentos = await response.json()
+        
+        const urgentes = descuentos
+          .filter((d: any) => d.tipo === 'urgencia_temporal')
+          .map((d: any) => ({
+            id: d.id,
+            nombre: d.nombre,
+            fechaFin: new Date(d.fechaFin),
+            tipo: 'urgencia_temporal' as const
+          }))
+        
+        setDescuentosUrgentes(urgentes)
+      } catch (error) {
+        console.error('Error cargando descuentos urgentes:', error)
+      }
+    }
+
+    cargarDescuentosUrgentes()
+  }, [presupuesto.id])
 
   const abrirModalPersonalizacion = (linea: LineaPresupuesto) => {
     setLineaSeleccionada(linea)
@@ -203,34 +237,325 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
 
   const totalPresupuesto = lineas.reduce((sum, linea) => sum + (linea.cantidad * linea.precio), 0) + totalOpcionesGlobales
 
+  // Función para solicitar actualización de presupuesto
+  const solicitarActualizacion = async () => {
+    try {
+      const fechaValidez = presupuesto.fechaCaducidad 
+        ? new Date(presupuesto.fechaCaducidad)
+        : new Date(Date.now() + (10 * 24 * 60 * 60 * 1000))
+      
+      // Enviar email de notificación al administrador
+      const datosNotificacion = {
+        presupuestoId: presupuesto.id,
+        presupuestoNumero: presupuesto.numero || presupuesto.id,
+        clienteNombre: presupuesto.datosCliente?.nombre || presupuesto.cliente || 'Cliente sin nombre',
+        clienteEmail: presupuesto.datosCliente?.email || 'sin@email.com',
+        fechaCaducidad: fechaValidez.toLocaleDateString('es-ES'),
+        fechaSolicitud: new Date().toLocaleString('es-ES')
+      }
+      
+      // Simular envío de notificación (aquí se integraría con un servicio real)
+      console.log('📧 SOLICITUD DE ACTUALIZACIÓN DE PRESUPUESTO:', {
+        destinatario: 'quimrp2008@yahoo.es',
+        asunto: `🔄 Solicitud de Actualización - Presupuesto #${datosNotificacion.presupuestoNumero}`,
+        datos: datosNotificacion
+      })
+      
+      // Mostrar mensaje de confirmación elegante
+      const crearMensajePersonalizado = () => {
+        // Crear un modal personalizado más elegante
+        const overlay = document.createElement('div')
+        overlay.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 10000;
+          font-family: system-ui, -apple-system, sans-serif;
+        `
+        
+        const modal = document.createElement('div')
+        modal.style.cssText = `
+          background: white;
+          padding: 40px;
+          border-radius: 16px;
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+          text-align: center;
+          max-width: 400px;
+          width: 90%;
+          animation: modalAppear 0.3s ease-out;
+        `
+        
+        modal.innerHTML = `
+          <div style="font-size: 48px; margin-bottom: 20px;">✨</div>
+          <h2 style="color: #059669; margin: 0 0 16px 0; font-size: 24px; font-weight: 600;">
+            ¡Gracias por tu interés!
+          </h2>
+          <p style="color: #6b7280; margin: 0 0 24px 0; line-height: 1.5;">
+            Hemos recibido tu solicitud de actualización.<br>
+            Te contactaremos lo antes posible con un presupuesto actualizado.
+          </p>
+          <button id="cerrarMensaje" style="
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+          ">
+            Perfecto
+          </button>
+        `
+        
+        // Agregar estilos de animación
+        const style = document.createElement('style')
+        style.textContent = `
+          @keyframes modalAppear {
+            from {
+              opacity: 0;
+              transform: scale(0.9) translateY(-20px);
+            }
+            to {
+              opacity: 1;
+              transform: scale(1) translateY(0);
+            }
+          }
+        `
+        document.head.appendChild(style)
+        
+        overlay.appendChild(modal)
+        document.body.appendChild(overlay)
+        
+        // Cerrar modal
+        const botonCerrar = modal.querySelector('#cerrarMensaje')
+        const cerrarModal = () => {
+          overlay.style.animation = 'modalAppear 0.2s ease-in reverse'
+          setTimeout(() => {
+            // Verificar que los elementos existen antes de removerlos
+            if (overlay && overlay.parentNode) {
+              overlay.parentNode.removeChild(overlay)
+            }
+            if (style && style.parentNode) {
+              style.parentNode.removeChild(style)
+            }
+          }, 200)
+        }
+        
+        botonCerrar?.addEventListener('click', cerrarModal)
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) cerrarModal()
+        })
+        
+        // Auto cerrar después de 5 segundos
+        setTimeout(cerrarModal, 5000)
+      }
+      
+      // Simular un pequeño delay para dar sensación de envío
+      await new Promise(resolve => setTimeout(resolve, 800))
+      
+      // Mostrar mensaje personalizado
+      crearMensajePersonalizado()
+      
+    } catch (error) {
+      console.error('❌ Error al solicitar actualización:', error)
+      alert('❌ Error al enviar la solicitud. Por favor, inténtalo de nuevo.')
+    }
+  }
+
   return (
     <div className="max-w-5xl mx-auto p-6 space-y-6">
-      {/* Header con navegación */}
-      <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-sm border border-zinc-200 dark:border-zinc-700">
-      <div className="flex justify-between items-start">
-        <div>
-            <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-              Personalizar Presupuesto #{presupuesto.numero}
-            </h1>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-1">
-            Seleccione las características adicionales que desea incluir
-          </p>
-        </div>
-          <div className="flex gap-3">
-            <a 
-              href={`/p/${presupuesto.id}`}
-              className="inline-flex items-center px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-700 dark:text-zinc-300 font-medium rounded-lg transition-colors duration-200"
-            >
-              👁️ Ver Presupuesto Final
-            </a>
-        {modificado && (
-          <Button onClick={handleGuardar} className="bg-green-600 hover:bg-green-700">
-                💾 Guardar Cambios
-          </Button>
-        )}
+      
+      {/* Banner de Caducidad cuando se ve el presupuesto caducado - ARRIBA DE TODO */}
+      {mostrarBannerCaducado && (() => {
+        const fechaValidez = presupuesto.fechaCaducidad 
+          ? new Date(presupuesto.fechaCaducidad)
+          : (() => {
+              const fechaPresupuesto = new Date(presupuesto.fecha)
+              const fechaCalculada = new Date(fechaPresupuesto)
+              fechaCalculada.setDate(fechaCalculada.getDate() + 10)
+              return fechaCalculada
+            })()
+        
+        return (
+          <div className="bg-red-600 text-white sticky top-0 z-40 shadow-lg rounded-lg">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="text-2xl">⚠️</div>
+                  <div>
+                    <h3 className="font-bold text-lg">Este presupuesto está caducado</h3>
+                    <p className="text-red-100">
+                      Perdió su validez el {fechaValidez.toLocaleDateString('es-ES')}. Los precios pueden haber cambiado.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Button
+                    onClick={solicitarActualizacion}
+                    className="bg-white text-red-600 hover:bg-red-50 font-semibold px-6 py-2"
+                  >
+                    Solicitar Actualización
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
+        )
+      })()}
+
+      {/* Encabezado principal reestructurado */}
+      <div className="bg-white dark:bg-zinc-900 rounded-lg shadow-sm border border-zinc-200 dark:border-zinc-700 p-6">
+        {/* Título grande principal */}
+        <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-6">
+          Presupuesto
+        </h1>
+        
+        <div className="flex flex-col lg:flex-row justify-between items-start gap-6">
+          {/* Lado izquierdo: Número, versión y fecha de validez */}
+          <div>
+            <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+              #{presupuesto.numero || presupuesto.id.slice(-6)}
+            </div>
+            <div className="text-lg text-zinc-600 dark:text-zinc-400 mt-1">
+              Versión {presupuesto.version || 1}
+            </div>
+            {(presupuesto.fechaCaducidad || presupuesto.fecha) && (
+              <div className="text-sm text-zinc-500 dark:text-zinc-400 mt-2">
+                Válido hasta: {(() => {
+                  // Si hay fecha de caducidad específica, usarla; si no, calcular 10 días desde la fecha del presupuesto
+                  const fechaValidez = presupuesto.fechaCaducidad 
+                    ? new Date(presupuesto.fechaCaducidad)
+                    : (() => {
+                        const fechaPresupuesto = new Date(presupuesto.fecha)
+                        const fechaCalculada = new Date(fechaPresupuesto)
+                        fechaCalculada.setDate(fechaCalculada.getDate() + 10) // 10 días de validez
+                        return fechaCalculada
+                      })()
+                  
+                  return fechaValidez.toLocaleDateString('es-ES', {
+                    day: '2-digit',
+                    month: '2-digit', 
+                    year: 'numeric'
+                  })
+                })()}
+              </div>
+            )}
+          </div>
+
+          {/* Lado derecho: Datos del cliente */}
+          {presupuesto.datosCliente && (
+            <div className="text-left lg:text-right">
+              <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                {presupuesto.datosCliente.tipoCliente === 'empresa' 
+                  ? presupuesto.datosCliente.nombre 
+                  : `${presupuesto.datosCliente.nombre} ${presupuesto.datosCliente.apellidos}`.trim()
+                }
+              </h2>
+              <div className="text-lg text-zinc-600 dark:text-zinc-400 mt-1">
+                {presupuesto.datosCliente.email}
+              </div>
+            </div>
+          )}
         </div>
       </div>
+
+      {/* Mensaje de Caducidad - OVERLAY COMPLETO */}
+      {(() => {
+        // Calcular si el presupuesto ha caducado
+        const fechaValidez = presupuesto.fechaCaducidad 
+          ? new Date(presupuesto.fechaCaducidad)
+          : (() => {
+              const fechaPresupuesto = new Date(presupuesto.fecha)
+              const fechaCalculada = new Date(fechaPresupuesto)
+              fechaCalculada.setDate(fechaCalculada.getDate() + 10) // 10 días de validez
+              return fechaCalculada
+            })()
+        
+        const hoy = new Date()
+        const haCaducado = hoy > fechaValidez
+        
+        if (!haCaducado) return null
+        
+        return (
+          <div className="fixed inset-0 bg-red-600 text-white z-50 flex items-center justify-center">
+            <div className="max-w-2xl mx-auto text-center p-8">
+              <div className="mb-6">
+                <div className="text-6xl mb-4">⚠️</div>
+                <h1 className="text-4xl font-bold mb-4">
+                  PRESUPUESTO CADUCADO
+                </h1>
+                <p className="text-xl mb-6">
+                  Este presupuesto perdió su validez el {fechaValidez.toLocaleDateString('es-ES', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                  })}
+                </p>
+                <p className="text-lg mb-8 opacity-90">
+                  Los precios mostrados pueden haber cambiado. Solicita una actualización para obtener un presupuesto vigente con precios actuales.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button
+                    color="white"
+                    className="bg-white text-red-600 hover:bg-gray-100 font-semibold px-8 py-3"
+                    onClick={solicitarActualizacion}
+                  >
+                    Solicitar Presupuesto Actualizado
+                  </Button>
+                  <Button
+                    className="bg-red-800 hover:bg-red-900 text-white font-semibold px-8 py-3"
+                    onClick={() => {
+                      // Activar el banner de caducado y cerrar overlay
+                      setMostrarBannerCaducado(true)
+                      const overlay = document.querySelector('.fixed.inset-0.bg-red-600') as HTMLElement
+                      if (overlay) overlay.style.display = 'none'
+                    }}
+                  >
+                    Ver Presupuesto Caducado
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+      })()}
+
+      {/* Countdown del presupuesto */}
+      {(() => {
+        // Calcular la fecha de validez
+        const fechaValidez = presupuesto.fechaCaducidad 
+          ? new Date(presupuesto.fechaCaducidad)
+          : (() => {
+              const fechaPresupuesto = new Date(presupuesto.fecha)
+              const fechaCalculada = new Date(fechaPresupuesto)
+              fechaCalculada.setDate(fechaCalculada.getDate() + 10) // 10 días de validez
+              return fechaCalculada
+            })()
+        
+        const hoy = new Date()
+        const haCaducado = hoy > fechaValidez
+        
+        // Solo mostrar countdown si no ha caducado
+        if (haCaducado) return null
+        
+        return (
+          <CountdownTimer 
+            fechaValidez={fechaValidez}
+            descuentosUrgentes={descuentosUrgentes}
+            onPresupuestoCaducado={() => {
+              setMostrarBannerCaducado(true)
+            }}
+          />
+        )
+      })()}
 
       <div className="space-y-6">
         {lineas.map((linea) => {
@@ -241,74 +566,62 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
             .filter(caracteristica => caracteristica.activada).length
           
           return (
-            <div key={linea.id} className="bg-white dark:bg-zinc-800 rounded-xl p-4 sm:p-6 border border-zinc-200 dark:border-zinc-700 shadow-sm hover:shadow-md transition-all">
-              {/* Layout móvil mejorado */}
+            <div key={linea.id} className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-700 shadow-sm">
               <div className="flex flex-col sm:flex-row gap-4">
                 {/* Imagen del producto */}
-                <div className="flex-shrink-0 mx-auto sm:mx-0">
+                <div className="flex-shrink-0">
                   {linea.producto.imagen || producto?.imagen ? (
                     <img 
                       src={linea.producto.imagen || producto?.imagen} 
                       alt={linea.producto.nombre}
-                      className="w-20 h-20 sm:w-16 sm:h-16 object-cover rounded-xl shadow border"
+                      className="w-16 h-16 object-cover rounded-lg border border-zinc-200 dark:border-zinc-700"
                     />
                   ) : (
-                    <div className="w-20 h-20 sm:w-16 sm:h-16 bg-zinc-100 dark:bg-zinc-700 rounded-xl shadow border flex items-center justify-center text-zinc-400">
-                      <span className="text-xs text-center leading-tight">Sin<br />imagen</span>
+                    <div className="w-16 h-16 bg-zinc-100 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700 flex items-center justify-center">
+                      <span className="text-xs text-zinc-400">Sin imagen</span>
                     </div>
                   )}
                 </div>
                 
-                {/* Información del producto - Layout mejorado para móvil */}
-                <div className="flex-1 text-center sm:text-left">
-                  <h3 className="text-xl sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-2">
+                {/* Información del producto */}
+                <div className="flex-1">
+                  <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">
                     {linea.producto.nombre}
                   </h3>
                   {(linea.producto.descripcion || producto?.descripcion) && (
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2 line-clamp-2">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
                       {linea.producto.descripcion || producto?.descripcion}
                     </p>
                   )}
-                  {linea.referencia && (
-                    <p className="text-xs text-zinc-500 dark:text-zinc-500 mb-3">
-                      Referencia: {linea.referencia}
-                    </p>
-                  )}
                   
-                  {/* Info compacta para móvil */}
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-4">
-                    <span className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-700 px-3 py-1 rounded-full">
-                      📦 {linea.cantidad} unidad{linea.cantidad !== 1 ? 'es' : ''}
+                  <div className="flex flex-wrap items-center gap-2 mb-4">
+                    <span className="text-sm text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800 px-3 py-1 rounded-full">
+                      {linea.cantidad} unidad{linea.cantidad !== 1 ? 'es' : ''}
                     </span>
-                    {opcionesActivas > 0 ? (
-                      <span className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-800 px-3 py-1 rounded-full">
-                        ✅ {opcionesActivas} opción{opcionesActivas !== 1 ? 'es' : ''} activa{opcionesActivas !== 1 ? 's' : ''}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm text-zinc-500 bg-zinc-50 dark:bg-zinc-700 px-3 py-1 rounded-full">
-                        ⚪ Sin opciones activas
+                    {opcionesActivas > 0 && (
+                      <span className="text-sm text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800 px-3 py-1 rounded-full">
+                        {opcionesActivas} opción{opcionesActivas !== 1 ? 'es' : ''} activa{opcionesActivas !== 1 ? 's' : ''}
                       </span>
                     )}
                   </div>
                   
-                  {/* Precio y botón - Rediseñado para móvil */}
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div className="text-center sm:text-left">
-                      <div className="text-3xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
                         {linea.precio.toFixed(2)}€
                       </div>
                       {producto?.precioBase && linea.precio !== producto.precioBase && (
                         <p className="text-sm text-zinc-500">
-                          Precio base: {producto.precioBase}€
+                          Base: {producto.precioBase}€
                         </p>
                       )}
                     </div>
                     
                     <Button
                       onClick={() => abrirModalPersonalizacion(linea)}
-                      className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors"
+                      className="bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900"
                     >
-                      ⚙️ Personalizar Producto
+                      Personalizar
                     </Button>
                   </div>
                 </div>
@@ -317,50 +630,42 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
           )
         })}
 
-        {/* Opciones Globales Activas - Rediseñadas para móvil */}
+        {/* Opciones Globales Activas */}
         {presupuesto.opcionesGlobales && presupuesto.opcionesGlobales.filter(opcion => opcionesGlobales[opcion.id]).map((opcion) => (
-          <div key={opcion.id} className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-xl p-4 sm:p-6 border border-green-200 dark:border-green-700">
-            <div className="flex flex-col sm:flex-row gap-4">
-              {/* Icono mejorado */}
-              <div className="flex-shrink-0 mx-auto sm:mx-0">
-                <div className="w-20 h-20 sm:w-16 sm:h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl shadow-lg flex items-center justify-center">
-                  <span className="text-2xl text-white">🌟</span>
+          <div key={opcion.id} className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-700 shadow-sm">
+            <div className="flex gap-4">
+              <div className="flex-shrink-0">
+                <div className="w-16 h-16 bg-zinc-100 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700 flex items-center justify-center">
+                  <span className="text-lg">⭐</span>
                 </div>
               </div>
               
-              {/* Información mejorada */}
-              <div className="flex-1 text-center sm:text-left">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-                  <h3 className="text-xl sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <div className="flex-1">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
                     {opcion.nombre}
                   </h3>
-                  <span className="inline-flex items-center justify-center gap-2 text-sm font-medium text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-800 px-4 py-2 rounded-full">
-                    ✅ INCLUIDO
+                  <span className="text-sm text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800 px-3 py-1 rounded-full">
+                    Incluido
                   </span>
                 </div>
                 
                 {opcion.descripcion && (
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
                     {opcion.descripcion}
                   </p>
                 )}
                 
-                {/* Precio y botón para opciones globales */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                  <div className="text-center sm:text-left">
-                    <div className="text-2xl font-bold text-green-600 dark:text-green-400">
-                      +{opcion.precio.toFixed(2)}€
-                    </div>
-                    <p className="text-sm text-green-600 dark:text-green-400">
-                      Mejora incluida en el presupuesto
-                    </p>
+                <div className="flex items-center justify-between">
+                  <div className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                    +{opcion.precio.toFixed(2)}€
                   </div>
                   
                   <Button
                     onClick={abrirModalOpcionesGlobales}
-                    className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors"
+                    className="bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900"
                   >
-                    ⚙️ Gestionar Mejoras
+                    Gestionar
                   </Button>
                 </div>
               </div>
@@ -368,33 +673,42 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
           </div>
         ))}
 
-        {/* Resumen del Presupuesto - Rediseñado para móvil */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl p-6 shadow-sm border border-blue-200 dark:border-blue-700">
-          <h2 className="text-xl font-bold mb-6 text-blue-900 dark:text-blue-100 text-center sm:text-left">
-            📋 Resumen del Presupuesto
+        {/* Descuentos Disponibles */}
+        <DescuentosPresupuesto 
+          presupuestoId={presupuesto.id} 
+          totalPresupuesto={totalPresupuesto} 
+          onDescuentoAplicado={(descuento, valorAplicado) => {
+            console.log("Descuento aplicado:", descuento.nombre, valorAplicado)
+          }}
+        />
+
+        {/* Resumen del Presupuesto */}
+        <div className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-700 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-6">
+            Resumen del Presupuesto
           </h2>
           
-          <div className="space-y-4">
-            <div className="flex justify-between items-center py-2">
-              <span className="text-base text-zinc-700 dark:text-zinc-300">Subtotal productos:</span>
-              <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+          <div className="space-y-3">
+            <div className="flex justify-between text-zinc-700 dark:text-zinc-300">
+              <span>Subtotal productos:</span>
+              <span className="font-medium">
                 {lineas.reduce((sum, linea) => sum + (linea.cantidad * linea.precio), 0).toFixed(2)}€
               </span>
             </div>
             
             {totalOpcionesGlobales > 0 && (
-              <div className="flex justify-between items-center py-2">
-                <span className="text-base text-zinc-700 dark:text-zinc-300">Mejoras incluidas:</span>
-                <span className="text-lg font-semibold text-green-600 dark:text-green-400">
+              <div className="flex justify-between text-zinc-700 dark:text-zinc-300">
+                <span>Mejoras incluidas:</span>
+                <span className="font-medium">
                   +{totalOpcionesGlobales.toFixed(2)}€
                 </span>
               </div>
             )}
             
-            <div className="border-t border-blue-200 dark:border-blue-700 pt-4">
-              <div className="flex justify-between items-center">
-                <span className="text-2xl font-bold text-blue-900 dark:text-blue-100">TOTAL:</span>
-                <span className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+            <div className="border-t border-zinc-200 dark:border-zinc-700 pt-3 mt-3">
+              <div className="flex justify-between">
+                <span className="text-xl font-bold text-zinc-900 dark:text-zinc-100">TOTAL:</span>
+                <span className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
                   {totalPresupuesto.toFixed(2)}€
                 </span>
               </div>
@@ -402,69 +716,61 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
           </div>
           
           {modificado && (
-            <div className="mt-6 pt-6 border-t border-blue-200 dark:border-blue-700">
-              <div className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-4 border border-amber-200 dark:border-amber-700 mb-4">
+            <div className="mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-700">
+              <div className="bg-amber-50 dark:bg-amber-900/20 rounded-lg p-4 border border-amber-200 dark:border-amber-700 mb-4">
                 <p className="text-sm text-amber-800 dark:text-amber-200 text-center">
-                  ⚠️ Tienes cambios sin guardar en tu configuración personalizada
+                  Tienes cambios sin guardar
                 </p>
               </div>
               <Button
                 onClick={handleGuardar}
-                className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-4 px-6 rounded-xl transition-all"
+                className="w-full bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900"
               >
-                💾 Guardar Configuración Personalizada
+                Guardar Configuración
               </Button>
             </div>
           )}
         </div>
 
-        {/* Sección de Mejoras Disponibles - Rediseñada para móvil */}
+        {/* Mejoras Disponibles */}
         {presupuesto.opcionesGlobales && presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).length > 0 && (
-          <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-xl p-6 border border-amber-200 dark:border-amber-700">
-            <div className="text-center sm:text-left mb-6">
-              <div className="flex items-center justify-center sm:justify-start gap-3 mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl shadow-lg flex items-center justify-center">
-                  <span className="text-2xl text-white">💡</span>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-amber-900 dark:text-amber-100">
-                    Mejoras Disponibles
-                  </h3>
-                  <p className="text-sm text-amber-700 dark:text-amber-300">
-                    Opciones adicionales que puedes añadir
-                  </p>
-                </div>
-              </div>
+          <div className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-700 shadow-sm">
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
+                Mejoras Disponibles
+              </h3>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
+                Opciones adicionales que puedes añadir
+              </p>
               
               <Button
                 onClick={abrirModalOpcionesGlobales}
-                className="w-full sm:w-auto bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold py-4 px-8 rounded-xl transition-all"
+                className="bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900"
               >
-                ⚙️ Ver Todas las Mejoras Disponibles
+                Ver Todas las Mejoras
               </Button>
             </div>
 
-            {/* Lista compacta de opciones no activadas para móvil */}
             <div className="space-y-3">
               {presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).slice(0, 3).map((opcion) => (
-                <div key={opcion.id} className="bg-white dark:bg-zinc-800 rounded-xl p-4 border-2 border-dashed border-amber-300 dark:border-amber-600">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="text-center sm:text-left">
-                      <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 mb-1">
+                <div key={opcion.id} className="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-4 border-2 border-dashed border-zinc-200 dark:border-zinc-600">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <h4 className="font-medium text-zinc-900 dark:text-zinc-100">
                         {opcion.nombre}
                       </h4>
                       {opcion.descripcion && (
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                        <p className="text-sm text-zinc-600 dark:text-zinc-400">
                           {opcion.descripcion}
                         </p>
                       )}
                     </div>
-                    <div className="text-center sm:text-right">
-                      <div className="text-xl font-bold text-amber-600 dark:text-amber-400">
+                    <div className="text-right">
+                      <div className="font-bold text-zinc-900 dark:text-zinc-100">
                         +{opcion.precio.toFixed(2)}€
                       </div>
-                      <span className="text-xs text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-800 px-2 py-1 rounded-full">
-                        DISPONIBLE
+                      <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                        Disponible
                       </span>
                     </div>
                   </div>
@@ -472,10 +778,13 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
               ))}
               
               {presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).length > 3 && (
-                <div className="text-center mt-4">
-                  <p className="text-sm text-amber-700 dark:text-amber-300">
-                    Y {presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).length - 3} mejoras más disponibles
-                  </p>
+                <div className="text-center pt-2">
+                  <Button
+                    onClick={abrirModalOpcionesGlobales}
+                    className="text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-600 bg-transparent hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                  >
+                    Ver {presupuesto.opcionesGlobales.filter(opcion => !opcionesGlobales[opcion.id]).length - 3} más
+                  </Button>
                 </div>
               )}
             </div>
@@ -483,48 +792,25 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
         )}
       </div>
 
-      {mostrarAlertaSalir && (
-        <Alert open size="md" onClose={() => setMostrarAlertaSalir(false)}>
-          <AlertTitle>¿Quieres guardar los cambios?</AlertTitle>
-          <AlertDescription>
-            ¿Quieres guardar los cambios que has hecho en el presupuesto antes de salir?
-          </AlertDescription>
-          <AlertBody>
-            <AlertActions>
-              <Button onClick={() => {
-                handleGuardar()
-                setMostrarAlertaSalir(false)
-                if (salidaPendiente) salidaPendiente()
-              }} className="bg-green-600 hover:bg-green-700 text-white">
-                Guardar cambios
-              </Button>
-              <Button onClick={() => {
-                setMostrarAlertaSalir(false)
-                if (salidaPendiente) salidaPendiente()
-              }} className="bg-zinc-200 hover:bg-zinc-300 text-zinc-900">
-                Descartar
-              </Button>
-            </AlertActions>
-          </AlertBody>
-        </Alert>
-      )}
+      {/* Sección de Comentarios */}
+      <ComentariosWordPress 
+        presupuestoId={presupuesto.id} 
+        clienteId={presupuesto.clienteId || '1'} 
+      />
 
-      {/* Modal de personalización */}
+      {/* Modales */}
       {modalAbierto && lineaSeleccionada && (
         <PersonalizacionModal
           linea={lineaSeleccionada}
-          guardando={guardando}
           onGuardar={guardarPersonalizacion}
           onCerrar={cerrarModal}
         />
       )}
 
-      {/* Modal de opciones globales */}
       {modalOpcionesGlobalesAbierto && (
         <OpcionesGlobalesModal
           presupuesto={presupuesto}
           opcionesActivas={opcionesGlobales}
-          guardando={guardando}
           onGuardar={guardarOpcionesGlobales}
           onCerrar={cerrarModalOpcionesGlobales}
         />

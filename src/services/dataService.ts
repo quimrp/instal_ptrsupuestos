@@ -74,6 +74,7 @@ export type Presupuesto = {
   numero: string // Ej: 20250635 (año + 4 dígitos empezando desde 635)
   version: number // Ej: 1, 2, 3...
   fecha: string
+  fechaCaducidad?: string // Fecha hasta la cual es válido el presupuesto
   clienteId?: string
   cliente?: string
   datosCliente?: Cliente
