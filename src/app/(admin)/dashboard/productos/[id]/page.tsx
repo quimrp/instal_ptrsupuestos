@@ -26,10 +26,16 @@ export default function DetalleProductoPage() {
     cargarProducto()
   }, [params.id])
 
-  const cargarProducto = () => {
+  const cargarProducto = async () => {
     if (typeof params.id !== 'string') return
 
-    const productoData = dataService.getProductoCaracteristicas(params.id)
+    const productoData = await dataService.getProductoCaracteristicas(params.id)
+    console.log('📷 Datos del producto cargados:', { 
+      id: params.id, 
+      imagen: productoData?.imagen ? 'Sí tiene imagen' : 'No tiene imagen',
+      imagenLength: productoData?.imagen ? productoData.imagen.length : 0
+    })
+    
     if (productoData) {
       setProducto({
         id: params.id,
@@ -64,13 +70,19 @@ export default function DetalleProductoPage() {
           {/* Imagen del producto */}
           <div className="flex-shrink-0">
             {producto.imagen ? (
-              <img 
-                src={producto.imagen} 
-                alt={producto.nombre}
-                className="w-32 h-32 object-cover rounded-lg shadow border"
-              />
+              <div>
+                {console.log('📷 Renderizando imagen:', producto.imagen.substring(0, 50) + '...')}
+                <img 
+                  src={producto.imagen} 
+                  alt={producto.nombre}
+                  className="w-32 h-32 object-cover rounded-lg shadow border"
+                  onLoad={() => console.log('✅ Imagen cargada correctamente')}
+                  onError={(e) => console.error('❌ Error cargando imagen:', e)}
+                />
+              </div>
             ) : (
               <div className="w-32 h-32 bg-zinc-100 dark:bg-zinc-700 rounded-lg shadow border flex items-center justify-center text-zinc-400">
+                {console.log('📷 No hay imagen para mostrar')}
                 <span className="text-sm text-center">Sin<br />imagen</span>
               </div>
             )}

@@ -231,6 +231,46 @@ export const productosCaracteristicas: Record<string, ProductoCaracteristicas> =
         "activadaPorDefecto": true
       }
     }
+  },
+  "pack_energetico": {
+    "nombre": "Pack Energético",
+    "descripcion": "Pack de eficiencia energética que mejora automáticamente perfil y vidrio de todas las ventanas",
+    "precioBase": 200,
+    "categoria": "pack",
+    "caracteristicasPermanentes": {
+      "tipo_pack": {
+        "label": "Tipo de Pack",
+        "tipo": "select",
+        "opciones": ["Eficiencia Básica", "Eficiencia Premium", "Eficiencia Máxima"]
+      }
+    },
+    "caracteristicasSeleccionables": {
+      "aplicar_a_todas": {
+        "label": "Aplicar a todas las ventanas",
+        "tipo": "boolean",
+        "valor_defecto": true,
+        "incluyePrecio": false,
+        "activadaPorDefecto": true
+      }
+    },
+    // NUEVA FUNCIONALIDAD: Modificaciones automáticas
+    "modificacionesAutomaticas": {
+      "productos_objetivo": ["ventana"], // Solo aplicar a ventanas
+      "caracteristicas_a_modificar": {
+        "cristal": {
+          "nuevo_valor": "Triple",
+          "aplicar_solo": "si_no_configurado", // Respetar si ya está configurado
+          "razon": "Pack energético requiere vidrio triple para máxima eficiencia"
+        },
+        "serie": {
+          "nuevo_valor": "Serie 80",
+          "aplicar_solo": "siempre", // Cambiar siempre
+          "razon": "Pack energético incluye perfil premium Serie 80"
+        }
+      },
+      "mensaje_cliente": "✅ Pack Energético aplicado: vidrio triple y perfil Serie 80 en todas las ventanas",
+      "mensaje_confirmacion": "El Pack Energético mejorará automáticamente todas las ventanas del presupuesto. ¿Continuar?"
+    }
   }
 }
 

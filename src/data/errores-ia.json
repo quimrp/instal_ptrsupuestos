@@ -1,0 +1,9 @@
+[
+  {
+    "id": "error_1754126680745",
+    "timestamp": "2025-08-02T09:24:40.745Z",
+    "consulta": "mosquitera 2000 x 3000",
+    "tipoError": "RangeError",
+    "mensaje": "Medidas fuera de rango de fabricación"
+  }
+]

@@ -1,0 +1,674 @@
+[
+  {
+    "id": "consulta_1735227200000_abc123",
+    "timestamp": "2025-08-02T09:24:40.731Z",
+    "consulta": "precio mosquitera verde 100 x 120",
+    "respuesta": "Mosquitera enrollable verde 100x120cm: 108,65€",
+    "fuentesUsadas": [
+      "CATÁLOGO EPID",
+      "Instal Tancaments"
+    ],
+    "tiempoRespuesta": 2300,
+    "precioEstructurado": true,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 45,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 53,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    }
+  },
+  {
+    "id": "consulta_1735223600000_def456",
+    "timestamp": "2025-08-02T08:24:40.731Z",
+    "consulta": "cuanto cuesta mosquitera blanca 80 x 100",
+    "respuesta": "Mosquitera enrollable blanca 80x100cm: 89,50€",
+    "fuentesUsadas": [
+      "CATÁLOGO EPID"
+    ],
+    "tiempoRespuesta": 1800,
+    "precioEstructurado": true,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 45,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 48,
+      "resultadosFinales": 3,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 0
+      }
+    }
+  },
+  {
+    "id": "consulta_1735220000000_ghi789",
+    "timestamp": "2025-08-02T07:24:40.731Z",
+    "consulta": "ventana PVC 120 x 150",
+    "respuesta": "Para información sobre ventanas PVC, contacta con nosotros.",
+    "fuentesUsadas": [
+      "Instal Tancaments",
+      "VEKA"
+    ],
+    "tiempoRespuesta": 3200,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 45,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 25,
+      "resultadosFinales": 2,
+      "fuentesPorPrioridad": {
+        "1": 1,
+        "2": 0,
+        "3": 2,
+        "4": 0
+      }
+    }
+  },
+  {
+    "id": "consulta_1754132386209_7114rklm1",
+    "timestamp": "2025-08-02T10:59:46.209Z",
+    "consulta": "precio mosquitera verde 100 x 120",
+    "respuesta": "\"Mosquitera enrollable verde 100x120cm: 108,65€\"\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 6812,
+    "precioEstructurado": true,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": true,
+      "modelo": "mosquitera",
+      "ancho": 100,
+      "alto": 120,
+      "acabado": "ESTANDAR",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132443333_varu2eudq",
+    "timestamp": "2025-08-02T11:00:43.333Z",
+    "consulta": "mosquitera enrollable 100 x 120",
+    "respuesta": "\"Mosquitera enrollable verde 100x120cm: 108,65€\"\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Los 6 mejores Fabricantes de ventanas de pvc (https://instaltancaments.com/blog/los-6-mejores-fabricantes-de-pvc/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 5569,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 100,
+      "alto": 120,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132492884_q7sws8wmn",
+    "timestamp": "2025-08-02T11:01:32.884Z",
+    "consulta": "qué tipos de mosquiteras tenéis",
+    "respuesta": "Actualmente, ofrecemos mosquiteras enrollables en diferentes medidas. Aquí te dejo algunos ejemplos de los modelos y precios que tenemos disponibles:\n\n• Mosquitera enrollable verde 60x80cm: 80,98€\n• Mosquitera enrollable verde 70x80cm: 85,97€\n• Mosquitera enrollable verde 80x80cm: 90,92€\n• Mosquitera enrollable verde 90x80cm: 95,88€\n• Mosquitera enrollable verde 100x80cm: 100,60€\n• Mosquitera enrollable verde 100x100cm: 104,79€\n• Mosquitera enrollable verde 100x120cm: 108,65€\n• Mosquitera enrollable verde 120x120cm: 118,14€\n\n---\n✅ **¿TE INTERESA ALGUNO DE ESTOS PRODUCTOS?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Los 6 mejores Fabricantes de ventanas de pvc (https://instaltancaments.com/blog/los-6-mejores-fabricantes-de-pvc/)",
+      "Presupuesto  Ventanas de pvc Passivhaus (https://instaltancaments.com/blog/las-6-mejores-ventanas-passivhaus/)",
+      "EUROSTAR (https://www.veka.es/productos/eurostar-cajones-de-persianas/)",
+      "VEKASUN 52 (https://www.veka.es/productos/vekasun-52-ventanas-mallorquinas/)"
+    ],
+    "tiempoRespuesta": 10910,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132510598_pvr1x19b2",
+    "timestamp": "2025-08-02T11:01:50.598Z",
+    "consulta": "precio mosquitera verde 100 x 120",
+    "respuesta": "\"Mosquitera enrollable verde 100x120cm: 108,65€\"\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 6769,
+    "precioEstructurado": true,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": true,
+      "modelo": "mosquitera",
+      "ancho": 100,
+      "alto": 120,
+      "acabado": "ESTANDAR",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132520323_0ndcnbl5y",
+    "timestamp": "2025-08-02T11:02:00.323Z",
+    "consulta": "cuánto cuesta mosquitera blanca 80 x 100",
+    "respuesta": "La mosquitera autoenrollable vertical 45mm en blanco de 80x100cm tiene un precio de 91,92€.\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Los 6 mejores Fabricantes de ventanas de pvc (https://instaltancaments.com/blog/los-6-mejores-fabricantes-de-pvc/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 8363,
+    "precioEstructurado": true,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": true,
+      "modelo": "mosquitera",
+      "ancho": 80,
+      "alto": 100,
+      "acabado": "BLANCO",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132527179_bxjttbp9u",
+    "timestamp": "2025-08-02T11:02:07.179Z",
+    "consulta": "precio mosquitera enrollable 90 x 110 verde",
+    "respuesta": "\"Mosquitera enrollable verde 90x110cm: 108,65€\"\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 5371,
+    "precioEstructurado": true,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": true,
+      "modelo": "mosquitera",
+      "ancho": 90,
+      "alto": 110,
+      "acabado": "ESTANDAR",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132535894_djmlqcmjs",
+    "timestamp": "2025-08-02T11:02:15.894Z",
+    "consulta": "mosquitera 120 x 140 cuánto vale",
+    "respuesta": "Lo siento, pero no disponemos de mosquiteras enrollables en la medida de 120x140cm. El rango disponible para nuestras mosquiteras enrollables es de 60-120cm de ancho y 60-120cm de alto.\n\n---\n✅ **¿TE INTERESA OTRO PRODUCTO O MEDIDA?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Los 6 mejores Fabricantes de ventanas de pvc (https://instaltancaments.com/blog/los-6-mejores-fabricantes-de-pvc/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 7365,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 120,
+      "alto": 140,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132547077_p7pub9kgw",
+    "timestamp": "2025-08-02T11:02:27.077Z",
+    "consulta": "qué tipos de mosquiteras tenéis",
+    "respuesta": "Actualmente, ofrecemos mosquiteras enrollables en diferentes medidas. Aquí te dejo algunos ejemplos:\n\n• Mosquitera enrollable verde 60x80cm: 80,98€\n• Mosquitera enrollable verde 70x80cm: 85,97€\n• Mosquitera enrollable verde 80x80cm: 90,92€\n• Mosquitera enrollable verde 90x80cm: 95,88€\n• Mosquitera enrollable verde 100x80cm: 100,60€\n• Mosquitera enrollable verde 100x100cm: 104,79€\n• Mosquitera enrollable verde 100x120cm: 108,65€\n• Mosquitera enrollable verde 120x120cm: 118,14€\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Los 6 mejores Fabricantes de ventanas de pvc (https://instaltancaments.com/blog/los-6-mejores-fabricantes-de-pvc/)",
+      "Presupuesto  Ventanas de pvc Passivhaus (https://instaltancaments.com/blog/las-6-mejores-ventanas-passivhaus/)",
+      "EUROSTAR (https://www.veka.es/productos/eurostar-cajones-de-persianas/)",
+      "VEKASUN 52 (https://www.veka.es/productos/vekasun-52-ventanas-mallorquinas/)"
+    ],
+    "tiempoRespuesta": 10052,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132560054_1okc68jt3",
+    "timestamp": "2025-08-02T11:02:40.054Z",
+    "consulta": "diferencias entre mosquitera enrollable y practicable",
+    "respuesta": "Las mosquiteras enrollables y practicables son dos tipos de mosquiteras que se diferencian principalmente en su mecanismo de apertura y cierre.\n\n1. **Mosquitera Enrollable**: Este tipo de mosquitera se caracteriza por su sistema de apertura vertical. Se enrolla en un cajón superior cuando no se está utilizando, lo que permite un acceso completo a la ventana. Son muy prácticas y cómodas de usar, y son ideales para ventanas que se abren hacia el exterior o hacia el interior.\n\n2. **Mosquitera Practicable**: Este tipo de mosquitera se abre como una puerta, es decir, de forma lateral. Son ideales para puertas o ventanas de gran tamaño y para zonas de paso frecuente, ya que permiten un acceso rápido y cómodo.\n\nAmbos tipos de mosquiteras ofrecen una protección eficaz contra insectos y permiten la circulación del aire. La elección entre una y otra dependerá de las necesidades específicas de cada espacio.\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 11863,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132566085_4md0xj50r",
+    "timestamp": "2025-08-02T11:02:46.085Z",
+    "consulta": "colores disponibles en mosquiteras",
+    "respuesta": "Las mosquiteras enrollables que ofrecemos están disponibles en tres colores: blanco, verde y madera. Sin embargo, el color verde es el estándar. \n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Mosquiteras (https://instaltancaments.com/productos/mosquiteras/)",
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Los 6 mejores Fabricantes de ventanas de pvc (https://instaltancaments.com/blog/los-6-mejores-fabricantes-de-pvc/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Arquitecto de perfiles de PVC para ventanas passivhaus – VEKA (https://www.veka.es/arquitecto/)"
+    ],
+    "tiempoRespuesta": 4428,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 5,
+      "resultadosFinales": 5,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132574129_utu3hw6kg",
+    "timestamp": "2025-08-02T11:02:54.129Z",
+    "consulta": "garantía de las mosquiteras EPID",
+    "respuesta": "Lo siento, pero no tengo información específica sobre la garantía de las mosquiteras EPID en mis fuentes actuales. Te recomendaría que te pongas en contacto directamente con nosotros para obtener información más precisa y actualizada.\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Los 6 mejores Fabricantes de ventanas de pvc (https://instaltancaments.com/blog/los-6-mejores-fabricantes-de-pvc/)",
+      "Premio Veka obras de referencia Ventanas de pvc (https://instaltancaments.com/blog/premio-veka-obras-de-referencia-ventanas-de-pvc/)",
+      "VEKASLIDE HI-5 (https://www.veka.es/productos/vekaslide-hi-5/)",
+      "VEKAVARIANT 2.0 (https://www.veka.es/productos/vekavariant-2-0-cajon-de-persiana/)"
+    ],
+    "tiempoRespuesta": 6801,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132589452_cnby7ocj9",
+    "timestamp": "2025-08-02T11:03:09.452Z",
+    "consulta": "instalación de mosquiteras enrollables",
+    "respuesta": "Para proporcionarte un precio exacto para la instalación de mosquiteras enrollables, necesitaría conocer las medidas exactas que necesitas. Sin embargo, puedo darte algunos ejemplos de precios basados en las medidas estándar que tenemos disponibles:\n\n- Mosquitera enrollable verde 60x80cm: 80,98€\n- Mosquitera enrollable verde 70x80cm: 85,97€\n- Mosquitera enrollable verde 80x80cm: 90,92€\n- Mosquitera enrollable verde 90x80cm: 95,88€\n- Mosquitera enrollable verde 100x80cm: 100,60€\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Mosquiteras (https://instaltancaments.com/productos/mosquiteras/)",
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 10594,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 5,
+      "resultadosFinales": 5,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132605182_6f9y5xl2l",
+    "timestamp": "2025-08-02T11:03:25.182Z",
+    "consulta": "mantenimiento mosquiteras EPID",
+    "respuesta": "Como asistente especializado en ventanas, mosquiteras y productos de construcción, puedo proporcionarte algunos consejos generales sobre el mantenimiento de las mosquiteras EPID:\n\n1. **Limpieza regular**: Las mosquiteras deben limpiarse regularmente para eliminar el polvo y los insectos que puedan haber quedado atrapados. Puedes hacerlo con un paño suave y agua con un poco de jabón neutro.\n\n2. **Inspección de daños**: Es importante revisar periódicamente la mosquitera en busca de posibles daños, como agujeros o desgarros. Si se detectan a tiempo, pueden ser reparados para evitar que los insectos entren.\n\n3. **Evitar el contacto con objetos afilados**: Las mosquiteras pueden dañarse fácilmente con objetos afilados. Evita el contacto con estos para prolongar su vida útil.\n\n4. **Almacenamiento adecuado**: Si la mosquitera se va a almacenar durante un período de tiempo (por ejemplo, durante el invierno), debe hacerse en un lugar seco y seguro para evitar daños.\n\nEstos son consejos generales y pueden variar dependiendo del modelo específico de mosquitera EPID que tengas. Para obtener información más detallada y específica, te recomiendo que te pongas en contacto con el proveedor o fabricante.\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/)",
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/productos/ventanas-de-pvc/)",
+      "VEKASLIDE HI-5 (https://www.veka.es/productos/vekaslide-hi-5/)",
+      "VEKAVARIANT 2.0 (https://www.veka.es/productos/vekavariant-2-0-cajon-de-persiana/)"
+    ],
+    "tiempoRespuesta": 14193,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132617094_azf3kg1pp",
+    "timestamp": "2025-08-02T11:03:37.094Z",
+    "consulta": "materiales mosquiteras calidad",
+    "respuesta": "Nuestras mosquiteras están fabricadas con materiales de alta calidad para garantizar su durabilidad y resistencia. Los modelos enrollables, por ejemplo, están disponibles en varios colores, incluyendo el verde estándar. \n\nAdemás, ofrecemos diferentes tipos de tejidos para nuestras mosquiteras. Tenemos tejidos estándar y guías antiviento, pero también disponemos de tejidos anti polen que son especialmente beneficiosos para personas con problemas respiratorios o alergias, ya que filtran más del 90% de los alérgenos. Para una mayor resistencia y durabilidad, también ofrecemos la malla metálica, que es ideal para proteger contra insectos grandes y roedores.\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Mosquiteras (https://instaltancaments.com/productos/mosquiteras/)",
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 9490,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 5,
+      "resultadosFinales": 5,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132621725_iozkvpmf1",
+    "timestamp": "2025-08-02T11:03:41.725Z",
+    "consulta": "mosquitera para ventana oscilobatiente",
+    "respuesta": "Para poder proporcionarte un precio exacto para la mosquitera, necesitaría conocer las medidas exactas de la ventana oscilobatiente para la que necesitas la mosquitera. Por favor, proporciona el ancho y el alto de la ventana en centímetros.",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 2697,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132633253_1bxwuqx65",
+    "timestamp": "2025-08-02T11:03:53.253Z",
+    "consulta": "mosquitera enrollable 100 x 120",
+    "respuesta": "Mosquitera enrollable verde 100x120cm: 108,65€\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Los 6 mejores Fabricantes de ventanas de pvc (https://instaltancaments.com/blog/los-6-mejores-fabricantes-de-pvc/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 5595,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": false,
+      "modelo": "mosquitera",
+      "ancho": 100,
+      "alto": 120,
+      "acabado": "",
+      "medidaInvalida": false
+    }
+  },
+  {
+    "id": "consulta_1754132654259_ctc8j6lkk",
+    "timestamp": "2025-08-02T11:04:14.259Z",
+    "consulta": "precio mosquitera enrollable blanca",
+    "respuesta": "Lo siento, pero no tengo información sobre el precio de una mosquitera enrollable blanca en el CSV proporcionado. Solo tengo precios para mosquiteras enrollables en color verde y madera. Te recomendaría que te pongas en contacto con nuestro equipo de atención al cliente para obtener más detalles sobre el precio de una mosquitera enrollable blanca.\n\n---\n✅ **¿TE INTERESA ESTE PRODUCTO?**\n\nPara realizar tu pedido o consultar detalles adicionales:\n\n📧 **Email**: info@instaltancaments.com\n📱 **Teléfono**: +34 972 123 456\n🌐 **Web**: https://instaltancaments.com/contacto\n📍 **Dirección**: Carrer Example, 123 - Girona\n\n💡 **Nuestros especialistas pueden:**\n• Confirmar medidas exactas y disponibilidad\n• Calcular precios con instalación incluida\n• Asesorarte sobre el mejor modelo para tu caso\n• Gestionar tu pedido personalizado\n\n¡Contacta con nosotros y te ayudaremos con tu proyecto!",
+    "fuentesUsadas": [
+      "Instal Tancaments (https://test.instaltancaments.com/)",
+      "Ventanas de pvc y aluminio en Girona (https://instaltancaments.com/)",
+      "SOFTLINE 82 (https://www.veka.es/productos/softline-82/)",
+      "Fabricación de perfiles de PVC para ventanas y puertas | VEKA (https://www.veka.es/)"
+    ],
+    "tiempoRespuesta": 8807,
+    "precioEstructurado": false,
+    "informacionEncontrada": true,
+    "metricas": {
+      "totalFuentes": 50,
+      "fuentesActivas": 42,
+      "resultadosRelevantes": 4,
+      "resultadosFinales": 4,
+      "fuentesPorPrioridad": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      }
+    },
+    "parametrosDetectados": {
+      "esPreguntaPrecio": true,
+      "modelo": "mosquitera",
+      "ancho": 0,
+      "alto": 0,
+      "acabado": "BLANCO",
+      "medidaInvalida": false
+    }
+  }
+]

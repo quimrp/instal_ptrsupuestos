@@ -1,0 +1,34 @@
+[
+  {
+    "id": "epid_600410",
+    "modelo": "600410",
+    "nombre": "MOSQUITERA AUTOENROLLABLE VERTICAL 45mm",
+    "descripcion": "Mosquitera autoenrollable vertical con cajetín de 45mm",
+    "tipo": "enrollable",
+    "categoria": "ENROLLABLES",
+    "activo": true,
+    "fechaCreacion": "2025-07-30T06:30:08.420Z",
+    "fechaActualizacion": "2025-07-30T06:30:08.420Z",
+    "caracteristicas": {
+      "cajetinMm": 45,
+      "orientacion": "vertical",
+      "sistemaOperacion": "autoenrollable"
+    }
+  },
+  {
+    "id": "epid_600210",
+    "modelo": "600210",
+    "nombre": "MOSQUITERA AUTOENROLLABLE VERTICAL 33mm",
+    "descripcion": "Mosquitera autoenrollable vertical con cajetín de 33mm",
+    "tipo": "enrollable",
+    "categoria": "ENROLLABLES",
+    "activo": true,
+    "fechaCreacion": "2025-07-30T06:30:08.420Z",
+    "fechaActualizacion": "2025-07-30T06:30:08.420Z",
+    "caracteristicas": {
+      "cajetinMm": 33,
+      "orientacion": "vertical",
+      "sistemaOperacion": "autoenrollable"
+    }
+  }
+]

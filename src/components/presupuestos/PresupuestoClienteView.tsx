@@ -802,6 +802,8 @@ export function PresupuestoClienteView({ presupuesto, onGuardar }: PresupuestoCl
       {modalAbierto && lineaSeleccionada && (
         <PersonalizacionModal
           linea={lineaSeleccionada}
+          presupuestoId={presupuesto.id}
+          trackearCambios={true}
           onGuardar={guardarPersonalizacion}
           onCerrar={cerrarModal}
         />

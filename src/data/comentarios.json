@@ -82,5 +82,17 @@
     "contenido": "55555555",
     "fechaCreacion": "2025-06-23T13:19:25.517Z",
     "respondidoA": "comentario_1748856453157_871952"
+  },
+  {
+    "id": "comentario_1753511393673_480959",
+    "presupuestoId": "1753511393673",
+    "autor": {
+      "id": "admin",
+      "nombre": "Administrador",
+      "tipo": "admin",
+      "email": "admin@presupuestos.com"
+    },
+    "contenido": "gogog",
+    "fechaCreacion": "2025-07-26T06:31:20.959Z"
   }
 ]

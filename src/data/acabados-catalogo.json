@@ -1,0 +1,43 @@
+[
+  {
+    "id": "BLANCO",
+    "codigo": "BLANCO",
+    "nombre": "Blanco",
+    "descripcion": "Acabado en Blanco - Ral 9010",
+    "factor_precio": 1,
+    "colores_disponibles": [
+      "Blanco RAL 9010"
+    ],
+    "activo": true
+  },
+  {
+    "id": "ESTANDAR",
+    "codigo": "ESTANDAR",
+    "nombre": "Estándar",
+    "descripcion": "Acabados estándar en varios colores",
+    "factor_precio": 1,
+    "colores_disponibles": [
+      "Ral Negro Mate 9011",
+      "Anodizado Plata M.D.",
+      "Ral Verde 6005",
+      "Ral Verde 6009",
+      "Ral Gris 7016",
+      "Ral Marrón 8014"
+    ],
+    "activo": true
+  },
+  {
+    "id": "MADERA",
+    "codigo": "MADERA",
+    "nombre": "Imitación Madera",
+    "descripcion": "Acabados imitación madera",
+    "factor_precio": 1,
+    "colores_disponibles": [
+      "Pino Nudo",
+      "Nogal Oscuro",
+      "Teka",
+      "Roble Golden TX"
+    ],
+    "activo": true
+  }
+]

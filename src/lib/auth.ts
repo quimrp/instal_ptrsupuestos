@@ -1,5 +1,7 @@
 import CredentialsProvider from "next-auth/providers/credentials"
 import type { NextAuthOptions } from "next-auth"
+import fs from 'fs'
+import path from 'path'
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -31,8 +33,6 @@ export const authOptions: NextAuthOptions = {
 
           // Buscar cliente por email - usar import directo en lugar de fetch
           console.log("🌐 Cargando clientes desde archivo...")
-          const fs = require('fs')
-          const path = require('path')
           
           try {
             const clientesPath = path.join(process.cwd(), 'src/data/clientes.json')

@@ -26,7 +26,9 @@ import { CaracteristicasTable } from './CaracteristicasTable'
 import { NuevaCaracteristicaModal } from './NuevaCaracteristicaModal'
 import { CaracteristicasSeleccionables } from './CaracteristicasSeleccionables'
 import { Switch } from '@/components/catalyst/switch'
-// import DescuentosPresupuestoForm, { type DescuentoAplicadoFormulario } from '@/components/descuentos/DescuentosPresupuestoForm'
+import DescuentosPresupuestoForm, { type DescuentoAplicadoFormulario } from '@/components/descuentos/DescuentosPresupuestoForm'
+import GestionEtiquetasAcciones from './GestionEtiquetasAcciones'
+import type { EtiquetaPresupuesto, AccionPendiente } from '@/types/acciones'
 import type { OpcionGlobalPresupuesto } from '@/types/presupuesto'
 
 type Producto = {
@@ -89,6 +91,11 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
   }>(null)
   // Estado para descuentos
   // const [descuentosAplicados, setDescuentosAplicados] = useState<DescuentoAplicadoFormulario[]>([])
+  
+  // Estados para gestión de etiquetas y acciones
+  const [etiquetasPresupuesto, setEtiquetasPresupuesto] = useState<EtiquetaPresupuesto[]>([])
+  const [cargandoEtiquetas, setCargandoEtiquetas] = useState(false)
+  
   const router = useRouter()
   const esEdicion = !!presupuestoInicial
 
@@ -711,8 +718,45 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
   }
 
   const toggleOpcionGlobal = (id: string) => {
-    setOpcionesGlobales(prev => prev.map(o => o.id === id ? { ...o, activada: !o.activada } : o))
+    setOpcionesGlobales(prev => prev.map(opcion => opcion.id === id ? { ...opcion, activada: !opcion.activada } : opcion))
   }
+
+  // 🏷️ FUNCIONES PARA GESTIÓN DE ETIQUETAS Y ACCIONES
+
+  const cargarEtiquetasPresupuesto = async () => {
+    if (!presupuestoInicial?.id) return
+
+    setCargandoEtiquetas(true)
+    try {
+      const response = await fetch(`/api/acciones?tipo=etiquetas&presupuestoId=${presupuestoInicial.id}`)
+      if (response.ok) {
+        const etiquetas = await response.json()
+        setEtiquetasPresupuesto(etiquetas)
+      }
+    } catch (error) {
+      console.error('Error cargando etiquetas:', error)
+    } finally {
+      setCargandoEtiquetas(false)
+    }
+  }
+
+  const handleEtiquetasActualizadas = (nuevasEtiquetas: EtiquetaPresupuesto[]) => {
+    setEtiquetasPresupuesto(nuevasEtiquetas)
+    console.log('✅ Etiquetas actualizadas:', nuevasEtiquetas.length)
+  }
+
+  const handleAccionCreada = (nuevaAccion: AccionPendiente) => {
+    console.log('✅ Nueva acción creada:', nuevaAccion.titulo)
+    // Aquí podrías mostrar una notificación o actualizar algún estado
+    alert(`Acción "${nuevaAccion.titulo}" creada y agregada a pendientes`)
+  }
+
+  // Cargar etiquetas cuando se edita un presupuesto existente
+  useEffect(() => {
+    if (presupuestoInicial?.id) {
+      cargarEtiquetasPresupuesto()
+    }
+  }, [presupuestoInicial?.id])
 
   const guardarPresupuesto = async () => {
     if (!clienteSeleccionado) {
@@ -1144,6 +1188,11 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
                       <CaracteristicasSeleccionables
                         caracteristicas={dataService.getProductoCaracteristicas(productoSeleccionado.id)?.caracteristicasSeleccionables || {}}
                         valores={caracteristicasProducto}
+                        // Integración con sistema de acciones inteligentes
+                        presupuestoId={presupuestoInicial?.id}
+                        productoId={productoSeleccionado.id}
+                        nombreProducto={productoSeleccionado.nombre}
+                        trackearCambios={!!presupuestoInicial?.id} // Solo trackear en edición
                         onUpdate={(nombre, valor) => {
                           setCaracteristicasProducto(prev => {
                             const nuevasCaracteristicas = { ...prev, [nombre]: valor }
@@ -1443,6 +1492,18 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
               </tr>
             </tfoot>
           </table>
+        </div>
+      )}
+
+      {/* 🏷️ GESTIÓN DE ETIQUETAS Y ACCIONES */}
+      {presupuestoInicial?.id && (
+        <div className="mt-6">
+          <GestionEtiquetasAcciones
+            presupuestoId={presupuestoInicial.id}
+            etiquetasActuales={etiquetasPresupuesto}
+            onEtiquetasActualizadas={handleEtiquetasActualizadas}
+            onAccionCreada={handleAccionCreada}
+          />
         </div>
       )}
 

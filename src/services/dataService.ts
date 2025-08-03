@@ -89,13 +89,56 @@ export type Presupuesto = {
 class DataService {
   // ========== GESTIÓN DE PRODUCTOS ==========
   // Obtener características de un producto
-  getProductoCaracteristicas(productoId: string): ProductoCaracteristicas | null {
+  async getProductoCaracteristicas(productoId: string): Promise<ProductoCaracteristicas | null> {
+    try {
+      // Leer datos actualizados desde la API para obtener cambios en tiempo real
+      const response = await fetch('/api/productos')
+      if (!response.ok) {
+        console.error('Error al obtener productos desde API:', response.status)
+        // Fallback a datos estáticos
+        return this.getProductoCaracteristicasEstatico(productoId)
+      }
+      
+      const data = await response.json()
+      const producto = data.productos[productoId]
+      if (!producto) return null
+
+      // Asegurarse de que las características tengan los valores por defecto necesarios
+      const caracteristicasSeleccionables: Record<string, CaracteristicaSeleccionable> = {}
+      Object.entries(producto.caracteristicasSeleccionables || {}).forEach(([nombre, caracteristica]: [string, any]) => {
+        caracteristicasSeleccionables[nombre] = {
+          ...caracteristica,
+          incluyePrecio: caracteristica.incluyePrecio ?? false,
+          precioBase: caracteristica.precioBase ?? 0,
+          activadaPorDefecto: caracteristica.activadaPorDefecto ?? false
+        } as CaracteristicaSeleccionable
+      })
+
+      console.log('📷 Producto obtenido desde API:', { 
+        id: productoId, 
+        imagen: producto.imagen ? 'Sí tiene imagen desde API' : 'No tiene imagen desde API',
+        imagenLength: producto.imagen ? producto.imagen.length : 0
+      })
+
+      return {
+        ...producto,
+        caracteristicasSeleccionables
+      }
+    } catch (error) {
+      console.error('Error al obtener producto desde API:', error)
+      // Fallback a datos estáticos
+      return this.getProductoCaracteristicasEstatico(productoId)
+    }
+  }
+
+  // Método fallback para datos estáticos
+  private getProductoCaracteristicasEstatico(productoId: string): ProductoCaracteristicas | null {
     const producto = productosCaracteristicasData[productoId]
     if (!producto) return null
 
     // Asegurarse de que las características tengan los valores por defecto necesarios
     const caracteristicasSeleccionables: Record<string, CaracteristicaSeleccionable> = {}
-    Object.entries(producto.caracteristicasSeleccionables || {}).forEach(([nombre, caracteristica]) => {
+          Object.entries(producto.caracteristicasSeleccionables || {}).forEach(([nombre, caracteristica]: [string, any]) => {
       caracteristicasSeleccionables[nombre] = {
         ...caracteristica,
         incluyePrecio: caracteristica.incluyePrecio ?? false,
@@ -104,7 +147,12 @@ class DataService {
       } as CaracteristicaSeleccionable
     })
 
-      return {
+    console.log('📷 Producto obtenido desde datos estáticos:', { 
+      id: productoId, 
+      imagen: producto.imagen ? 'Sí tiene imagen estática' : 'No tiene imagen estática'
+    })
+
+    return {
       ...producto,
       caracteristicasSeleccionables
     }

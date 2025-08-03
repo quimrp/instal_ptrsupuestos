@@ -1,0 +1,54 @@
+[
+  {
+    "id": "epid_1753818126399",
+    "proveedor": "epid",
+    "nombre_tarifa": "Catálogo EPID Mosquiteras 2023",
+    "archivo_fuente": "Catálogo Mosquiteras EPID 2023_230118_170158.pdf",
+    "puedeProporcionarPrecios": true,
+    "porcentajeRecarga": 0,
+    "precioInstalacionPorUnidad": 40,
+    "tipoRecargo": "porcentaje",
+    "activa": true,
+    "fechaCreacion": "2025-07-29T19:42:06.407Z",
+    "fechaActualizacion": "2025-07-29T19:42:06.399Z"
+  },
+  {
+    "id": "epid_1753820016537",
+    "proveedor": "EPID",
+    "nombre_tarifa": "Catálogo EPID Mosquiteras 2023",
+    "archivo_fuente": "Catálogo Mosquiteras EPID 2023_230118_170158.pdf",
+    "puedeProporcionarPrecios": true,
+    "porcentajeRecarga": 0,
+    "precioInstalacionPorUnidad": 40,
+    "tipoRecargo": "porcentaje",
+    "activa": true,
+    "fechaCreacion": "2025-07-29T20:13:36.537Z",
+    "fechaActualizacion": "2025-07-29T20:13:36.537Z"
+  },
+  {
+    "id": "epid_1753820605400",
+    "proveedor": "EPID",
+    "nombre_tarifa": "Catálogo EPID Mosquiteras 2023",
+    "archivo_fuente": "Catálogo Mosquiteras EPID 2023_230118_170158.pdf",
+    "puedeProporcionarPrecios": true,
+    "porcentajeRecarga": 0,
+    "precioInstalacionPorUnidad": 39.97,
+    "tipoRecargo": "porcentaje",
+    "activa": true,
+    "fechaCreacion": "2025-07-29T20:23:25.400Z",
+    "fechaActualizacion": "2025-07-29T20:23:25.400Z"
+  },
+  {
+    "id": "epid_1753857008420",
+    "proveedor": "EPID",
+    "nombre_tarifa": "Catálogo EPID Mosquiteras 2023",
+    "archivo_fuente": "Catálogo Mosquiteras EPID 2023_230118_170158.pdf",
+    "puedeProporcionarPrecios": true,
+    "porcentajeRecarga": 0,
+    "precioInstalacionPorUnidad": 40,
+    "tipoRecargo": "porcentaje",
+    "activa": true,
+    "fechaCreacion": "2025-07-30T06:30:08.420Z",
+    "fechaActualizacion": "2025-07-30T06:30:08.420Z"
+  }
+]

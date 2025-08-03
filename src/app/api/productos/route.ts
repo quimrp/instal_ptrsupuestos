@@ -122,7 +122,16 @@ export async function POST(request: Request) {
 
 export async function PUT(request: Request) {
   try {
-    const { id, nombre, caracteristicasPermanentes, caracteristicasSeleccionables, precioBase, imagen } = await request.json()
+    const body = await request.json()
+    const { id, nombre, caracteristicasPermanentes, caracteristicasSeleccionables, precioBase, imagen } = body
+    
+    console.log('🔧 API PUT /productos - Datos recibidos:', { 
+      id, 
+      nombre, 
+      imagen: imagen ? `[Base64 string: ${imagen.substring(0, 50)}...]` : imagen,
+      precioBase,
+      caracteristicasCount: Object.keys(caracteristicasPermanentes || {}).length + Object.keys(caracteristicasSeleccionables || {}).length
+    })
     
     // Validar datos
     if (!id || typeof id !== 'string') {
@@ -158,7 +167,11 @@ export async function PUT(request: Request) {
     // Guardar cambios
     await fs.writeFile(PRODUCTOS_FILE, JSON.stringify(productos, null, 2))
 
-    console.log('Producto actualizado:', { id, ...productoActualizado })
+    console.log('✅ Producto actualizado en archivo:', { 
+      id, 
+      nombre: productoActualizado.nombre,
+      imagen: productoActualizado.imagen ? `[Base64 guardado: ${productoActualizado.imagen.substring(0, 50)}...]` : productoActualizado.imagen
+    })
     return NextResponse.json({ producto: { id, ...productoActualizado } })
   } catch (error) {
     console.error('Error al actualizar producto:', error)

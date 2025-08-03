@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
+import fs from 'fs'
+import path from 'path'
 
 export async function GET(request: NextRequest) {
   try {
@@ -16,8 +18,6 @@ export async function GET(request: NextRequest) {
 
     // Obtener presupuestos directamente desde archivo JSON
     console.log('🌐 Cargando presupuestos desde archivo...')
-    const fs = require('fs')
-    const path = require('path')
     
     try {
       const presupuestosPath = path.join(process.cwd(), 'src/data/presupuestos.json')

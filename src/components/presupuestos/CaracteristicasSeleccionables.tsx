@@ -11,21 +11,62 @@ type CaracteristicasSeleccionablesProps = {
   caracteristicas: Record<string, CaracteristicaSeleccionable>
   valores: Record<string, CaracteristicaValor>
   onUpdate: (nombre: string, valor: CaracteristicaValor) => void
+  // Nuevos props para integración con sistema de acciones
+  presupuestoId?: string
+  productoId?: string
+  nombreProducto?: string
+  trackearCambios?: boolean // Por defecto true
 }
 
 export function CaracteristicasSeleccionables({ 
   caracteristicas, 
   valores, 
-  onUpdate 
+  onUpdate,
+  presupuestoId,
+  productoId,
+  nombreProducto,
+  trackearCambios = true
 }: CaracteristicasSeleccionablesProps) {
   
-  const handleToggle = (nombre: string, activada: boolean) => {
+  // Registrar evento de tracking cuando sea necesario
+  const registrarCambioOpcion = async (
+    nombre: string,
+    valorAnterior: CaracteristicaValor | undefined,
+    valorNuevo: CaracteristicaValor
+  ) => {
+    if (!trackearCambios || !presupuestoId || !productoId || !nombreProducto) return
+    
+    try {
+      await fetch('/api/acciones', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          accion: 'registrar_opcion_producto',
+          presupuestoId,
+          accionOpcion: valorNuevo.activada ? 'activada' : 'desactivada',
+          datosOpcion: {
+            productoId,
+            nombreProducto,
+            opcionNombre: nombre,
+            opcionValor: valorNuevo.valor || '',
+            opcionPrecio: valorNuevo.precio || 0,
+            cambiosPrecio: (valorNuevo.precio || 0) - (valorAnterior?.precio || 0),
+            sesionId: `session_${Date.now()}`
+          }
+        })
+      })
+    } catch (error) {
+      console.warn('Error registrando cambio de opción:', error)
+    }
+  }
+  
+  const handleToggle = async (nombre: string, activada: boolean) => {
     const config = caracteristicas[nombre]
-    const valorActual = valores[nombre]
+    const valorAnterior = valores[nombre]
     
     // Si se activa y no hay valor, establecer el valor por defecto
-    let nuevoValor = valorActual?.valor
-    let nuevoPrecio = valorActual?.precio
+    let nuevoValor = valorAnterior?.valor
+    let nuevoPrecio = valorAnterior?.precio
     
     if (activada && !nuevoValor) {
       if (config.tipo === 'select' && config.opciones && config.opciones.length > 0) {
@@ -40,16 +81,22 @@ export function CaracteristicasSeleccionables({
       }
     }
     
-    onUpdate(nombre, {
+    const valorNuevo = {
       valor: nuevoValor,
       precio: activada && config.incluyePrecio ? nuevoPrecio : undefined,
       activada
-    })
+    }
+    
+    // Registrar el cambio en el sistema de acciones
+    await registrarCambioOpcion(nombre, valorAnterior, valorNuevo)
+    
+    // Llamar al callback original
+    onUpdate(nombre, valorNuevo)
   }
   
-  const handleValueChange = (nombre: string, nuevoValor: any) => {
+  const handleValueChange = async (nombre: string, nuevoValor: any) => {
     const config = caracteristicas[nombre]
-    const valorActual = valores[nombre]
+    const valorAnterior = valores[nombre]
     
     let nuevoPrecio = config.precioBase
     
@@ -61,11 +108,43 @@ export function CaracteristicasSeleccionables({
       }
     }
     
-    onUpdate(nombre, {
+    const valorNuevoCompleto = {
       valor: nuevoValor,
       precio: config.incluyePrecio ? nuevoPrecio : undefined,
-      activada: valorActual?.activada ?? true
-    })
+      activada: valorAnterior?.activada ?? true
+    }
+    
+    // Si hay tracking y cambió el valor, registrar modificación
+    if (trackearCambios && presupuestoId && valorAnterior?.valor !== nuevoValor) {
+      try {
+        await fetch('/api/acciones', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            accion: 'registrar_evento',
+            evento: {
+              presupuestoId,
+              tipo: 'configuracion_modificada',
+              fecha: new Date().toISOString(),
+              datos: {
+                productoId,
+                nombreProducto,
+                opcionNombre: nombre,
+                opcionValor: nuevoValor,
+                opcionPrecio: nuevoPrecio,
+                tipoOpcion: 'caracteristica_seleccionable',
+                cambiosPrecio: (nuevoPrecio || 0) - (valorAnterior?.precio || 0),
+                sesionId: `session_${Date.now()}`
+              }
+            }
+          })
+        })
+      } catch (error) {
+        console.warn('Error registrando modificación de configuración:', error)
+      }
+    }
+    
+    onUpdate(nombre, valorNuevoCompleto)
   }
   
   // Si no hay características, mostrar mensaje
@@ -144,6 +223,13 @@ export function CaracteristicasSeleccionables({
           </div>
         )
       })}
+      
+      {/* Mostrar información de tracking en desarrollo */}
+      {trackearCambios && presupuestoId && (
+        <div className="text-xs text-zinc-400 mt-2 p-2 bg-zinc-100 dark:bg-zinc-800 rounded">
+          🔍 Sistema inteligente activo: Registrando interacciones para mejorar experiencia
+        </div>
+      )}
     </div>
   )
 } 

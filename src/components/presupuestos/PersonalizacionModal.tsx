@@ -1,35 +1,67 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Switch } from '@/components/catalyst/switch'
+import { Dialog, DialogTitle, DialogBody, DialogActions } from '@/components/catalyst/dialog'
 import { Button } from '@/components/catalyst/button'
-import { Dialog, DialogTitle, DialogDescription, DialogBody, DialogActions } from '@/components/catalyst/dialog'
-import { type LineaPresupuesto, type CaracteristicaValor } from '@/services/dataService'
+import { Switch } from '@/components/catalyst/switch'
 import { dataService } from '@/services/dataService'
+import { type LineaPresupuesto, type CaracteristicaValor } from '@/services/dataService'
 
-type PersonalizacionModalProps = {
+interface PersonalizacionModalProps {
   linea: LineaPresupuesto
   guardando?: boolean
-  onGuardar: (lineaActualizada: LineaPresupuesto) => void
+  onGuardar: (linea: LineaPresupuesto) => void
   onCerrar: () => void
+  // Nuevos props para integración con sistema de acciones
+  presupuestoId?: string
+  trackearCambios?: boolean
 }
 
-export function PersonalizacionModal({ linea, guardando = false, onGuardar, onCerrar }: PersonalizacionModalProps) {
+export function PersonalizacionModal({ linea, guardando = false, onGuardar, onCerrar, presupuestoId, trackearCambios = true }: PersonalizacionModalProps) {
   const [caracteristicasSeleccionables, setCaracteristicasSeleccionables] = useState<Record<string, CaracteristicaValor>>(
     linea.caracteristicasSeleccionables || {}
   )
 
   const producto = dataService.getProductoCaracteristicas(linea.producto.id)
 
-  const actualizarCaracteristica = (nombre: string, activada: boolean) => {
+  // Registrar apertura de personalización
+  useEffect(() => {
+    if (trackearCambios && presupuestoId && producto) {
+      const registrarApertura = async () => {
+        try {
+          await fetch('/api/acciones', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              accion: 'registrar_personalizacion',
+              presupuestoId,
+              datosPersonalizacion: {
+                productoId: linea.producto.id,
+                nombreProducto: linea.producto.nombre,
+                opcionesDisponibles: Object.keys(producto.caracteristicasSeleccionables || {}).length,
+                tiempoEnPresupuesto: Date.now(),
+                sesionId: `personalizacion_${Date.now()}`
+              }
+            })
+          })
+        } catch (error) {
+          console.warn('Error registrando apertura de personalización:', error)
+        }
+      }
+      
+      registrarApertura()
+    }
+  }, [trackearCambios, presupuestoId, linea.producto.id, linea.producto.nombre, producto])
+
+  const actualizarCaracteristica = async (nombre: string, activada: boolean) => {
     if (!producto) return
 
     const config = producto.caracteristicasSeleccionables?.[nombre]
     if (!config) return
 
-    const valorAnterior = caracteristicasSeleccionables[nombre]?.valor
-    let valor = valorAnterior
-    let precio = caracteristicasSeleccionables[nombre]?.precio
+    const valorAnterior = caracteristicasSeleccionables[nombre]
+    let valor = valorAnterior?.valor
+    let precio = valorAnterior?.precio
 
     if (activada && (valor === undefined || valor === '')) {
       if (config.tipo === 'select' && config.opciones && config.opciones.length > 0) {
@@ -55,15 +87,43 @@ export function PersonalizacionModal({ linea, guardando = false, onGuardar, onCe
       precio = undefined
     }
 
+    const nuevaCaracteristica = {
+      ...valorAnterior,
+      activada,
+      valor,
+      precio
+    }
+
     setCaracteristicasSeleccionables(prev => ({
       ...prev,
-      [nombre]: {
-        ...prev[nombre],
-        activada,
-        valor,
-        precio
-      }
+      [nombre]: nuevaCaracteristica
     }))
+
+    // Registrar cambio en sistema de acciones
+    if (trackearCambios && presupuestoId && valorAnterior?.activada !== activada) {
+      try {
+        await fetch('/api/acciones', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            accion: 'registrar_opcion_producto',
+            presupuestoId,
+            accionOpcion: activada ? 'activada' : 'desactivada',
+            datosOpcion: {
+              productoId: linea.producto.id,
+              nombreProducto: linea.producto.nombre,
+              opcionNombre: nombre,
+              opcionValor: valor || '',
+              opcionPrecio: precio || 0,
+              cambiosPrecio: (precio || 0) - (valorAnterior?.precio || 0),
+              sesionId: `personalizacion_${Date.now()}`
+            }
+          })
+        })
+      } catch (error) {
+        console.warn('Error registrando cambio de opción:', error)
+      }
+    }
   }
 
   const calcularPrecioTotal = () => {
@@ -77,13 +137,48 @@ export function PersonalizacionModal({ linea, guardando = false, onGuardar, onCe
     return precioBase + precioCaracteristicas
   }
 
-  const handleGuardar = () => {
+  const handleGuardar = async () => {
     const precioTotal = calcularPrecioTotal()
     const lineaActualizada: LineaPresupuesto = {
       ...linea,
       caracteristicasSeleccionables,
       precio: precioTotal
     }
+
+    // Registrar finalización de personalización si hay cambios
+    if (trackearCambios && presupuestoId) {
+      const opcionesActivadas = Object.values(caracteristicasSeleccionables).filter(c => c.activada).length
+      const opcionesOriginales = Object.values(linea.caracteristicasSeleccionables || {}).filter(c => c.activada).length
+      
+      if (opcionesActivadas !== opcionesOriginales) {
+        try {
+          await fetch('/api/acciones', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              accion: 'registrar_evento',
+              evento: {
+                presupuestoId,
+                tipo: 'configuracion_modificada',
+                fecha: new Date().toISOString(),
+                datos: {
+                  productoId: linea.producto.id,
+                  nombreProducto: linea.producto.nombre,
+                  opcionesActivadas,
+                  opcionesDesactivadas: Object.keys(producto?.caracteristicasSeleccionables || {}).length - opcionesActivadas,
+                  cambiosPrecio: precioTotal - linea.precio,
+                  tipoOpcion: 'personalizacion_completa',
+                  sesionId: `personalizacion_${Date.now()}`
+                }
+              }
+            })
+          })
+        } catch (error) {
+          console.warn('Error registrando finalización de personalización:', error)
+        }
+      }
+    }
+
     onGuardar(lineaActualizada)
   }
 
@@ -92,69 +187,46 @@ export function PersonalizacionModal({ linea, guardando = false, onGuardar, onCe
   }
 
   const opcionesActivas = Object.values(caracteristicasSeleccionables).filter(c => c.activada).length
+  const precioTotal = calcularPrecioTotal()
+  const diferenciaPrecio = precioTotal - linea.precio
 
   return (
-    <Dialog open={true} onClose={onCerrar} size="2xl">
+    <Dialog open={true} onClose={onCerrar} size="4xl">
       <DialogTitle>
-        <div className="flex items-start gap-4">
-          {/* Imagen del producto más grande */}
-          <div className="flex-shrink-0">
-            {linea.producto.imagen || producto.imagen ? (
-              <img 
-                src={linea.producto.imagen || producto.imagen} 
-                alt={linea.producto.nombre}
-                className="w-24 h-24 object-cover rounded-lg shadow-lg border"
-              />
-            ) : (
-              <div className="w-24 h-24 bg-zinc-100 dark:bg-zinc-700 rounded-lg shadow-lg border flex items-center justify-center text-zinc-400">
-                <span className="text-sm text-center">Sin<br />imagen</span>
-              </div>
-            )}
-          </div>
-          
-          {/* Información del producto */}
-          <div className="flex-1">
-            <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-              {linea.producto.nombre}
-            </h2>
-            {(linea.producto.descripcion || producto.descripcion) && (
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
-                {linea.producto.descripcion || producto.descripcion}
-              </p>
-            )}
-            <p className="text-xs text-zinc-500 dark:text-zinc-500 mt-2">
-              Personalizar características adicionales
-            </p>
-          </div>
-        </div>
+        Personalizar {linea.producto.nombre}
       </DialogTitle>
-
-      <DialogDescription>
-        Selecciona las características adicionales que deseas incluir en este producto.
-      </DialogDescription>
-
+      
       <DialogBody className="space-y-6">
-        {/* Información básica */}
+        {/* Header con información del producto */}
         <div className="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-4">
-          <div className="grid grid-cols-2 gap-4 text-sm">
+          <div className="flex justify-between items-start">
             <div>
-              <span className="font-medium text-zinc-700 dark:text-zinc-300">Precio base:</span>
-              <span className="ml-2 text-zinc-900 dark:text-zinc-100">{producto.precioBase?.toFixed(2) || '0.00'}€</span>
+              <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">
+                {linea.producto.nombre}
+              </h3>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                Precio base: {producto.precioBase?.toFixed(2) || '0.00'}€
+              </p>
+              {opcionesActivas > 0 && (
+                <p className="text-sm text-green-600 dark:text-green-400 mt-1">
+                  {opcionesActivas} opción{opcionesActivas !== 1 ? 'es' : ''} activada{opcionesActivas !== 1 ? 's' : ''}
+                </p>
+              )}
             </div>
-            <div>
-              <span className="font-medium text-zinc-700 dark:text-zinc-300">Cantidad:</span>
-              <span className="ml-2 text-zinc-900 dark:text-zinc-100">{linea.cantidad} unidad{linea.cantidad !== 1 ? 'es' : ''}</span>
-            </div>
-            {linea.referencia && (
-              <div className="col-span-2">
-                <span className="font-medium text-zinc-700 dark:text-zinc-300">Referencia:</span>
-                <span className="ml-2 text-zinc-900 dark:text-zinc-100">{linea.referencia}</span>
+            <div className="text-right">
+              <div className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                {precioTotal.toFixed(2)}€
               </div>
-            )}
+              {diferenciaPrecio !== 0 && (
+                <div className={`text-sm ${diferenciaPrecio > 0 ? 'text-red-600' : 'text-green-600'}`}>
+                  {diferenciaPrecio > 0 ? '+' : ''}{diferenciaPrecio.toFixed(2)}€
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Características seleccionables */}
+        {/* Opciones disponibles */}
         {producto.caracteristicasSeleccionables && Object.keys(producto.caracteristicasSeleccionables).length > 0 ? (
           <div>
             <h3 className="text-lg font-semibold mb-4 text-zinc-900 dark:text-zinc-100">
@@ -203,43 +275,41 @@ export function PersonalizacionModal({ linea, guardando = false, onGuardar, onCe
         )}
 
         {/* Resumen de precio */}
-        <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
-          <div className="flex justify-between items-center mb-2">
-            <span className="font-medium text-blue-900 dark:text-blue-100">Precio actualizado:</span>
-            <span className="text-2xl font-bold text-blue-900 dark:text-blue-100">
-              {calcularPrecioTotal().toFixed(2)}€
+        <div className="bg-zinc-100 dark:bg-zinc-800 rounded-lg p-4">
+          <div className="flex justify-between items-center">
+            <span className="font-medium text-zinc-900 dark:text-zinc-100">
+              Total personalizado:
+            </span>
+            <span className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              {precioTotal.toFixed(2)}€
             </span>
           </div>
-          <div className="flex justify-between items-center text-sm text-blue-700 dark:text-blue-300">
-            <span>{opcionesActivas} opción{opcionesActivas !== 1 ? 'es' : ''} activa{opcionesActivas !== 1 ? 's' : ''}</span>
-            <span>
-              {producto.precioBase?.toFixed(2) || '0.00'}€ base + {(calcularPrecioTotal() - (producto.precioBase || 0)).toFixed(2)}€ opciones
-            </span>
-          </div>
+          {diferenciaPrecio !== 0 && (
+            <div className="flex justify-between items-center mt-2 pt-2 border-t border-zinc-200 dark:border-zinc-600">
+              <span className="text-sm text-zinc-600 dark:text-zinc-400">
+                Diferencia con configuración anterior:
+              </span>
+              <span className={`text-sm font-medium ${diferenciaPrecio > 0 ? 'text-red-600' : 'text-green-600'}`}>
+                {diferenciaPrecio > 0 ? '+' : ''}{diferenciaPrecio.toFixed(2)}€
+              </span>
+            </div>
+          )}
         </div>
-      </DialogBody>
 
+        {/* Información de tracking en desarrollo */}
+        {trackearCambios && presupuestoId && (
+          <div className="text-xs text-zinc-400 p-2 bg-zinc-50 dark:bg-zinc-800 rounded border">
+            🎯 Sistema inteligente: Analizando tus preferencias para ofrecerte la mejor experiencia
+          </div>
+        )}
+      </DialogBody>
+      
       <DialogActions>
-        <Button 
-          onClick={onCerrar} 
-          disabled={guardando}
-          className="bg-zinc-200 hover:bg-zinc-300 text-zinc-900 disabled:opacity-50"
-        >
+        <Button onClick={onCerrar} className="bg-zinc-200 hover:bg-zinc-300 text-zinc-900">
           Cancelar
         </Button>
-        <Button 
-          onClick={handleGuardar} 
-          disabled={guardando}
-          className="bg-green-600 hover:bg-green-700 text-white disabled:opacity-50"
-        >
-          {guardando ? (
-            <span className="flex items-center gap-2">
-              <span className="animate-spin">⏳</span>
-              Guardando...
-            </span>
-          ) : (
-            <>💾 Guardar Cambios</>
-          )}
+        <Button onClick={handleGuardar} disabled={guardando}>
+          {guardando ? 'Guardando...' : 'Guardar cambios'}
         </Button>
       </DialogActions>
     </Dialog>

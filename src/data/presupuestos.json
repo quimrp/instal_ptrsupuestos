@@ -5,7 +5,7 @@
       "numero": "20250635",
       "version": 1,
       "fecha": "2025-01-23T09:30:00.000Z",
-      "fechaCaducidad": "2025-07-19",
+      "fechaCaducidad": "2025-08-02",
       "clienteId": "1",
       "cliente": "Juan",
       "datosCliente": {
@@ -62,11 +62,11 @@
           "nombre": "Transporte e Instalación",
           "descripcion": "Servicio completo de transporte y montaje profesional",
           "precio": 500,
-          "activada": false
+          "activada": true
         }
       ],
       "descripcionOpcionesGlobales": "Servicios adicionales que mejoran tu experiencia",
-      "total": 6800,
+      "total": 8500,
       "estado": "enviado",
       "versiones": []
     },
@@ -172,6 +172,145 @@
       "id": "1751210131761",
       "version": 1,
       "fecha": "2025-06-29T15:15:31.761Z",
+      "versiones": []
+    },
+    {
+      "numero": "20250638",
+      "clienteId": "2",
+      "cliente": "María",
+      "datosCliente": {
+        "id": "2",
+        "nombre": "María",
+        "apellidos": "Martínez Sánchez",
+        "nif": "87654321B",
+        "direccion": "Avenida Constitución 45, 08002 Barcelona",
+        "telefono": "677234567",
+        "email": "maria.martinez@email.com",
+        "tipoCliente": "particular"
+      },
+      "lineas": [
+        {
+          "id": "1753511342755",
+          "tipo": "existente",
+          "producto": {
+            "id": "puerta",
+            "nombre": "Puerta"
+          },
+          "referencia": "",
+          "caracteristicasPermanentes": {
+            "material": {
+              "valor": "Madera maciza",
+              "activada": true
+            },
+            "ancho": {
+              "valor": 700,
+              "activada": true
+            },
+            "alto": {
+              "valor": 2000,
+              "activada": true
+            }
+          },
+          "caracteristicasSeleccionables": {
+            "manilla": {
+              "valor": "Manilla básica",
+              "activada": false
+            },
+            "cerradura": {
+              "valor": "Estándar",
+              "precio": 0,
+              "activada": false
+            }
+          },
+          "cantidad": 1,
+          "precio": 450
+        }
+      ],
+      "opcionesGlobales": [
+        {
+          "id": "1753511385430",
+          "nombre": "plus seguridad",
+          "descripcion": "seguridd",
+          "precio": 200,
+          "activada": false
+        }
+      ],
+      "descripcionOpcionesGlobales": "Opciones que afectan a todos los productos del presupuesto",
+      "total": 450,
+      "estado": "borrador",
+      "id": "1753511392987",
+      "version": 1,
+      "fecha": "2025-07-26T06:29:52.987Z",
+      "versiones": []
+    },
+    {
+      "numero": "20250639",
+      "clienteId": "2",
+      "cliente": "María",
+      "datosCliente": {
+        "id": "2",
+        "nombre": "María",
+        "apellidos": "Martínez Sánchez",
+        "nif": "87654321B",
+        "direccion": "Avenida Constitución 45, 08002 Barcelona",
+        "telefono": "677234567",
+        "email": "maria.martinez@email.com",
+        "tipoCliente": "particular"
+      },
+      "lineas": [
+        {
+          "id": "1753511342755",
+          "tipo": "existente",
+          "producto": {
+            "id": "puerta",
+            "nombre": "Puerta"
+          },
+          "referencia": "",
+          "caracteristicasPermanentes": {
+            "material": {
+              "valor": "Madera maciza",
+              "activada": true
+            },
+            "ancho": {
+              "valor": 700,
+              "activada": true
+            },
+            "alto": {
+              "valor": 2000,
+              "activada": true
+            }
+          },
+          "caracteristicasSeleccionables": {
+            "manilla": {
+              "valor": "Manilla básica",
+              "activada": true,
+              "precio": 25
+            },
+            "cerradura": {
+              "valor": "Estándar",
+              "precio": 0,
+              "activada": true
+            }
+          },
+          "cantidad": 1,
+          "precio": 475
+        }
+      ],
+      "opcionesGlobales": [
+        {
+          "id": "1753511385430",
+          "nombre": "plus seguridad",
+          "descripcion": "seguridd",
+          "precio": 200,
+          "activada": false
+        }
+      ],
+      "descripcionOpcionesGlobales": "Opciones que afectan a todos los productos del presupuesto",
+      "total": 450,
+      "estado": "borrador",
+      "id": "1753511393673",
+      "version": 1,
+      "fecha": "2025-07-26T06:29:53.673Z",
       "versiones": []
     }
   ]

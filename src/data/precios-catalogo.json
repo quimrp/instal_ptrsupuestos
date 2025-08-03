@@ -1,0 +1,392 @@
+[
+  {
+    "id": "600410_BLANCO_60x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 60,
+    "alto_cm": 80,
+    "precio_base": 68.72,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_BLANCO_70x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 70,
+    "alto_cm": 80,
+    "precio_base": 73.35,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_BLANCO_80x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 80,
+    "alto_cm": 80,
+    "precio_base": 77.96,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_BLANCO_90x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 90,
+    "alto_cm": 80,
+    "precio_base": 82.6,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_BLANCO_100x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 100,
+    "alto_cm": 80,
+    "precio_base": 87.3,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_BLANCO_100x100",
+    "producto_modelo": "600410",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 100,
+    "alto_cm": 100,
+    "precio_base": 91.92,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_BLANCO_100x120",
+    "producto_modelo": "600410",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 100,
+    "alto_cm": 120,
+    "precio_base": 96.51,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_BLANCO_120x120",
+    "producto_modelo": "600410",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 120,
+    "alto_cm": 120,
+    "precio_base": 105.34,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_ESTANDAR_60x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 60,
+    "alto_cm": 80,
+    "precio_base": 80.98,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_ESTANDAR_70x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 70,
+    "alto_cm": 80,
+    "precio_base": 85.97,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_ESTANDAR_80x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 80,
+    "alto_cm": 80,
+    "precio_base": 90.92,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_ESTANDAR_90x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 90,
+    "alto_cm": 80,
+    "precio_base": 95.88,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_ESTANDAR_100x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 100,
+    "alto_cm": 80,
+    "precio_base": 100.6,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_ESTANDAR_100x100",
+    "producto_modelo": "600410",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 100,
+    "alto_cm": 100,
+    "precio_base": 104.79,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_ESTANDAR_100x120",
+    "producto_modelo": "600410",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 100,
+    "alto_cm": 120,
+    "precio_base": 108.65,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_ESTANDAR_120x120",
+    "producto_modelo": "600410",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 120,
+    "alto_cm": 120,
+    "precio_base": 118.14,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_MADERA_60x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 60,
+    "alto_cm": 80,
+    "precio_base": 108.23,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_MADERA_70x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 70,
+    "alto_cm": 80,
+    "precio_base": 114.86,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_MADERA_80x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 80,
+    "alto_cm": 80,
+    "precio_base": 121.51,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_MADERA_90x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 90,
+    "alto_cm": 80,
+    "precio_base": 128.12,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_MADERA_100x80",
+    "producto_modelo": "600410",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 100,
+    "alto_cm": 80,
+    "precio_base": 134.45,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_MADERA_100x100",
+    "producto_modelo": "600410",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 100,
+    "alto_cm": 100,
+    "precio_base": 140.04,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_MADERA_100x120",
+    "producto_modelo": "600410",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 100,
+    "alto_cm": 120,
+    "precio_base": 145.19,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600410_MADERA_120x120",
+    "producto_modelo": "600410",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 120,
+    "alto_cm": 120,
+    "precio_base": 157.87,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_BLANCO_60x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 60,
+    "alto_cm": 60,
+    "precio_base": 62.22,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_BLANCO_70x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 70,
+    "alto_cm": 60,
+    "precio_base": 66.7,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_BLANCO_80x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 80,
+    "alto_cm": 60,
+    "precio_base": 71.16,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_BLANCO_90x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 90,
+    "alto_cm": 60,
+    "precio_base": 75.64,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_BLANCO_100x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "BLANCO",
+    "ancho_cm": 100,
+    "alto_cm": 60,
+    "precio_base": 80.18,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_ESTANDAR_60x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 60,
+    "alto_cm": 60,
+    "precio_base": 75.32,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_ESTANDAR_70x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 70,
+    "alto_cm": 60,
+    "precio_base": 80.15,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_ESTANDAR_80x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 80,
+    "alto_cm": 60,
+    "precio_base": 85,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_ESTANDAR_90x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 90,
+    "alto_cm": 60,
+    "precio_base": 89.84,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_ESTANDAR_100x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "ESTANDAR",
+    "ancho_cm": 100,
+    "alto_cm": 60,
+    "precio_base": 94.43,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_MADERA_60x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 60,
+    "alto_cm": 60,
+    "precio_base": 100.49,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_MADERA_70x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 70,
+    "alto_cm": 60,
+    "precio_base": 106.97,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_MADERA_80x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 80,
+    "alto_cm": 60,
+    "precio_base": 113.45,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_MADERA_90x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 90,
+    "alto_cm": 60,
+    "precio_base": 119.91,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  },
+  {
+    "id": "600210_MADERA_100x60",
+    "producto_modelo": "600210",
+    "tipo_acabado": "MADERA",
+    "ancho_cm": 100,
+    "alto_cm": 60,
+    "precio_base": 126.06,
+    "disponible": true,
+    "fecha_actualizacion": "2025-07-30T06:30:08.420Z"
+  }
+]

@@ -54,6 +54,7 @@ export default function EditarProductoPage() {
           setCaracteristicasSeleccionables(productoData.caracteristicasSeleccionables || {})
           setPrecioBase(productoData.precioBase)
           setImagenActual(productoData.imagen || null)
+          console.log('📷 Imagen cargada del producto:', productoData.imagen ? 'Sí tiene imagen' : 'No tiene imagen')
         }
       } catch (error) {
         console.error('Error al cargar producto:', error)
@@ -70,10 +71,14 @@ export default function EditarProductoPage() {
 
   const handleImagenChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null
+    console.log('📷 Cambio de imagen:', file ? `Archivo seleccionado: ${file.name} (${file.size} bytes)` : 'Sin archivo')
     setImagen(file)
     if (file) {
       const reader = new FileReader()
-      reader.onloadend = () => setPreview(reader.result as string)
+      reader.onloadend = () => {
+        console.log('📷 Preview generado para:', file.name)
+        setPreview(reader.result as string)
+      }
       reader.readAsDataURL(file)
     } else {
       setPreview(null)
@@ -95,31 +100,47 @@ export default function EditarProductoPage() {
         return
       }
 
+      console.log('🔧 Iniciando guardado de producto...')
+      console.log('📷 Estado de imagen:', { imagen: !!imagen, imagenActual: !!imagenActual })
+
       // Convertir imagen a base64 si hay una nueva
       let imagenBase64 = imagenActual
       if (imagen) {
+        console.log('📷 Convirtiendo nueva imagen a base64...')
         const reader = new FileReader()
         imagenBase64 = await new Promise<string>((resolve) => {
-          reader.onloadend = () => resolve(reader.result as string)
+          reader.onloadend = () => {
+            console.log('✅ Imagen convertida a base64:', reader.result?.toString().substring(0, 50) + '...')
+            resolve(reader.result as string)
+          }
           reader.readAsDataURL(imagen)
         })
       } else if (imagenActual === null) {
         // Si se eliminó la imagen
+        console.log('🗑️ Eliminando imagen actual')
         imagenBase64 = undefined
       }
 
-      await dataService.actualizarProducto(params.id as string, {
+      const datosActualizacion = {
         nombre: nombre.trim(),
         descripcion,
         caracteristicasPermanentes,
         caracteristicasSeleccionables,
         precioBase,
         imagen: imagenBase64
+      }
+
+      console.log('💾 Enviando datos al servidor:', { 
+        ...datosActualizacion, 
+        imagen: imagenBase64 ? `[Base64 string: ${imagenBase64.substring(0, 50)}...]` : imagenBase64 
       })
 
+      const resultado = await dataService.actualizarProducto(params.id as string, datosActualizacion)
+
+      console.log('✅ Producto actualizado:', resultado)
       router.push(`/dashboard/productos/${params.id}`)
     } catch (error) {
-      console.error('Error al guardar producto:', error)
+      console.error('❌ Error al guardar producto:', error)
       setError(error instanceof Error ? error.message : 'Error al guardar producto')
     }
   }

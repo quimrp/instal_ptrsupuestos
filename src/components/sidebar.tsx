@@ -45,7 +45,9 @@ import {
   TicketIcon,
   UsersIcon,
   CubeIcon,
-  ChatBubbleLeftRightIcon
+  ChatBubbleLeftRightIcon,
+  BoltIcon,
+  CpuChipIcon
 } from '@heroicons/react/20/solid'
 import { usePathname } from 'next/navigation'
 import { Fragment, useState } from 'react'
@@ -63,6 +65,13 @@ const clientesSubmenu = [
 
 const productosSubmenu = [
   { href: '/dashboard/productos', label: 'Gestionar Productos' },
+]
+
+const iaSubmenu = [
+  { href: '/conocimiento-ia', label: 'Conocimiento IA', icon: LightBulbIcon },
+  { href: '/ai-test', label: 'Dashboard IA', icon: SparklesIcon },
+  { href: '/ia-reglas', label: 'Reglas IA', icon: Cog8ToothIcon },
+  { href: '/consultas-ia', label: 'Análisis Consultas', icon: CpuChipIcon },
 ]
 
 export function Example({ children }: { children?: React.ReactNode }) {
@@ -220,10 +229,48 @@ export function Example({ children }: { children?: React.ReactNode }) {
                           <SidebarItem href="/comentarios" current={pathname === '/comentarios'}>
                             <ChatBubbleLeftRightIcon className="h-5 w-5 mr-2" />
                             <SidebarLabel>Comentarios</SidebarLabel>
-          </SidebarItem>
-          <SidebarItem href="/descuentos" current={pathname === "/descuentos"}>
-            <TicketIcon className="h-4 w-4" />
-            <SidebarLabel>Descuentos</SidebarLabel>
+                          </SidebarItem>
+                          <SidebarItem href="/descuentos" current={pathname === "/descuentos"}>
+                            <TicketIcon className="h-4 w-4" />
+                            <SidebarLabel>Descuentos</SidebarLabel>
+                          </SidebarItem>
+                          
+                          <Disclosure as="div" defaultOpen={pathname.startsWith('/conocimiento-ia') || pathname.startsWith('/ai-test') || pathname.startsWith('/ia-reglas')}>
+                            {({ open }) => (
+                              <>
+                                <div className="flex items-center">
+                                  <div className="flex items-center flex-1 py-2 px-3 text-sm font-medium rounded-lg text-zinc-700">
+                                    <CpuChipIcon className="h-5 w-5 mr-2" />
+                                    <span>Inteligencia Artificial</span>
+                                  </div>
+                                  <Disclosure.Button className="p-1.5 hover:bg-zinc-100 rounded">
+                                    {open ? (
+                                      <ChevronUpIcon className="h-5 w-5" aria-hidden="true" />
+                                    ) : (
+                                      <ChevronDownIcon className="h-5 w-5" aria-hidden="true" />
+                                    )}
+                                  </Disclosure.Button>
+                                </div>
+                                <Disclosure.Panel className="mt-1 space-y-1">
+                                  {iaSubmenu.map((item) => (
+                                    <SidebarItem
+                                      key={item.href}
+                                      href={item.href}
+                                      current={pathname === item.href}
+                                      className="pl-8"
+                                    >
+                                      <item.icon className="h-4 w-4 mr-2" />
+                                      <SidebarLabel>{item.label}</SidebarLabel>
+                                    </SidebarItem>
+                                  ))}
+                                </Disclosure.Panel>
+                              </>
+                            )}
+                          </Disclosure>
+                          
+                          <SidebarItem href="/acciones-pendientes" current={pathname === '/acciones-pendientes'}>
+                            <BoltIcon />
+                            <SidebarLabel>Acciones Pendientes</SidebarLabel>
                           </SidebarItem>
                           
                           <SidebarItem href="/events" current={pathname === '/events'}>
@@ -381,10 +428,48 @@ export function Example({ children }: { children?: React.ReactNode }) {
                   <SidebarItem href="/comentarios" current={pathname === '/comentarios'}>
                     <ChatBubbleLeftRightIcon className="h-5 w-5 mr-2" />
                     <SidebarLabel>Comentarios</SidebarLabel>
-          </SidebarItem>
-          <SidebarItem href="/descuentos" current={pathname === "/descuentos"}>
-            <TicketIcon className="h-4 w-4" />
-            <SidebarLabel>Descuentos</SidebarLabel>
+                  </SidebarItem>
+                  <SidebarItem href="/descuentos" current={pathname === "/descuentos"}>
+                    <TicketIcon className="h-4 w-4" />
+                    <SidebarLabel>Descuentos</SidebarLabel>
+                  </SidebarItem>
+                  
+                  <Disclosure as="div" defaultOpen={pathname.startsWith('/conocimiento-ia') || pathname.startsWith('/ai-test') || pathname.startsWith('/ia-reglas')}>
+                    {({ open }) => (
+                      <>
+                        <div className="flex items-center">
+                          <div className="flex items-center flex-1 py-2 px-3 text-sm font-medium rounded-lg text-zinc-700">
+                            <CpuChipIcon className="h-5 w-5 mr-2" />
+                            <span>Inteligencia Artificial</span>
+                          </div>
+                          <Disclosure.Button className="p-1.5 hover:bg-zinc-100 rounded">
+                            {open ? (
+                              <ChevronUpIcon className="h-5 w-5" aria-hidden="true" />
+                            ) : (
+                              <ChevronDownIcon className="h-5 w-5" aria-hidden="true" />
+                            )}
+                          </Disclosure.Button>
+                        </div>
+                        <Disclosure.Panel className="mt-1 space-y-1">
+                          {iaSubmenu.map((item) => (
+                            <SidebarItem
+                              key={item.href}
+                              href={item.href}
+                              current={pathname === item.href}
+                              className="pl-8"
+                            >
+                              <item.icon className="h-4 w-4 mr-2" />
+                              <SidebarLabel>{item.label}</SidebarLabel>
+                            </SidebarItem>
+                          ))}
+                        </Disclosure.Panel>
+                      </>
+                    )}
+                  </Disclosure>
+                  
+                  <SidebarItem href="/acciones-pendientes" current={pathname === '/acciones-pendientes'}>
+                    <BoltIcon />
+                    <SidebarLabel>Acciones Pendientes</SidebarLabel>
                   </SidebarItem>
                   
                   <SidebarItem href="/events" current={pathname === '/events'}>
