@@ -194,7 +194,7 @@ INSTRUCCIONES OBLIGATORIAS:
 === MÚLTIPLES OPCIONES DISPONIBLES ===
 Se encontraron ${precioEstructurado.opciones.length} opciones:
 
-${precioEstructurado.opciones.map((opcion, index) => `
+${precioEstructurado.opciones.map((opcion: any, index: number) => `
 ${index + 1}. MODELO: ${opcion.producto?.modelo || 'No especificado'}
    DESCRIPCIÓN: ${opcion.producto?.nombre || 'Mosquitera'}
    MEDIDAS: ${opcion.medidas?.disponibles?.ancho || 0}x${opcion.medidas?.disponibles?.alto || 0}cm

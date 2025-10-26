@@ -5,7 +5,7 @@ export interface EmailNotificacion {
   to: string
   subject: string
   content: string
-  type: 'nuevo_comentario_admin' | 'nuevo_comentario_cliente' | 'respuesta_comentario' | 'solicitud_actualizacion'
+  type: 'nuevo_comentario_admin' | 'nuevo_comentario_cliente' | 'respuesta_comentario' | 'solicitud_actualizacion' | 'aprobacion_oferta' | 'oferta_cliente'
 }
 
 export interface DatosComentario {
@@ -26,6 +26,25 @@ export interface DatosSolicitudActualizacion {
   clienteEmail: string
   fechaCaducidad: string
   enlacePresupuestoAdmin: string
+}
+
+export interface DatosOferta {
+  presupuestoId: string
+  presupuestoNumero: string
+  clienteNombre: string
+  clienteEmail: string
+  totalPresupuesto: number
+  descuentoPropuesto: {
+    tipo: string
+    valor: number
+    nombre: string
+  }
+  totalConDescuento: number
+  etiquetas: string[]
+  urgencia?: string
+  tokenAprobacion: string
+  enlaceAprobar: string
+  enlaceRechazar: string
 }
 
 export class EmailService {
@@ -159,6 +178,145 @@ export class EmailService {
     }
   }
 
+  // Email al administrador para aprobar oferta
+  static crearEmailAprobacionOferta(datos: DatosOferta): EmailNotificacion {
+    const subject = `🎁 Aprobar Oferta - Presupuesto #${datos.presupuestoNumero}`
+    
+    const urgenciaLabel = datos.urgencia === 'critico' ? '🚨 CRÍTICO' : 
+                         datos.urgencia === 'urgente' ? '⚠️ URGENTE' : 
+                         datos.urgencia === 'vencido' ? '📞 VENCIDO' : ''
+    
+    const content = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Aprobar Oferta</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px 20px; border-radius: 8px 8px 0 0; text-align: center; }
+        .urgencia { background: #dc2626; color: white; padding: 10px; text-align: center; font-weight: bold; }
+        .content { background: white; padding: 30px; border: 1px solid #e2e8f0; }
+        .info-box { background: #f8fafc; padding: 20px; border-left: 4px solid #667eea; margin: 20px 0; border-radius: 4px; }
+        .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+        .info-row:last-child { border-bottom: none; }
+        .label { font-weight: bold; color: #64748b; }
+        .value { color: #1e293b; font-weight: 500; }
+        .descuento-box { background: #dcfce7; padding: 20px; border-left: 4px solid #10b981; margin: 20px 0; border-radius: 4px; }
+        .total-box { background: #dbeafe; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; }
+        .total-original { font-size: 18px; color: #64748b; text-decoration: line-through; }
+        .total-descuento { font-size: 32px; color: #10b981; font-weight: bold; margin: 10px 0; }
+        .etiquetas { margin: 15px 0; }
+        .etiqueta { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 5px 12px; border-radius: 15px; margin: 3px; font-size: 12px; }
+        .buttons { text-align: center; margin: 30px 0; }
+        .button { display: inline-block; padding: 15px 40px; text-decoration: none; border-radius: 8px; font-weight: bold; margin: 10px; font-size: 16px; }
+        .button-aprobar { background: #10b981; color: white; }
+        .button-aprobar:hover { background: #059669; }
+        .button-rechazar { background: #ef4444; color: white; }
+        .button-rechazar:hover { background: #dc2626; }
+        .footer { background: #64748b; color: white; padding: 20px; text-align: center; border-radius: 0 0 8px 8px; font-size: 12px; }
+        .warning { background: #fef3c7; padding: 15px; border-left: 4px solid #f59e0b; margin: 20px 0; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        ${datos.urgencia ? `<div class="urgencia">${urgenciaLabel} - Requiere Atención Inmediata</div>` : ''}
+        
+        <div class="header">
+            <h1>🎁 Solicitud de Aprobación de Oferta</h1>
+            <p style="margin: 10px 0 0 0; opacity: 0.9;">Sistema de Automatización de Descuentos</p>
+        </div>
+        
+        <div class="content">
+            <p><strong>Hola Administrador,</strong></p>
+            
+            <p>El sistema ha detectado una oportunidad para aplicar una oferta automática. Por favor, revisa y aprueba o rechaza esta oferta:</p>
+            
+            <div class="info-box">
+                <h3 style="margin-top: 0; color: #667eea;">📋 Información del Presupuesto</h3>
+                <div class="info-row">
+                    <span class="label">Presupuesto:</span>
+                    <span class="value">#${datos.presupuestoNumero}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Cliente:</span>
+                    <span class="value">${datos.clienteNombre}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Email:</span>
+                    <span class="value">${datos.clienteEmail}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Total Presupuesto:</span>
+                    <span class="value">${datos.totalPresupuesto.toFixed(2)} €</span>
+                </div>
+            </div>
+            
+            ${datos.etiquetas.length > 0 ? `
+            <div class="etiquetas">
+                <strong>🏷️ Etiquetas:</strong><br>
+                ${datos.etiquetas.map(et => `<span class="etiqueta">${et}</span>`).join('')}
+            </div>
+            ` : ''}
+            
+            <div class="descuento-box">
+                <h3 style="margin-top: 0; color: #10b981;">💰 Descuento Propuesto</h3>
+                <div class="info-row">
+                    <span class="label">Nombre:</span>
+                    <span class="value">${datos.descuentoPropuesto.nombre}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Tipo:</span>
+                    <span class="value">${datos.descuentoPropuesto.tipo === 'porcentaje' ? `${datos.descuentoPropuesto.valor}%` : `${datos.descuentoPropuesto.valor}€`}</span>
+                </div>
+            </div>
+            
+            <div class="total-box">
+                <div class="total-original">Total Original: ${datos.totalPresupuesto.toFixed(2)} €</div>
+                <div class="total-descuento">${datos.totalConDescuento.toFixed(2)} €</div>
+                <div style="color: #10b981; font-weight: bold;">
+                    Ahorro: ${(datos.totalPresupuesto - datos.totalConDescuento).toFixed(2)} €
+                </div>
+            </div>
+            
+            <div class="warning">
+                <strong>⏰ Acción Requerida:</strong><br>
+                Si apruebas esta oferta, se enviará automáticamente un email al cliente con los botones para activar la oferta. El cliente podrá aceptar o rechazar.
+            </div>
+            
+            <div class="buttons">
+                <a href="${datos.enlaceAprobar}" class="button button-aprobar">
+                    ✅ Aprobar y Enviar al Cliente
+                </a>
+                <br>
+                <a href="${datos.enlaceRechazar}" class="button button-rechazar">
+                    ❌ Rechazar Oferta
+                </a>
+            </div>
+            
+            <p style="text-align: center; color: #64748b; font-size: 14px; margin-top: 30px;">
+                <em>💡 Tip: Las ofertas aprobadas generan mayor tasa de conversión. Revisa la información del cliente antes de decidir.</em>
+            </p>
+        </div>
+        
+        <div class="footer">
+            Sistema de Automatización de Descuentos<br>
+            Este email fue enviado automáticamente. No responder a este email.
+        </div>
+    </div>
+</body>
+</html>
+    `.trim()
+
+    return {
+      to: this.EMAIL_ADMIN,
+      subject,
+      content,
+      type: 'aprobacion_oferta'
+    }
+  }
+
   // Nueva función para notificar solicitud de actualización
   static async notificarSolicitudActualizacion(datos: DatosSolicitudActualizacion): Promise<EmailNotificacion> {
     const email: EmailNotificacion = {
@@ -216,7 +374,7 @@ export class EmailService {
     return email
   }
 
-  // Función principal para enviar email (simulada por ahora)
+  // Función principal para enviar email (con Nodemailer)
   static async enviarEmail(notificacion: EmailNotificacion): Promise<boolean> {
     try {
       console.log('📧 Enviando email:', {
@@ -225,13 +383,29 @@ export class EmailService {
         type: notificacion.type
       })
 
-      // AQUÍ SE INTEGRARÍA CON UN SERVICIO REAL DE EMAIL
-      // Ejemplos: SendGrid, Mailgun, Amazon SES, Nodemailer con SMTP
+      // Importar nodemailer de forma dinámica
+      const nodemailer = await import('nodemailer')
       
-      // Por ahora solo simulamos el envío
-      await new Promise(resolve => setTimeout(resolve, 500))
+      // Configurar transporter con credenciales de Yahoo
+      const transporter = nodemailer.default.createTransport({
+        host: process.env.SMTP_HOST,
+        port: parseInt(process.env.SMTP_PORT || '587'),
+        secure: false, // true para 465, false para otros puertos
+        auth: {
+          user: process.env.SMTP_USER,
+          pass: process.env.SMTP_PASS,
+        },
+      })
+
+      // Enviar email
+      const info = await transporter.sendMail({
+        from: `"Sistema de Presupuestos" <${process.env.SMTP_FROM}>`,
+        to: notificacion.to,
+        subject: notificacion.subject,
+        html: notificacion.content,
+      })
       
-      console.log('✅ Email enviado exitosamente')
+      console.log('✅ Email enviado exitosamente:', info.messageId)
       return true
       
     } catch (error) {

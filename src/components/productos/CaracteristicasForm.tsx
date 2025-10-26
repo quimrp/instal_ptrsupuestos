@@ -98,7 +98,9 @@ export function CaracteristicasForm({
         nombre,
         label: caracteristica.label,
         tipo: caracteristica.tipo,
-        opciones: caracteristica.opciones || [],
+        opciones: Array.isArray(caracteristica.opciones) 
+          ? caracteristica.opciones.map(o => typeof o === 'string' ? o : o.valor)
+          : [],
         min: caracteristica.min,
         max: caracteristica.max,
         incluyePrecio: false,
@@ -182,8 +184,8 @@ export function CaracteristicasForm({
   }
 
   const eliminarOpcion = (opcion: string) => {
-    setNuevaCaracteristica(prev => ({
-      ...prev,
+      setNuevaCaracteristica(prev => ({
+        ...prev,
       opciones: prev.opciones.filter(o => o !== opcion)
     }))
   }
@@ -220,18 +222,18 @@ export function CaracteristicasForm({
         <Legend>Características Permanentes</Legend>
         <div className="space-y-4">
           {Object.entries(caracteristicasPermanentes).map(([nombre, caracteristica]) => (
-            <div key={nombre} className="flex items-center justify-between p-3 bg-zinc-50 dark:bg-zinc-800 rounded-lg">
-              <div>
-                <p className="font-medium">{caracteristica.label}</p>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  {nombre} - {caracteristica.tipo}
+              <div key={nombre} className="flex items-center justify-between p-3 bg-zinc-50 dark:bg-zinc-800 rounded-lg">
+                <div>
+                  <p className="font-medium">{caracteristica.label}</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                    {nombre} - {caracteristica.tipo}
                   {caracteristica.tipo === 'select' && ` (${caracteristica.opciones?.length} opciones)`}
                   {caracteristica.tipo === 'number' && ` (${caracteristica.min} - ${caracteristica.max})`}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <Button
-                  type="button"
+                              <Button
+                                type="button"
                   onClick={() => {
                     setTipoSeccion('permanente')
                     editarCaracteristica(nombre)
@@ -240,9 +242,9 @@ export function CaracteristicasForm({
                   title="Editar característica"
                 >
                   <PencilIcon className="h-4 w-4" />
-                </Button>
-                <Button
-                  type="button"
+                              </Button>
+                              <Button
+                                type="button"
                   onClick={() => {
                     const { [nombre]: _, ...resto } = caracteristicasPermanentes
                     onChange(resto, caracteristicasSeleccionables, precioBaseProducto ? parseFloat(precioBaseProducto) : undefined)
@@ -251,7 +253,7 @@ export function CaracteristicasForm({
                   title="Eliminar característica"
                 >
                   <TrashIcon className="h-4 w-4" />
-                </Button>
+                  </Button>
               </div>
             </div>
           ))}
@@ -268,17 +270,17 @@ export function CaracteristicasForm({
         </Field>
         <div className="space-y-4">
           {Object.entries(caracteristicasSeleccionables).map(([nombre, caracteristica]) => (
-            <div key={nombre} className="flex items-center justify-between p-3 bg-zinc-50 dark:bg-zinc-800 rounded-lg">
-              <div>
-                <p className="font-medium">{caracteristica.label}</p>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  {nombre} - {caracteristica.tipo}
+              <div key={nombre} className="flex items-center justify-between p-3 bg-zinc-50 dark:bg-zinc-800 rounded-lg">
+                <div>
+                  <p className="font-medium">{caracteristica.label}</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                    {nombre} - {caracteristica.tipo}
                   {caracteristica.tipo === 'select' && ` (${caracteristica.opciones?.length} opciones)`}
                   {caracteristica.tipo === 'number' && ` (${caracteristica.min} - ${caracteristica.max})`}
                   {caracteristica.precioBase !== undefined && ` - Precio Base: ${caracteristica.precioBase}€`}
                   {caracteristica.activadaPorDefecto && ' - Activada por defecto'}
-                </p>
-              </div>
+                  </p>
+                </div>
               <div className="flex items-center gap-2">
                 <Button
                   type="button"
@@ -290,8 +292,8 @@ export function CaracteristicasForm({
                   title="Editar característica"
                 >
                   <PencilIcon className="h-4 w-4" />
-                </Button>
-                <Button
+                  </Button>
+                    <Button 
                   type="button"
                   onClick={() => {
                     const { [nombre]: _, ...resto } = caracteristicasSeleccionables
@@ -301,9 +303,9 @@ export function CaracteristicasForm({
                   title="Eliminar característica"
                 >
                   <TrashIcon className="h-4 w-4" />
-                </Button>
+                  </Button>
+                </div>
               </div>
-            </div>
           ))}
         </div>
       </Fieldset>
@@ -313,61 +315,61 @@ export function CaracteristicasForm({
         <h3 className="text-sm font-medium mb-4">
           {caracteristicaEditando ? 'Editar Característica' : 'Agregar Nueva Característica'}
         </h3>
-
-        {/* Selector de tipo de característica */}
-        {!caracteristicaEditando && (
-          <Field className="space-y-2 mb-4">
-            <Label>Tipo de Característica</Label>
-            <div className="flex gap-4">
-              <button
-                type="button"
-                onClick={() => setTipoSeccion('permanente')}
-                className={`flex-1 py-2 px-4 rounded-lg border ${
-                  tipoSeccion === 'permanente'
-                    ? 'border-blue-500 bg-blue-50 text-blue-700'
-                    : 'border-zinc-200 hover:border-zinc-300'
-                }`}
-              >
-                Permanente
-              </button>
-              <button
-                type="button"
-                onClick={() => setTipoSeccion('seleccionable')}
-                className={`flex-1 py-2 px-4 rounded-lg border ${
-                  tipoSeccion === 'seleccionable'
-                    ? 'border-blue-500 bg-blue-50 text-blue-700'
-                    : 'border-zinc-200 hover:border-zinc-300'
-                }`}
-              >
-                Seleccionable
-              </button>
-            </div>
-          </Field>
-        )}
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Field className="space-y-2">
-            <Label>Nombre Interno</Label>
-            <Input
+          
+          {/* Selector de tipo de característica */}
+          {!caracteristicaEditando && (
+            <Field className="space-y-2 mb-4">
+              <Label>Tipo de Característica</Label>
+              <div className="flex gap-4">
+                <button
+                  type="button"
+                  onClick={() => setTipoSeccion('permanente')}
+                  className={`flex-1 py-2 px-4 rounded-lg border ${
+                    tipoSeccion === 'permanente'
+                      ? 'border-blue-500 bg-blue-50 text-blue-700'
+                      : 'border-zinc-200 hover:border-zinc-300'
+                  }`}
+                >
+                  Permanente
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTipoSeccion('seleccionable')}
+                  className={`flex-1 py-2 px-4 rounded-lg border ${
+                    tipoSeccion === 'seleccionable'
+                      ? 'border-blue-500 bg-blue-50 text-blue-700'
+                      : 'border-zinc-200 hover:border-zinc-300'
+                  }`}
+                >
+                  Seleccionable
+                </button>
+              </div>
+            </Field>
+          )}
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Field className="space-y-2">
+              <Label>Nombre Interno</Label>
+              <Input
               type="text"
-              value={nuevaCaracteristica.nombre}
+                value={nuevaCaracteristica.nombre}
               onChange={(e) => setNuevaCaracteristica(prev => ({
                 ...prev,
                 nombre: e.target.value
               }))}
               placeholder="Ej: color, tamaño, material..."
-              disabled={!!caracteristicaEditando}
-            />
+                disabled={!!caracteristicaEditando}
+              />
             {errores.nombre && (
               <Description className="text-red-600">{errores.nombre}</Description>
             )}
-          </Field>
+            </Field>
 
-          <Field className="space-y-2">
+            <Field className="space-y-2">
             <Label>Etiqueta</Label>
-            <Input
+              <Input
               type="text"
-              value={nuevaCaracteristica.label}
+                value={nuevaCaracteristica.label}
               onChange={(e) => setNuevaCaracteristica(prev => ({
                 ...prev,
                 label: e.target.value
@@ -377,13 +379,13 @@ export function CaracteristicasForm({
             {errores.label && (
               <Description className="text-red-600">{errores.label}</Description>
             )}
-          </Field>
-        </div>
+            </Field>
+          </div>
 
         <Field className="space-y-2 mt-4">
           <Label>Tipo de Característica</Label>
           <Listbox
-            value={nuevaCaracteristica.tipo}
+              value={nuevaCaracteristica.tipo}
             onChange={(valor) => {
               const tipo = valor as CaracteristicaBase['tipo']
               setNuevaCaracteristica(prev => ({
@@ -409,8 +411,8 @@ export function CaracteristicasForm({
             <input
               type="checkbox"
               checked={nuevaCaracteristica.incluyePrecio}
-              onChange={(e) => setNuevaCaracteristica(prev => ({
-                ...prev,
+              onChange={(e) => setNuevaCaracteristica(prev => ({ 
+                ...prev, 
                 incluyePrecio: e.target.checked,
                 precioBase: e.target.checked ? prev.precioBase : undefined
               }))}
@@ -439,59 +441,59 @@ export function CaracteristicasForm({
           )}
         </div>
 
-        {nuevaCaracteristica.tipo === 'number' && (
+          {nuevaCaracteristica.tipo === 'number' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <Field className="space-y-2">
+              <Field className="space-y-2">
               <Label>Valor Mínimo</Label>
-              <Input
-                type="number"
-                value={nuevaCaracteristica.min || ''}
-                onChange={(e) => setNuevaCaracteristica(prev => ({
-                  ...prev,
+                <Input
+                  type="number"
+                  value={nuevaCaracteristica.min || ''}
+                  onChange={(e) => setNuevaCaracteristica(prev => ({ 
+                    ...prev, 
                   min: parseInt(e.target.value)
-                }))}
-              />
+                  }))}
+                />
               {errores.min && (
                 <Description className="text-red-600">{errores.min}</Description>
               )}
-            </Field>
+              </Field>
 
-            <Field className="space-y-2">
+              <Field className="space-y-2">
               <Label>Valor Máximo</Label>
-              <Input
-                type="number"
-                value={nuevaCaracteristica.max || ''}
-                onChange={(e) => setNuevaCaracteristica(prev => ({
-                  ...prev,
+                <Input
+                  type="number"
+                  value={nuevaCaracteristica.max || ''}
+                  onChange={(e) => setNuevaCaracteristica(prev => ({ 
+                    ...prev, 
                   max: parseInt(e.target.value)
-                }))}
-              />
+                  }))}
+                />
               {errores.max && (
                 <Description className="text-red-600">{errores.max}</Description>
               )}
-            </Field>
-          </div>
-        )}
+              </Field>
+            </div>
+          )}
 
-        {nuevaCaracteristica.tipo === 'select' && (
+          {nuevaCaracteristica.tipo === 'select' && (
           <Field className="space-y-2 mt-4">
             <Label>Opciones</Label>
-            <div className="flex gap-2">
-              <Input
+              <div className="flex gap-2">
+                <Input
                 type="text"
                 value={opcionActual}
                 onChange={(e) => setOpcionActual(e.target.value)}
-                placeholder="Nueva opción..."
+                  placeholder="Nueva opción..."
                 className="flex-1"
-              />
-              <Button
-                type="button"
+                />
+                <Button
+                  type="button"
                 onClick={agregarOpcion}
                 disabled={!opcionActual.trim()}
-              >
-                <PlusIcon className="h-4 w-4" />
-              </Button>
-            </div>
+                >
+                  <PlusIcon className="h-4 w-4" />
+                </Button>
+              </div>
             {errores.opciones && (
               <Description className="text-red-600">{errores.opciones}</Description>
             )}
@@ -509,40 +511,40 @@ export function CaracteristicasForm({
                   </Button>
                 </div>
               ))}
-            </div>
-          </Field>
+          </div>
+                </Field>
         )}
-
+                
         {tipoSeccion === 'seleccionable' && (
           <Field className="flex items-center gap-2 mt-4">
-            <input
-              type="checkbox"
+                  <input
+                    type="checkbox"
               checked={nuevaCaracteristica.activadaPorDefecto}
-              onChange={(e) => setNuevaCaracteristica(prev => ({
-                ...prev,
-                activadaPorDefecto: e.target.checked
-              }))}
-              className="h-4 w-4 rounded border-zinc-300 text-blue-600 focus:ring-blue-600"
-            />
-            <Label>Activada por defecto</Label>
-          </Field>
-        )}
+                  onChange={(e) => setNuevaCaracteristica(prev => ({
+                    ...prev,
+                    activadaPorDefecto: e.target.checked
+                  }))}
+                  className="h-4 w-4 rounded border-zinc-300 text-blue-600 focus:ring-blue-600"
+                />
+                <Label>Activada por defecto</Label>
+              </Field>
+          )}
 
         <div className="flex justify-end gap-3 mt-4">
           {caracteristicaEditando && (
-            <Button
-              type="button"
-              onClick={() => {
-                setCaracteristicaEditando(null)
-                setNuevaCaracteristica(caracteristicaVacia)
-                setErrores({})
-              }}
-              className="text-zinc-600 hover:text-zinc-700"
-            >
-              Cancelar
-            </Button>
-          )}
           <Button
+              type="button"
+            onClick={() => {
+              setCaracteristicaEditando(null)
+              setNuevaCaracteristica(caracteristicaVacia)
+              setErrores({})
+            }}
+              className="text-zinc-600 hover:text-zinc-700"
+          >
+            Cancelar
+          </Button>
+          )}
+          <Button 
             type="button"
             onClick={guardarCaracteristica}
           >

@@ -26,17 +26,27 @@ interface Props {
 
 const TIPOS_ETIQUETAS: { value: TipoEtiqueta; label: string; description: string; color: string }[] = [
   { value: 'nuevo_lead', label: '🆕 Nuevo Lead', description: 'Cliente potencial reciente', color: 'blue' },
-  { value: 'interes_alto', label: '🔥 Interés Alto', description: 'Muestra mucho interés', color: 'red' },
-  { value: 'interes_medio', label: '🟡 Interés Medio', description: 'Interés moderado', color: 'yellow' },
+  { value: 'interés_alto', label: '🔥 Interés Alto', description: 'Muestra mucho interés', color: 'red' },
+  { value: 'interés_medio', label: '🟡 Interés Medio', description: 'Interés moderado', color: 'yellow' },
   { value: 'precio_sensible', label: '💰 Sensible al Precio', description: 'Le preocupa el precio', color: 'orange' },
-  { value: 'comparando_competencia', label: '⚖️ Comparando', description: 'Está comparando opciones', color: 'purple' },
+  { value: 'comparando_opciones', label: '⚖️ Comparando', description: 'Está comparando opciones', color: 'purple' },
   { value: 'muy_interesado', label: '⭐ Muy Interesado', description: 'Alto potencial de cierre', color: 'green' },
   { value: 'opciones_premium', label: '✨ Premium', description: 'Prefiere opciones premium', color: 'indigo' },
   { value: 'personaliza_mucho', label: '🔧 Personaliza Mucho', description: 'Explora muchas opciones', color: 'cyan' },
   { value: 'indeciso_opciones', label: '🤔 Indeciso', description: 'Cambia opciones frecuentemente', color: 'gray' },
   { value: 'servicio_completo', label: '🎯 Servicio Completo', description: 'Quiere servicios adicionales', color: 'teal' },
-  { value: 'urgencia_real', label: '🚨 Urgencia Real', description: 'Necesidad urgente', color: 'red' },
-  { value: 'cliente_recurrente', label: '🔄 Cliente Recurrente', description: 'Ya ha comprado antes', color: 'green' },
+  { value: 'respuesta_rapida', label: '🚨 Urgencia Real', description: 'Necesidad urgente', color: 'red' },
+  { value: 'repetidor', label: '🔄 Cliente Recurrente', description: 'Ya ha comprado antes', color: 'green' },
+  
+  // 🎯 NUEVAS ETIQUETAS PARA AUTOMATIZACIÓN N8N
+  { value: 'urgencia_2_dias', label: '🚨 Urgencia 2 Días', description: 'Presupuesto vence en 2 días', color: 'red' },
+  { value: 'urgencia_5_dias', label: '⚠️ Urgencia 5 Días', description: 'Presupuesto vence en 5 días', color: 'orange' },
+  { value: 'vencido_3_dias', label: '📞 Vencido 3 Días', description: 'Presupuesto vencido hace 3 días', color: 'purple' },
+  { value: 'oferta_disponible', label: '🎁 Oferta Disponible', description: 'Oferta especial disponible', color: 'green' },
+  { value: 'valoracion_interes', label: '🤔 Valoración Interés', description: 'Evaluando interés del cliente', color: 'blue' },
+  { value: 'no_interesado', label: '🚫 No Interesado', description: 'Cliente no está interesado', color: 'gray' },
+  { value: 'interesado', label: '✅ Interesado', description: 'Cliente muestra interés', color: 'green' },
+  { value: 'pendiente_respuesta', label: '⏳ Pendiente Respuesta', description: 'Esperando respuesta del cliente', color: 'yellow' },
 ]
 
 const TIPOS_ACCIONES: { value: TipoAccion; label: string; description: string }[] = [
@@ -74,7 +84,7 @@ export default function GestionEtiquetasAcciones({
   const [parametrosAccion, setParametrosAccion] = useState('')
 
   useEffect(() => {
-    setEtiquetasSeleccionadas(etiquetasActuales.map(e => e.tipo))
+    setEtiquetasSeleccionadas(etiquetasActuales.map(e => e.categoria as TipoEtiqueta))
   }, [etiquetasActuales])
 
   const toggleEtiqueta = (tipo: TipoEtiqueta) => {
@@ -102,10 +112,11 @@ export default function GestionEtiquetasAcciones({
         const nuevasEtiquetas: EtiquetaPresupuesto[] = etiquetasSeleccionadas.map(tipo => ({
           id: Date.now().toString() + Math.random(),
           presupuestoId,
-          tipo,
-          valor: TIPOS_ETIQUETAS.find(t => t.value === tipo)?.label || tipo,
-          fechaCreacion: new Date().toISOString(),
-          creadaPor: 'admin_manual',
+          categoria: tipo,
+          nombre: TIPOS_ETIQUETAS.find(t => t.value === tipo)?.label || tipo,
+          valor: '',
+          fechaAsignacion: new Date().toISOString(),
+          asignadoPor: 'manual',
           activa: true
         }))
         
@@ -174,10 +185,10 @@ export default function GestionEtiquetasAcciones({
     }
   }
 
-  const getEtiquetaInfo = (tipo: TipoEtiqueta) => {
-    return TIPOS_ETIQUETAS.find(t => t.value === tipo) || {
-      value: tipo,
-      label: tipo,
+  const getEtiquetaInfo = (categoria: string) => {
+    return TIPOS_ETIQUETAS.find(t => t.value === categoria) || {
+      value: categoria as TipoEtiqueta,
+      label: categoria,
       description: '',
       color: 'gray'
     }
@@ -208,13 +219,11 @@ export default function GestionEtiquetasAcciones({
         </h3>
         <div className="flex gap-2">
           <Button 
-            size="sm" 
             onClick={() => setMostrarModalEtiquetas(true)}
           >
             Gestionar Etiquetas
           </Button>
           <Button 
-            size="sm" 
             color="green"
             onClick={() => setMostrarModalAcciones(true)}
           >
@@ -224,16 +233,16 @@ export default function GestionEtiquetasAcciones({
       </div>
 
       {/* Etiquetas actuales */}
-      <div className="mb-4">
+      <Field className="mb-4">
         <Label className="text-sm font-medium text-gray-700 mb-2 block">
           Etiquetas Actuales ({etiquetasActuales.length})
         </Label>
-        <div className="flex flex-wrap gap-2">
+        <div data-slot="control" className="flex flex-wrap gap-2">
           {etiquetasActuales.length === 0 ? (
             <span className="text-gray-500 text-sm">No hay etiquetas asignadas</span>
           ) : (
             etiquetasActuales.map((etiqueta) => {
-              const info = getEtiquetaInfo(etiqueta.tipo)
+              const info = getEtiquetaInfo(etiqueta.categoria)
               return (
                 <Badge key={etiqueta.id} color={info.color as any}>
                   {info.label}
@@ -242,7 +251,7 @@ export default function GestionEtiquetasAcciones({
             })
           )}
         </div>
-      </div>
+      </Field>
 
       {/* Modal de Gestión de Etiquetas */}
       <Dialog open={mostrarModalEtiquetas} onClose={setMostrarModalEtiquetas}>

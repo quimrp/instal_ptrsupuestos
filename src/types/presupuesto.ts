@@ -6,6 +6,32 @@ export type OpcionGlobalPresupuesto = {
   activada: boolean
 }
 
+// Tipos auxiliares
+export interface Cliente {
+  id: string
+  nombre: string
+  email: string
+  telefono?: string
+  direccion?: string
+}
+
+export interface LineaPresupuesto {
+  id: string
+  productoId: string
+  cantidad: number
+  medidas?: { ancho: number; alto: number }
+  caracteristicas?: Record<string, any>
+  precioUnitario: number
+  subtotal: number
+}
+
+export interface VersionPresupuesto {
+  version: number
+  fechaCreacion: string
+  cambios: string
+  total: number
+}
+
 export interface Presupuesto {
   id: string
   numero: string
@@ -13,7 +39,7 @@ export interface Presupuesto {
   datosCliente?: Cliente
   fechaCreacion: string
   fechaCaducidad?: string
-  estado: 'borrador' | 'enviado' | 'aceptado' | 'rechazado'
+  estado: 'borrador' | 'enviado' | 'aceptado' | 'rechazado' | 'en_negociacion' | 'cerrado' | 'descartado'
   
   // NUEVA ESTRUCTURA: Productos Fijos y Opcionales
   productosFijos: ProductoFijo[]

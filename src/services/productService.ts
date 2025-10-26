@@ -14,17 +14,56 @@ export interface CaracteristicaConfig {
   tipo: 'select' | 'number' | 'text'
   min?: number
   max?: number
+  
+  // 🆕 SISTEMA TRIPLE DE DESCRIPCIONES
+  descripcionTecnica?: string           // "Doble acristalamiento 4/16/4 con cámara de aire"
+  beneficioRacional?: string           // "Reduce consumo energético en un 35%"
+  beneficioEmocional?: string          // "Disfruta de un hogar más silencioso y acogedor"
+  
+  // 🆕 CONFIGURACIÓN DE VISIBILIDAD
+  mostrarEnPresupuesto?: {
+    descripcionTecnica: boolean
+    beneficioRacional: boolean
+    beneficioEmocional: boolean
+  }
+  
+  // 🆕 PARA LA IA
+  usarEnSugerencias?: boolean
+  prioridadIA?: 'alta' | 'media' | 'baja'    // Para que la IA enfatice más unas características
+  situacionesRecomendadas?: string[]         // ["clima_frio", "zona_ruidosa", "ahorro_energia"]
 }
 
 export interface CaracteristicaPermanente extends CaracteristicaConfig {
-  opciones?: string[]
+  opciones?: string[] | OpcionConDescripcion[]
 }
 
 export interface CaracteristicaSeleccionable extends CaracteristicaConfig {
-  opciones?: OpcionPrecio[]
+  opciones?: OpcionPrecio[] | OpcionPrecioConDescripcion[]
   incluyePrecio: boolean
   precioBase: number
   activadaPorDefecto: boolean
+}
+
+// 🆕 NUEVAS INTERFACES
+export interface OpcionConDescripcion {
+  valor: string
+  descripcionTecnica?: string
+  beneficioRacional?: string
+  beneficioEmocional?: string
+  mostrarEnPresupuesto?: boolean
+  recomendadoPorIA?: boolean
+  situacionesRecomendadas?: string[]
+}
+
+export interface OpcionPrecioConDescripcion {
+  valor: string
+  precio: number
+  descripcionTecnica?: string
+  beneficioRacional?: string
+  beneficioEmocional?: string
+  mostrarEnPresupuesto?: boolean
+  recomendadoPorIA?: boolean
+  situacionesRecomendadas?: string[]
 }
 
 export interface Producto {

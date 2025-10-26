@@ -166,6 +166,16 @@ export interface EtiquetaPresupuesto {
   asignadoPor: 'automatico' | 'manual'
   reglaOrigen?: string
   activa: boolean
+  // 🎯 NUEVOS CAMPOS PARA AUTOMATIZACIÓN N8N
+  procesada?: boolean // Si ya se envió a N8n
+  fechaProcesado?: string
+  respuestaCliente?: 'aceptar' | 'rechazar' | 'no_interesa'
+  fechaRespuesta?: string
+  configuracionN8n?: {
+    webhookUrl?: string
+    requiereAprobacion?: boolean
+    delayMinutos?: number
+  }
 }
 
 export type TipoEvento = 
@@ -250,6 +260,52 @@ export type TipoEtiqueta =
   | 'precio_ajustado'
   | 'calidad_premium'
   | 'funcional_basico'
+  
+  // 🎯 NUEVAS ETIQUETAS PARA AUTOMATIZACIÓN N8N
+  | 'urgencia_2_dias'
+  | 'urgencia_5_dias'
+  | 'vencido_3_dias'
+  | 'oferta_disponible'
+  | 'valoracion_interes'
+  | 'no_interesado'
+  | 'interesado'
+  | 'pendiente_respuesta'
+
+// 🎯 NUEVAS INTERFACES PARA AUTOMATIZACIÓN N8N
+export interface EstadoCliente {
+  id: string
+  clienteId: string
+  presupuestoId: string
+  estado: 'interesado' | 'no_interesado' | 'pendiente' | 'no_responde'
+  motivo: string
+  fechaEstado: string
+  automatizacionesActivas: boolean
+  fechaUltimaComunicacion?: string
+  intentosComunicacion: number
+}
+
+export interface ConfiguracionEtiquetaN8n {
+  id: string
+  nombre: string
+  descripcion: string
+  tipo: 'urgencia' | 'descuento' | 'pack' | 'seguimiento' | 'valoracion'
+  activa: boolean
+  condiciones: {
+    diasRestantes?: number
+    diasVencido?: number
+    totalMinimo?: number
+    totalMaximo?: number
+    estadoPresupuesto?: string[]
+    tipoCliente?: ('particular' | 'empresa')[]
+  }
+  configuracionN8n: {
+    webhookUrl: string
+    requiereAprobacion: boolean
+    delayMinutos?: number
+  }
+  fechaCreacion: string
+  fechaExpiracion?: string
+}
 
 // Dashboard data
 export interface DashboardAcciones {

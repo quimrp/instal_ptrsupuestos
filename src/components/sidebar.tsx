@@ -57,6 +57,8 @@ import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 const presupuestosSubmenu = [
   { href: '/presupuestos/nuevo', label: 'Nuevo Presupuesto' },
   { href: '/presupuestos/estadisticas', label: 'Estadísticas' },
+  { href: '/automatizacion', label: '🤖 Automatización', icon: BoltIcon },
+  { href: '/test-emails', label: '🧪 Test Emails', icon: BoltIcon },
 ]
 
 const clientesSubmenu = [

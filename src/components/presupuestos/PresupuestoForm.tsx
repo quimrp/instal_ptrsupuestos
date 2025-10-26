@@ -746,9 +746,9 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
   }
 
   const handleAccionCreada = (nuevaAccion: AccionPendiente) => {
-    console.log('✅ Nueva acción creada:', nuevaAccion.titulo)
+    console.log('✅ Nueva acción creada:', nuevaAccion.tipo)
     // Aquí podrías mostrar una notificación o actualizar algún estado
-    alert(`Acción "${nuevaAccion.titulo}" creada y agregada a pendientes`)
+    alert(`Acción "${nuevaAccion.tipo}" creada y agregada a pendientes`)
   }
 
   // Cargar etiquetas cuando se edita un presupuesto existente
@@ -1157,11 +1157,15 @@ export function PresupuestoForm({ presupuestoInicial }: PresupuestoFormProps) {
                               value={caracteristica.valor}
                               onChange={(valor) => actualizarCaracteristica(nombre, valor)}
                             >
-                              {config.opciones.map((opcion) => (
-                                <ListboxOption key={opcion} value={opcion}>
-                                  <ListboxLabel>{opcion}</ListboxLabel>
-                                </ListboxOption>
-                              ))}
+                              {config.opciones.map((opcion: string | { valor: string }, index: number) => {
+                                const valorOpcion: string = typeof opcion === 'string' ? opcion : opcion.valor
+                                const labelOpcion: string = typeof opcion === 'string' ? opcion : opcion.valor
+                                return (
+                                  <ListboxOption key={`${valorOpcion}-${index}`} value={valorOpcion}>
+                                    <ListboxLabel>{labelOpcion}</ListboxLabel>
+                                  </ListboxOption>
+                                )
+                              })}
                             </Listbox>
                           ) : (
                             <Input

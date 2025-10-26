@@ -53,7 +53,7 @@
             }
           },
           "cantidad": 1,
-          "precio": 8500
+          "precio": 2000
         }
       ],
       "opcionesGlobales": [
@@ -63,10 +63,17 @@
           "descripcion": "Servicio completo de transporte y montaje profesional",
           "precio": 500,
           "activada": true
+        },
+        {
+          "id": "1759662047486",
+          "nombre": "instalacion",
+          "descripcion": "instalacion premium",
+          "precio": 456,
+          "activada": true
         }
       ],
       "descripcionOpcionesGlobales": "Servicios adicionales que mejoran tu experiencia",
-      "total": 8500,
+      "total": 9456,
       "estado": "enviado",
       "versiones": []
     },
@@ -312,6 +319,85 @@
       "version": 1,
       "fecha": "2025-07-26T06:29:53.673Z",
       "versiones": []
+    },
+    {
+      "id": "presup-test-ofertas",
+      "numero": "2025001",
+      "version": 1,
+      "fechaCreacion": "2025-10-25T09:30:29.768Z",
+      "fechaCaducidad": "2025-10-27T19:19:49.422Z",
+      "estado": "en_negociacion",
+      "datosCliente": {
+        "id": "cliente-test-1",
+        "nombre": "Quim RP",
+        "email": "quimrp2008@yahoo.es",
+        "telefono": "+34 612 345 678"
+      },
+      "lineas": [],
+      "total": 1150,
+      "observaciones": "Presupuesto de prueba para sistema de automatización\n\n[25/10/2025, 21:20:53] Oferta aprobada por administrador. Descuento aplicado: Oferta Estándar (8%)\n\n[25/10/2025, 21:38:24] ✅ Cliente ACEPTÓ el descuento ofrecido. Descuento activado.\n\n[25/10/2025, 21:40:36] ✅ Cliente ACEPTÓ el descuento ofrecido. Descuento activado.\n\n[25/10/2025, 21:41:05] ✅ Cliente ACEPTÓ el descuento ofrecido. Descuento activado.",
+      "createdBy": "admin",
+      "etiquetas": [
+        {
+          "id": "17614199896780.6721189027305232",
+          "categoria": "urgencia_2_dias",
+          "nombre": "Urgencia 2 Días",
+          "fechaAsignacion": "2025-10-25T19:19:49.679Z",
+          "asignadoPor": "automatico",
+          "procesada": false,
+          "configuracionN8n": {
+            "webhookUrl": "",
+            "requiereAprobacion": true,
+            "delayMinutos": 0
+          }
+        },
+        {
+          "id": "etiqueta-1761420053098",
+          "categoria": "estado",
+          "nombre": "oferta_aprobada",
+          "fechaAsignacion": "2025-10-25T19:20:53.098Z",
+          "asignadoPor": "sistema_automatizacion"
+        },
+        {
+          "id": "etiqueta-1761421104002",
+          "categoria": "respuesta_cliente",
+          "nombre": "cliente_aceptar",
+          "fechaAsignacion": "2025-10-25T19:38:24.002Z",
+          "asignadoPor": "cliente",
+          "respuestaCliente": "aceptar",
+          "fechaRespuesta": "2025-10-25T19:38:24.002Z"
+        },
+        {
+          "id": "etiqueta-1761421236977",
+          "categoria": "respuesta_cliente",
+          "nombre": "cliente_aceptar",
+          "fechaAsignacion": "2025-10-25T19:40:36.977Z",
+          "asignadoPor": "cliente",
+          "respuestaCliente": "aceptar",
+          "fechaRespuesta": "2025-10-25T19:40:36.977Z"
+        },
+        {
+          "id": "etiqueta-1761421265763",
+          "categoria": "respuesta_cliente",
+          "nombre": "cliente_aceptar",
+          "fechaAsignacion": "2025-10-25T19:41:05.763Z",
+          "asignadoPor": "cliente",
+          "respuestaCliente": "aceptar",
+          "fechaRespuesta": "2025-10-25T19:41:05.763Z"
+        }
+      ],
+      "descuentos": [
+        {
+          "id": "descuento-1761420053098",
+          "nombre": "Oferta Estándar",
+          "tipo": "porcentaje",
+          "valor": 8,
+          "descuentoCalculado": 92,
+          "aplicadoAutomaticamente": true,
+          "fechaAplicacion": "2025-10-25T19:20:53.098Z",
+          "aprobadoPor": "admin"
+        }
+      ]
     }
   ]
 }

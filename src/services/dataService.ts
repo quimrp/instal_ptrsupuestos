@@ -7,6 +7,13 @@ const productosCaracteristicasData = productosCaracteristicas as Record<string, 
 export type OpcionPrecio = {
   valor: string
   precio: number
+  // 🆕 NUEVAS PROPIEDADES PARA DESCRIPCIONES
+  descripcionTecnica?: string
+  beneficioRacional?: string
+  beneficioEmocional?: string
+  mostrarEnPresupuesto?: boolean
+  recomendadoPorIA?: boolean
+  situacionesRecomendadas?: string[]
 }
 
 export type CaracteristicaBase = {
@@ -14,17 +21,64 @@ export type CaracteristicaBase = {
   tipo: 'select' | 'number' | 'text'
   min?: number
   max?: number
+  
+  // 🆕 SISTEMA TRIPLE DE DESCRIPCIONES
+  descripcionTecnica?: string           // "Doble acristalamiento 4/16/4 con cámara de aire"
+  beneficioRacional?: string           // "Reduce consumo energético en un 35%"
+  beneficioEmocional?: string          // "Disfruta de un hogar más silencioso y acogedor"
+  
+  // 🆕 CONFIGURACIÓN DE VISIBILIDAD
+  mostrarEnPresupuesto?: {
+    descripcionTecnica: boolean
+    beneficioRacional: boolean
+    beneficioEmocional: boolean
+  }
+  
+  // 🆕 PARA LA IA
+  usarEnSugerencias?: boolean
+  prioridadIA?: 'alta' | 'media' | 'baja'    // Para que la IA enfatice más unas características
+  situacionesRecomendadas?: string[]         // ["clima_frio", "zona_ruidosa", "ahorro_energia"]
 }
 
 export type CaracteristicaPermanente = CaracteristicaBase & {
-  opciones?: string[]
+  opciones?: string[] | OpcionConDescripcion[]
+  // 🆕 DESCRIPCIONES POR OPCIÓN
+  descripcionTecnicaOpciones?: Record<string, string>
+  beneficioRacionalOpciones?: Record<string, string>
+  beneficioEmocionalOpciones?: Record<string, string>
 }
 
 export type CaracteristicaSeleccionable = CaracteristicaBase & {
-  opciones?: OpcionPrecio[]
+  opciones?: OpcionPrecio[] | OpcionPrecioConDescripcion[]
   incluyePrecio: boolean
   precioBase: number
   activadaPorDefecto: boolean
+  // 🆕 DESCRIPCIONES POR OPCIÓN
+  descripcionTecnicaOpciones?: Record<string, string>
+  beneficioRacionalOpciones?: Record<string, string>
+  beneficioEmocionalOpciones?: Record<string, string>
+}
+
+// 🆕 NUEVAS INTERFACES PARA OPCIONES CON DESCRIPCIONES
+export type OpcionConDescripcion = {
+  valor: string
+  descripcionTecnica?: string
+  beneficioRacional?: string
+  beneficioEmocional?: string
+  mostrarEnPresupuesto?: boolean
+  recomendadoPorIA?: boolean
+  situacionesRecomendadas?: string[]
+}
+
+export type OpcionPrecioConDescripcion = {
+  valor: string
+  precio: number
+  descripcionTecnica?: string
+  beneficioRacional?: string
+  beneficioEmocional?: string
+  mostrarEnPresupuesto?: boolean
+  recomendadoPorIA?: boolean
+  situacionesRecomendadas?: string[]
 }
 
 export type ProductoCaracteristicas = {
@@ -89,7 +143,13 @@ export type Presupuesto = {
 class DataService {
   // ========== GESTIÓN DE PRODUCTOS ==========
   // Obtener características de un producto
-  async getProductoCaracteristicas(productoId: string): Promise<ProductoCaracteristicas | null> {
+  getProductoCaracteristicas(productoId: string): ProductoCaracteristicas | null {
+    // Usar datos estáticos para mejor rendimiento en la UI
+    return this.getProductoCaracteristicasEstatico(productoId)
+  }
+
+  // Método async para cuando necesitemos datos desde la API
+  async getProductoCaracteristicasAsync(productoId: string): Promise<ProductoCaracteristicas | null> {
     try {
       // Leer datos actualizados desde la API para obtener cambios en tiempo real
       const response = await fetch('/api/productos')

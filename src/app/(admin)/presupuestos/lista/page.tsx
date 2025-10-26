@@ -69,6 +69,21 @@ export default function ListaPresupuestos() {
     }
   }
 
+  const getEstadoClienteColor = (estado: string): 'zinc' | 'blue' | 'green' | 'red' | 'yellow' => {
+    switch (estado) {
+      case 'interesado':
+        return 'green'
+      case 'no_interesado':
+        return 'red'
+      case 'pendiente':
+        return 'yellow'
+      case 'no_responde':
+        return 'red'
+      default:
+        return 'zinc'
+    }
+  }
+
   const getNumeroCompleto = (presupuesto: Presupuesto) => {
     if (!presupuesto.numero) {
       // Para presupuestos antiguos sin número, usar ID + versión
@@ -121,6 +136,9 @@ export default function ListaPresupuestos() {
               <TableHeader>Líneas</TableHeader>
               <TableHeader>Total</TableHeader>
               <TableHeader>Estado</TableHeader>
+              <TableHeader>Etiquetas</TableHeader>
+              <TableHeader>Descuentos</TableHeader>
+              <TableHeader>Estado Cliente</TableHeader>
               <TableHeader className="text-right">Acciones</TableHeader>
             </TableRow>
           </TableHead>
@@ -145,6 +163,39 @@ export default function ListaPresupuestos() {
                 <TableCell>
                   <Badge color={getEstadoColor(presupuesto.estado)}>
                     {presupuesto.estado.charAt(0).toUpperCase() + presupuesto.estado.slice(1)}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                  <div className="flex flex-wrap gap-1">
+                    {presupuesto.etiquetas?.slice(0, 2).map((etiqueta: any) => (
+                      <Badge key={etiqueta.id} color="blue" className="text-xs">
+                        {etiqueta.nombre}
+                      </Badge>
+                    ))}
+                    {presupuesto.etiquetas?.length > 2 && (
+                      <Badge color="gray" className="text-xs">
+                        +{presupuesto.etiquetas.length - 2}
+                      </Badge>
+                    )}
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div className="flex flex-wrap gap-1">
+                    {presupuesto.descuentos?.slice(0, 1).map((descuento: any) => (
+                      <Badge key={descuento.id} color="green" className="text-xs">
+                        {descuento.tipo === 'porcentaje' ? `${descuento.valor}%` : `${descuento.valor}€`}
+                      </Badge>
+                    ))}
+                    {presupuesto.descuentos?.length > 1 && (
+                      <Badge color="gray" className="text-xs">
+                        +{presupuesto.descuentos.length - 1}
+                      </Badge>
+                    )}
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <Badge color={getEstadoClienteColor(presupuesto.estadoCliente)}>
+                    {presupuesto.estadoCliente || 'Pendiente'}
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right">
